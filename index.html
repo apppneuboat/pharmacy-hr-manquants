@@ -27,6 +27,9 @@
       --danger-border: #fecdd3;
       --amber-soft: #fffbeb;
       --amber-text: #b45309;
+      --client: #6d28d9;
+      --client-soft: #f5f3ff;
+      --client-border: #ddd6fe;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(24, 32, 38, 0.04);
     }
@@ -121,7 +124,7 @@
     .status-pill.err { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
     .status-pill.err::before { background: var(--danger); }
 
-    /* NAVIGATION MOBILE (cachée sur grand écran) */
+    /* NAVIGATION MOBILE */
     .mobile-tabs { display: none; }
 
     /* GRILLE PRINCIPALE : 2 COLONNES SUR PC/IPAD */
@@ -142,10 +145,7 @@
       box-shadow: var(--shadow);
       padding: 16px;
     }
-    .panel-sticky {
-      position: sticky;
-      top: 74px;
-    }
+    .panel-sticky { position: sticky; top: 74px; }
     .panel-title {
       font-size: 13px;
       font-weight: 700;
@@ -213,6 +213,50 @@
     }
     .note-input:focus { border-color: var(--teal); border-style: solid; }
 
+    /* BLOC COMMANDE SPÉCIALE CLIENT */
+    .client-box {
+      background: var(--client-soft);
+      border: 1px solid var(--client-border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 12px;
+    }
+    .client-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--client);
+      margin-bottom: 8px;
+    }
+    .client-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .client-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--client-border);
+      border-radius: 9px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .client-input:focus { border-color: var(--client); }
+    .client-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .btn-client {
+      background: var(--client);
+      color: #fff;
+    }
+    .btn-client:hover { background: #5b21b6; }
+
     /* RACCOURCIS RÉCENTS */
     .recents-wrap { margin-bottom: 12px; }
     .recents-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
@@ -232,9 +276,10 @@
     }
     .chip-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
 
-    /* RÉSULTATS RECHERCHE (SCROLLABLE DANS LE PANNEAU GAUCHE) */
+    /* RÉSULTATS RECHERCHE */
     .results-scroll {
-      max-height: calc(100vh - 280px);
+      max-height: calc(100vh - 430px);
+      min-height: 120px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -338,8 +383,11 @@
     .row-item:hover { border-color: var(--border-strong); }
     .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
     .row-item.urgent { border-left: 4px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
-    .row-item.checked { background: #f8fafc; opacity: 0.58; }
+    .row-item.client-row-item { border-left: 4px solid var(--client); background: #faf9ff; border-color: var(--client-border); }
+    .row-item.checked { background: #f8fafc; opacity: 0.62; }
     .row-item.checked .row-title { text-decoration: line-through; color: var(--muted); }
+    .row-item.archived { background: #f8fafc; border-style: dashed; opacity: 0.85; }
+    .row-item.archived .row-title { color: #475569; }
 
     .row-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
     .row-main { flex: 1; min-width: 0; }
@@ -359,6 +407,8 @@
       margin-right: 5px;
     }
     .badge-urgent { background: var(--danger); color: #fff; }
+    .badge-client { background: var(--client); color: #fff; }
+    .badge-archived { background: #e2e8f0; color: #334155; }
     .badge-info { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); margin-left: 5px; margin-right: 0; }
     .badge-warn { background: var(--amber-soft); color: var(--amber-text); margin-left: 5px; margin-right: 0; }
     .note-pill {
@@ -370,6 +420,18 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
+    .client-pill {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--client);
+      background: var(--client-soft);
+      border: 1px solid var(--client-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .client-pill a { color: var(--client); text-decoration: underline; }
 
     /* BARRE COMMANDES */
     .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
@@ -386,6 +448,7 @@
     }
     .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
     .pill.urg-filter.active { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .pill.client-filter.active { background: var(--client); color: #fff; border-color: var(--client); }
     .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .order-search {
       flex: 1;
@@ -400,6 +463,22 @@
     .order-search:focus { border-color: var(--teal); background: #fff; }
     .actions-group { display: flex; gap: 6px; flex-wrap: wrap; }
 
+    /* BANDEAU MODE HISTORIQUE */
+    .history-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .history-banner.show { display: flex; }
+
     /* HISTORIQUE */
     .history-panel {
       display: none;
@@ -411,7 +490,7 @@
     }
     .history-panel.open { display: block; }
     .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text); }
-    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
+    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 7px; }
     .history-card {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -517,7 +596,8 @@
         cursor: pointer;
       }
       .m-tab.active { background: var(--teal); color: #fff; }
-      .search-input, .note-input, .order-search, .qty-input { font-size: 16px; }
+      .search-input, .note-input, .order-search, .qty-input, .client-input { font-size: 16px; }
+      .client-grid { grid-template-columns: 1fr; }
       .qty-input { width: 62px; height: 36px; }
       .row-item { flex-wrap: wrap; }
       .row-actions { margin-left: auto; }
@@ -595,9 +675,9 @@
   </div>
 </header>
 
-<!-- ESPACE DE TRAVAIL (2 COLONNES SUR PC/IPAD) -->
+<!-- ESPACE DE TRAVAIL -->
 <main class="workspace">
-  <!-- COLONNE GAUCHE : SAISIE -->
+  <!-- COLONNE GAUCHE : SAISIE + COMMANDE SPÉCIALE CLIENT -->
   <section class="card-panel panel-sticky col-panel mobile-active" id="panelSaisie">
     <div class="panel-title">
       <span>Ajouter un manquant</span>
@@ -607,6 +687,21 @@
       <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
     </div>
     <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: client 17h)">
+
+    <!-- COMMANDE SPÉCIALE CLIENT -->
+    <div class="client-box">
+      <div class="client-box-title">👤 Commande spéciale client</div>
+      <div class="client-grid">
+        <input type="text" id="clientName" class="client-input" placeholder="Nom du client">
+        <input type="tel" id="clientPhone" class="client-input" placeholder="Téléphone">
+      </div>
+      <div class="client-row">
+        <input type="text" id="clientProduct" class="client-input" placeholder="Produit demandé..." onkeydown="if(event.key==='Enter') addClientOrder()">
+        <input type="number" inputmode="numeric" min="1" value="1" id="clientQty" class="qty-input" title="Quantité">
+        <button class="btn-urg" id="clientUrgBtn" onclick="toggleClientUrgent()" title="Urgent">!</button>
+        <button class="btn btn-client" onclick="addClientOrder()">Ajouter</button>
+      </div>
+    </div>
 
     <div class="recents-wrap" id="recentsWrap" style="display:none;">
       <div class="recents-label">Récents (ajout rapide)</div>
@@ -618,29 +713,34 @@
     </div>
   </section>
 
-  <!-- COLONNE DROITE : COMMANDES -->
+  <!-- COLONNE DROITE : COMMANDES & HISTORIQUE -->
   <section class="card-panel col-panel" id="panelCommandes">
     <div class="panel-title">
-      <span>Liste des commandes</span>
+      <span id="ordersPanelHeading">Liste des commandes</span>
       <span class="count-chip" id="countBadge">0 à commander</span>
     </div>
 
     <div class="toolbar">
       <div class="day-filters" id="dayFilters"></div>
       <div class="toolbar-row">
-        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer la liste..." oninput="renderOrders()">
+        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, client, tél..." oninput="renderOrders()">
         <div class="actions-group">
           <button class="btn btn-outline" id="btnHistory" onclick="toggleHistory()">📅 Historique</button>
-          <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Vider cochés</button>
+          <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Archiver cochés</button>
           <button class="btn btn-primary" onclick="copyWhatsApp()">WhatsApp</button>
           <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
         </div>
       </div>
     </div>
 
+    <div class="history-banner" id="historyBanner">
+      <span id="historyBannerText">Historique affiché</span>
+      <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exitHistoryView()">Retour à la liste active</button>
+    </div>
+
     <div class="history-panel" id="historyPanel">
       <div class="history-head">
-        <span>Historique par jour</span>
+        <span>Historique complet des achats (cliquer sur un jour)</span>
         <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="toggleHistory()">Fermer</button>
       </div>
       <div class="history-grid" id="historyGrid"></div>
@@ -676,10 +776,13 @@
   let allManquants = [];
   let selectedDays = new Set();
   let urgentOnly = false;
+  let clientOnly = false;
   let historyOpen = false;
+  let viewingHistoryDay = null; // quand on clique un jour dans l'historique (inclut les archivés)
   let searchTimer = null;
   let lastResults = [];
   let urgentFlags = {};
+  let clientUrgent = false;
   let lastDeletedItem = null;
 
   if (localStorage.getItem('phr_unlocked') === '1') {
@@ -750,8 +853,15 @@
   function toggleHistory() {
     historyOpen = !historyOpen;
     document.getElementById('historyPanel').classList.toggle('open', historyOpen);
-    document.getElementById('btnHistory').classList.toggle('active', historyOpen);
+    document.getElementById('btnHistory').classList.toggle('active', historyOpen || !!viewingHistoryDay);
     if (historyOpen) renderHistoryPanel();
+  }
+
+  function exitHistoryView() {
+    viewingHistoryDay = null;
+    selectedDays.clear();
+    document.getElementById('btnHistory').classList.toggle('active', historyOpen);
+    refreshUI();
   }
 
   function escapeHtml(str) {
@@ -779,8 +889,14 @@
     return `${ddmm}/${y}`;
   }
 
+  function isArchived(item) {
+    return item.statut === 'archive';
+  }
   function isChecked(item) {
     return item.statut === 'commande' || item.statut === 'recu';
+  }
+  function isClientOrder(item) {
+    return item.detail === 'Commande spéciale client';
   }
 
   function onSearchInput() {
@@ -803,13 +919,14 @@
   function getExistingStatusBadge(nom, detail) {
     const n = (nom || '').trim().toLowerCase();
     const d = (detail || '').trim().toLowerCase();
-    const pending = allManquants.find(x =>
+    const active = allManquants.filter(x => !isArchived(x));
+    const pending = active.find(x =>
       !isChecked(x) &&
       (x.nom_produit || '').trim().toLowerCase() === n &&
       (x.detail || '').trim().toLowerCase() === d
     );
     if (pending) return `<span class="badge badge-info">Listé x${pending.quantite}</span>`;
-    const ordered = allManquants.find(x =>
+    const ordered = active.find(x =>
       isChecked(x) &&
       (x.nom_produit || '').trim().toLowerCase() === n
     );
@@ -844,6 +961,47 @@
   function toggleSearchUrgent(key, btn) {
     urgentFlags[key] = !urgentFlags[key];
     btn.classList.toggle('active', urgentFlags[key]);
+  }
+
+  function toggleClientUrgent() {
+    clientUrgent = !clientUrgent;
+    document.getElementById('clientUrgBtn').classList.toggle('active', clientUrgent);
+  }
+
+  async function addClientOrder() {
+    const nomClient = document.getElementById('clientName').value.trim();
+    const telClient = document.getElementById('clientPhone').value.trim();
+    const produit = document.getElementById('clientProduct').value.trim();
+    const qty = Math.max(1, parseInt(document.getElementById('clientQty').value, 10) || 1);
+
+    if (!produit) return toast('Écrivez le produit demandé.');
+    if (!nomClient && !telClient) return toast('Indiquez le nom ou le téléphone du client.');
+
+    const parts = [];
+    if (nomClient) parts.push(`Client: ${nomClient}`);
+    if (telClient) parts.push(`Tél: ${telClient}`);
+    const note = parts.join(' | ');
+    const par = (localStorage.getItem('phr_staff') || '').trim();
+
+    const { error } = await db.from('manquants').insert([{
+      nom_produit: produit,
+      detail: 'Commande spéciale client',
+      quantite: qty,
+      urgent: clientUrgent,
+      grossiste: '',
+      note,
+      statut: 'a_commander',
+      ajoute_par: par
+    }]);
+
+    if (error) return toast('Erreur : ' + error.message);
+    toast(`Commande client ajoutée (${nomClient || telClient})`);
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('clientProduct').value = '';
+    document.getElementById('clientQty').value = 1;
+    clientUrgent = false;
+    document.getElementById('clientUrgBtn').classList.remove('active');
   }
 
   function renderSearchResults(data, q) {
@@ -900,6 +1058,7 @@
     const seen = new Set();
     const recents = [];
     for (const item of allManquants) {
+      if (isClientOrder(item)) continue;
       const k = (item.nom_produit || '').trim().toLowerCase();
       if (!k || seen.has(k)) continue;
       seen.add(k);
@@ -930,7 +1089,9 @@
     const par = (localStorage.getItem('phr_staff') || '').trim();
     const todayKey = getDayKey(new Date().toISOString());
     const existing = allManquants.find(x =>
+      !isArchived(x) &&
       !isChecked(x) &&
+      !isClientOrder(x) &&
       getDayKey(x.cree_le) === todayKey &&
       (x.nom_produit || '').trim().toLowerCase() === nom.trim().toLowerCase() &&
       (x.detail || '').trim().toLowerCase() === (detail || '').trim().toLowerCase()
@@ -975,12 +1136,24 @@
   }
 
   function refreshUI() {
-    const existingDays = new Set(allManquants.map(x => getDayKey(x.cree_le)));
-    selectedDays.forEach(d => { if (!existingDays.has(d)) selectedDays.delete(d); });
+    const activeItems = allManquants.filter(x => !isArchived(x));
+    const existingActiveDays = new Set(activeItems.map(x => getDayKey(x.cree_le)));
+    selectedDays.forEach(d => { if (!existingActiveDays.has(d)) selectedDays.delete(d); });
 
-    const uncheckedCount = allManquants.filter(x => !isChecked(x)).length;
+    const uncheckedCount = activeItems.filter(x => !isChecked(x)).length;
     document.getElementById('countBadge').textContent = `${uncheckedCount} à commander`;
     document.getElementById('mCountBadge').textContent = uncheckedCount;
+
+    const banner = document.getElementById('historyBanner');
+    const heading = document.getElementById('ordersPanelHeading');
+    if (viewingHistoryDay) {
+      banner.classList.add('show');
+      document.getElementById('historyBannerText').textContent = `Historique du ${formatDayLabel(viewingHistoryDay)} (achats archivés inclus)`;
+      heading.textContent = 'Historique des achats';
+    } else {
+      banner.classList.remove('show');
+      heading.textContent = 'Liste des commandes';
+    }
 
     renderDayFilters();
     if (historyOpen) renderHistoryPanel();
@@ -989,6 +1162,7 @@
   }
 
   function toggleDay(dayKey) {
+    viewingHistoryDay = null;
     if (dayKey === '__all__') selectedDays.clear();
     else if (selectedDays.has(dayKey)) selectedDays.delete(dayKey);
     else selectedDays.add(dayKey);
@@ -996,8 +1170,8 @@
   }
 
   function selectOnlyDayFromHistory(dayKey) {
+    viewingHistoryDay = dayKey;
     selectedDays.clear();
-    selectedDays.add(dayKey);
     refreshUI();
   }
 
@@ -1006,36 +1180,46 @@
     refreshUI();
   }
 
-  function getDayStats() {
+  function toggleClientOnly() {
+    clientOnly = !clientOnly;
+    refreshUI();
+  }
+
+  function getDayStats(includeArchived = false) {
     const stats = {};
     allManquants.forEach(x => {
+      if (!includeArchived && isArchived(x)) return;
       const k = getDayKey(x.cree_le);
-      if (!stats[k]) stats[k] = { total: 0, checked: 0, urgent: 0 };
+      if (!stats[k]) stats[k] = { total: 0, checked: 0, archived: 0, urgent: 0, clients: 0 };
       stats[k].total++;
       if (isChecked(x)) stats[k].checked++;
+      if (isArchived(x)) stats[k].archived++;
       if (x.urgent) stats[k].urgent++;
+      if (isClientOrder(x)) stats[k].clients++;
     });
     return stats;
   }
 
   function renderDayFilters() {
     const container = document.getElementById('dayFilters');
-    const stats = getDayStats();
+    const activeItems = allManquants.filter(x => !isArchived(x));
+    const stats = getDayStats(false);
     const todayKey = getDayKey(new Date().toISOString());
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
     const visibleDays = days.filter((d, idx) => idx < 3 || selectedDays.has(d) || d === todayKey);
 
-    let html = `<button class="pill ${selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${allManquants.length})</button>`;
+    let html = `<button class="pill ${!viewingHistoryDay && selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${activeItems.length})</button>`;
     visibleDays.forEach(d => {
-      html += `<button class="pill ${selectedDays.has(d) ? 'active' : ''}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
+      html += `<button class="pill ${!viewingHistoryDay && selectedDays.has(d) ? 'active' : ''}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
     });
     html += `<button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
+    html += `<button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients</button>`;
     container.innerHTML = html;
   }
 
   function renderHistoryPanel() {
     const grid = document.getElementById('historyGrid');
-    const stats = getDayStats();
+    const stats = getDayStats(true);
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
     if (days.length === 0) {
       grid.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);">Aucun historique.</div>';
@@ -1043,12 +1227,13 @@
     }
     grid.innerHTML = days.map(d => {
       const s = stats[d];
-      const active = selectedDays.size === 1 && selectedDays.has(d) ? 'active' : '';
-      const urgText = s.urgent > 0 ? ` · ${s.urgent} urg.` : '';
+      const active = viewingHistoryDay === d ? 'active' : '';
+      const bought = s.checked + s.archived;
+      const clientText = s.clients > 0 ? ` · ${s.clients} client(s)` : '';
       return `
         <button class="history-card ${active}" onclick="selectOnlyDayFromHistory('${d}')">
           <div class="history-date">${escapeHtml(formatDayLabel(d))}</div>
-          <div class="history-meta">${s.total} produit(s) · ${s.checked} coché(s)${urgText}</div>
+          <div class="history-meta">${s.total} produit(s) · ${bought} acheté(s)${clientText}</div>
         </button>`;
     }).join('');
   }
@@ -1056,8 +1241,14 @@
   function getSelectedRows() {
     const qFilter = document.getElementById('orderSearch').value.trim().toLowerCase();
     return allManquants.filter(x => {
-      if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
+      if (viewingHistoryDay) {
+        if (getDayKey(x.cree_le) !== viewingHistoryDay) return false;
+      } else {
+        if (isArchived(x)) return false;
+        if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
+      }
       if (urgentOnly && !x.urgent) return false;
+      if (clientOnly && !isClientOrder(x)) return false;
       if (qFilter && !`${x.nom_produit || ''} ${x.note || ''}`.toLowerCase().includes(qFilter)) return false;
       return true;
     });
@@ -1065,11 +1256,16 @@
 
   function getToOrderForExport() {
     return allManquants
-      .filter(x => !isChecked(x) && (selectedDays.size === 0 || selectedDays.has(getDayKey(x.cree_le))))
+      .filter(x => {
+        if (viewingHistoryDay) return getDayKey(x.cree_le) === viewingHistoryDay;
+        if (isArchived(x) || isChecked(x)) return false;
+        return selectedDays.size === 0 || selectedDays.has(getDayKey(x.cree_le));
+      })
       .sort((a, b) => (b.urgent === true) - (a.urgent === true));
   }
 
   function getSelectedDaysSubtitle() {
+    if (viewingHistoryDay) return `Historique — ${formatDayLabel(viewingHistoryDay)}`;
     if (selectedDays.size === 0) return 'Liste complète';
     return Array.from(selectedDays).sort((a, b) => b.localeCompare(a)).map(formatDayLabel).join(' · ');
   }
@@ -1085,24 +1281,41 @@
         </div>
       </div>`;
     if (list.length === 0) return header + '<p>Aucun produit à commander.</p>';
-    return header + list.map(r =>
-      `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : ''}</div>`
-    ).join('');
+    return header + list.map(r => {
+      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+      const cli = isClientOrder(r) ? ' [CLIENT]' : '';
+      return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}${cli}</div>`;
+    }).join('');
   }
 
   function buildWhatsAppText() {
     const list = getToOrderForExport();
-    const subtitle = selectedDays.size > 0 ? ` — ${getSelectedDaysSubtitle()}` : '';
+    const subtitle = (viewingHistoryDay || selectedDays.size > 0) ? ` — ${getSelectedDaysSubtitle()}` : '';
     return [`*Commande Pharmacy-H-R${subtitle}*`]
-      .concat(list.map(r => `- ${r.nom_produit} (x${r.quantite})${r.urgent ? ' [URGENT]' : ''}`))
+      .concat(list.map(r => {
+        const u = r.urgent ? ' [URGENT]' : '';
+        const c = isClientOrder(r) ? ' [CLIENT]' : '';
+        return `- ${r.nom_produit} (x${r.quantite})${u}${c}`;
+      }))
       .join('\n');
+  }
+
+  function renderClientNoteHtml(note) {
+    if (!note) return '';
+    // Rend le numéro de téléphone cliquable si présent ("Tél: 0550...")
+    const safe = escapeHtml(note).replace(/(Tél:\s*)([0-9+\s.-]{6,})/i, (m, p1, phone) => {
+      const clean = phone.replace(/\s+/g, '');
+      return `${p1}<a href="tel:${clean}">${phone}</a>`;
+    });
+    return `<span class="client-pill">👤 ${safe}</span>`;
   }
 
   function renderOrders() {
     const listEl = document.getElementById('ordersList');
     const rows = getSelectedRows();
 
-    document.getElementById('btnClearChecked').style.display = rows.some(isChecked) ? 'inline-flex' : 'none';
+    const hasChecked = !viewingHistoryDay && rows.some(isChecked);
+    document.getElementById('btnClearChecked').style.display = hasChecked ? 'inline-flex' : 'none';
     document.getElementById('printArea').innerHTML = buildPrintHtml();
 
     if (rows.length === 0) {
@@ -1120,22 +1333,42 @@
     let html = '';
     Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(dayKey => {
       const items = groups[dayKey].sort((a, b) => {
+        if (isArchived(a) !== isArchived(b)) return isArchived(a) ? 1 : -1;
         if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
+        if (isClientOrder(a) !== isClientOrder(b)) return isClientOrder(a) ? -1 : 1;
         return (b.urgent === true) - (a.urgent === true);
       });
-      const remaining = items.filter(x => !isChecked(x)).length;
-      html += `<div class="day-heading"><span>${escapeHtml(formatDayLabel(dayKey))}</span><span>${remaining} restant(s)</span></div>`;
+      const countLabel = viewingHistoryDay
+        ? `${items.length} produit(s)`
+        : `${items.filter(x => !isChecked(x)).length} restant(s)`;
+      html += `<div class="day-heading"><span>${escapeHtml(formatDayLabel(dayKey))}</span><span>${countLabel}</span></div>`;
       html += items.map(r => {
-        const checked = isChecked(r);
-        const cls = checked ? 'checked' : (r.urgent ? 'urgent' : '');
-        const badge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
+        const archived = isArchived(r);
+        const checked = isChecked(r) || archived;
+        const isCli = isClientOrder(r);
+        let cls = '';
+        if (archived) cls = 'archived';
+        else if (checked) cls = 'checked';
+        else if (r.urgent) cls = 'urgent';
+        else if (isCli) cls = 'client-row-item';
+
+        const urgBadge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
+        const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
+        const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
+        const noteHtml = isCli
+          ? renderClientNoteHtml(r.note)
+          : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
+
         return `
           <div class="row-item ${cls}">
             <div class="row-left">
-              <input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">
+              ${archived
+                ? `<input type="checkbox" class="order-check" checked onchange="toggleArchived(${r.id}, this.checked)" title="Décocher pour remettre dans la liste active">`
+                : `<input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">`
+              }
               <div class="row-main">
-                <div class="row-title">${badge}${escapeHtml(r.nom_produit)}</div>
-                ${r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : ''}
+                <div class="row-title">${archBadge}${cliBadge}${urgBadge}${escapeHtml(r.nom_produit)}</div>
+                ${noteHtml}
               </div>
             </div>
             <div class="row-actions">
@@ -1152,6 +1385,13 @@
 
   async function toggleOrdered(id, checked) {
     await updateField(id, 'statut', checked ? 'commande' : 'a_commander');
+  }
+
+  async function toggleArchived(id, checked) {
+    if (!checked) {
+      await updateField(id, 'statut', 'a_commander');
+      toast('Remis dans la liste active');
+    }
   }
 
   async function changeQty(id, rawVal, inputEl) {
@@ -1196,13 +1436,14 @@
     toast(`${restore.nom_produit} restauré`);
   }
 
+  // ARCHIVE LES COCHÉS (RESTE DANS L'HISTORIQUE)
   async function clearChecked() {
     const ids = getSelectedRows().filter(isChecked).map(x => x.id);
     if (ids.length === 0) return;
-    allManquants = allManquants.filter(x => !ids.includes(x.id));
+    allManquants.forEach(x => { if (ids.includes(x.id)) x.statut = 'archive'; });
     refreshUI();
-    toast(`${ids.length} produit(s) cochés retirés`);
-    const { error } = await db.from('manquants').delete().in('id', ids);
+    toast(`${ids.length} produit(s) archivés dans l'historique`);
+    const { error } = await db.from('manquants').update({ statut: 'archive' }).in('id', ids);
     if (error) {
       toast('Erreur : ' + error.message);
       loadOrders();
@@ -1210,6 +1451,7 @@
   }
 
   async function askMarkExportedChecked(list) {
+    if (viewingHistoryDay) return;
     const ids = list.map(x => x.id);
     if (!confirm(`Cocher ces ${ids.length} produit(s) comme déjà commandés ?`)) return;
     const { error } = await db.from('manquants').update({ statut: 'commande' }).in('id', ids);
