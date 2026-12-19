@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy-H-R — Manquants</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      font-size: 13px;
+    }
+    header {
+      background: #0f4c81;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    header h1 { font-size: 15px; font-weight: 600; }
+    .status { font-size: 11px; opacity: 0.9; }
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 1px solid #d1d5db;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: #0f4c81;
+      border-bottom-color: #0f4c81;
+      background: #f0f6fc;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 12px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .search-box {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="text"], input[type="number"], select {
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 13px;
+      background: #fff;
+    }
+    input[type="text"].grow { flex: 1; min-width: 180px; }
+    .btn {
+      padding: 7px 11px;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0f4c81; color: #fff; }
+    .btn-primary:hover { background: #0c3d68; }
+    .btn-green { background: #15803d; color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .list-wrap {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f8fafc;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.urgent-row {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+    }
+    tr.done-row { opacity: 0.55; background: #f9fafb; }
+    .badge-urgent {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+    .muted { color: #64748b; font-size: 11px; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .manual-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-group { display: flex; gap: 4px; }
+    .filter-btn {
+      padding: 5px 9px;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      background: #111827;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Pharmacy-H-R By dr.Hamza Reguig Wassila</h1>
+  <div class="status" id="connStatus">Connexion...</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('saisie', this)">1. Taper les manquants</button>
+  <button class="tab-btn" onclick="showTab('commandes', this)">2. Manquants &amp; Commandes (<span id="countBadge">0</span>)</button>
+</div>
+
+<div class="container">
+  <!-- ONGLET 1 : SAISIE -->
+  <div id="tab-saisie" class="panel active">
+    <div class="search-box">
+      <input type="text" id="searchInput" class="grow" placeholder="Rechercher un médicament ou DCI (ex: Doliprane, Artiz, Amoxicilline)..." oninput="debouncedSearch()">
+      <input type="text" id="staffName" placeholder="Ajouté par (initiales)" style="width:140px;">
+    </div>
+
+    <div class="manual-bar">
+      <span class="muted">Produit hors liste (parapharmacie, etc.) :</span>
+      <input type="text" id="manualName" class="grow" placeholder="Nom du produit">
+      <input type="number" id="manualQty" value="1" min="1" style="width:55px;">
+      <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+        <input type="checkbox" id="manualUrgent"> Urgent
+      </label>
+      <button class="btn btn-primary" onclick="addManual()">+ Ajouter</button>
+    </div>
+
+    <div class="list-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Médicament / DCI</th>
+            <th>Forme &amp; Dosage</th>
+            <th style="width:55px;">Qté</th>
+            <th style="width:70px;">Urgent</th>
+            <th style="width:80px;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr><td colspan="5" class="muted" style="padding:14px;text-align:center;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ONGLET 2 : COMMANDES -->
+  <div id="tab-commandes" class="panel">
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="setFilter('a_commander', this)">À commander</button>
+        <button class="filter-btn" onclick="setFilter('commande', this)">Commandé</button>
+        <button class="filter-btn" onclick="setFilter('recu', this)">Reçu</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-green" onclick="copyWhatsApp()">Copier pour WhatsApp</button>
+        <button class="btn btn-outline" onclick="window.print()">Imprimer</button>
+      </div>
+    </div>
+
+    <div class="list-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th style="width:55px;">Qté</th>
+            <th style="width:95px;">Ajouté par</th>
+            <th style="width:125px;">Statut</th>
+            <th style="width:45px;"></th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          <tr><td colspan="5" class="muted" style="padding:14px;text-align:center;">Chargement...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const SUPABASE_URL = 'https://xdzwvndremutoaojxtwl.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_18wYLoXRuyYakuNUG16v0g_XEhzeftR';
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let allManquants = [];
+  let currentFilter = 'a_commander';
+  let searchTimer = null;
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2200);
+  }
+
+  function showTab(name, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderOrders();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+
+  function debouncedSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(searchMedicaments, 200);
+  }
+
+  async function searchMedicaments() {
+    const q = document.getElementById('searchInput').value.trim();
+    const tbody = document.getElementById('resultsBody');
+    if (q.length < 2) {
+      tbody.innerHTML = '<tr><td colspan="5" class="muted" style="padding:14px;text-align:center;">Tapez au moins 2 lettres pour chercher.</td></tr>';
+      return;
+    }
+    const { data, error } = await db
+      .from('medicaments')
+      .select('*')
+      .or(`nom.ilike.%${q}%,dci.ilike.%${q}%`)
+      .limit(30);
+
+    if (error) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:#dc2626;padding:12px;">Erreur de connexion Supabase : ${escapeHtml(error.message)}</td></tr>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="muted" style="padding:14px;text-align:center;">Aucun résultat. Utilisez le champ "Produit hors liste" au-dessus.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = data.map(m => {
+      const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+      return `
+        <tr>
+          <td>
+            <strong>${escapeHtml(m.nom || m.dci)}</strong><br>
+            <span class="muted">${escapeHtml(m.dci)}</span>
+          </td>
+          <td class="muted">${escapeHtml(detail)}</td>
+          <td><input type="number" id="qty-${m.id}" value="1" min="1" style="width:48px;padding:4px;"></td>
+          <td><label style="font-size:11px;cursor:pointer;"><input type="checkbox" id="urg-${m.id}"> Urg.</label></td>
+          <td><button class="btn btn-primary" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)})'>+ Ajouter</button></td>
+        </tr>`;
+    }).join('');
+  }
+
+  async function addFromDb(id, nom, detail) {
+    const qty = Math.max(1, parseInt(document.getElementById('qty-' + id).value) || 1);
+    const urgent = document.getElementById('urg-' + id).checked;
+    const par = document.getElementById('staffName').value.trim();
+
+    const { error } = await db.from('manquants').insert([{
+      nom_produit: nom,
+      detail: detail,
+      quantite: qty,
+      urgent: urgent,
+      statut: 'a_commander',
+      ajoute_par: par
+    }]);
+
+    if (error) return toast('Erreur : ' + error.message);
+    toast(nom + ' ajouté !');
+    document.getElementById('qty-' + id).value = 1;
+    document.getElementById('urg-' + id).checked = false;
+  }
+
+  async function addManual() {
+    const nom = document.getElementById('manualName').value.trim();
+    if (!nom) return toast('Écrivez le nom du produit.');
+    const qty = Math.max(1, parseInt(document.getElementById('manualQty').value) || 1);
+    const urgent = document.getElementById('manualUrgent').checked;
+    const par = document.getElementById('staffName').value.trim();
+
+    const { error } = await db.from('manquants').insert([{
+      nom_produit: nom,
+      detail: 'Hors liste',
+      quantite: qty,
+      urgent: urgent,
+      statut: 'a_commander',
+      ajoute_par: par
+    }]);
+
+    if (error) return toast('Erreur : ' + error.message);
+    document.getElementById('manualName').value = '';
+    document.getElementById('manualQty').value = 1;
+    document.getElementById('manualUrgent').checked = false;
+    toast(nom + ' ajouté !');
+  }
+
+  async function loadOrders() {
+    const { data, error } = await db
+      .from('manquants')
+      .select('*')
+      .order('urgent', { ascending: false })
+      .order('cree_le', { ascending: false });
+
+    const statusEl = document.getElementById('connStatus');
+    if (error) {
+      statusEl.textContent = 'Erreur connexion';
+      return;
+    }
+    statusEl.textContent = 'En ligne · Temps réel';
+    allManquants = data || [];
+    const pending = allManquants.filter(x => x.statut === 'a_commander').length;
+    document.getElementById('countBadge').textContent = pending;
+    renderOrders();
+  }
+
+  function renderOrders() {
+    const tbody = document.getElementById('ordersBody');
+    const rows = allManquants.filter(x => x.statut === currentFilter);
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="muted" style="padding:14px;text-align:center;">Aucun produit dans cette liste.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => {
+      const cls = r.statut === 'recu' ? 'done-row' : (r.urgent ? 'urgent-row' : '');
+      const badge = r.urgent ? '<span class="badge-urgent">URGENT</span>' : '';
+      return `
+        <tr class="${cls}">
+          <td>
+            ${badge}<strong>${escapeHtml(r.nom_produit)}</strong>
+            ${r.detail ? `<br><span class="muted">${escapeHtml(r.detail)}</span>` : ''}
+          </td>
+          <td><strong>${r.quantite}</strong></td>
+          <td class="muted">${escapeHtml(r.ajoute_par || '-')}</td>
+          <td>
+            <select onchange="updateStatut(${r.id}, this.value)">
+              <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
+              <option value="commande" ${r.statut==='commande'?'selected':''}>Commandé</option>
+              <option value="recu" ${r.statut==='recu'?'selected':''}>Reçu</option>
+            </select>
+          </td>
+          <td><button class="btn btn-red" style="padding:3px 7px;" onclick="deleteItem(${r.id})">×</button></td>
+        </tr>`;
+    }).join('');
+  }
+
+  async function updateStatut(id, statut) {
+    const { error } = await db.from('manquants').update({ statut }).eq('id', id);
+    if (error) toast('Erreur : ' + error.message);
+  }
+
+  async function deleteItem(id) {
+    if (!confirm('Supprimer cette ligne ?')) return;
+    const { error } = await db.from('manquants').delete().eq('id', id);
+    if (error) toast('Erreur : ' + error.message);
+  }
+
+  function copyWhatsApp() {
+    const list = allManquants.filter(x => x.statut === 'a_commander');
+    if (list.length === 0) return toast('Rien à commander.');
+    const lines = ['*Commande Pharmacy-H-R*'];
+    list.forEach(r => {
+      const u = r.urgent ? ' [URGENT]' : '';
+      lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
+    });
+    navigator.clipboard.writeText(lines.join('\n'));
+    toast('Liste copiée pour WhatsApp !');
+  }
+
+  db.channel('manquants-changes')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'manquants' }, () => loadOrders())
+    .subscribe();
+
+  loadOrders();
+</script>
+</body>
+</html>
