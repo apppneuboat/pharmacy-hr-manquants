@@ -22,6 +22,9 @@
       --teal-dark: #0f766e;
       --teal-soft: #f0fdfa;
       --teal-border: #99f6e4;
+      --para: #0284c7;
+      --para-soft: #f0f9ff;
+      --para-border: #bae6fd;
       --danger: #e11d48;
       --danger-soft: #fff1f2;
       --danger-border: #fecdd3;
@@ -336,6 +339,23 @@
       justify-content: center;
     }
     .btn-urg.active { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn-cat {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-cat.para {
+      background: var(--para-soft);
+      border-color: var(--para-border);
+      color: var(--para);
+    }
     .btn-del {
       width: 30px;
       height: 30px;
@@ -384,6 +404,7 @@
     .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
     .row-item.urgent { border-left: 4px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
     .row-item.client-row-item { border-left: 4px solid var(--client); background: #faf9ff; border-color: var(--client-border); }
+    .row-item.para-row-item { border-left: 4px solid var(--para); }
     .row-item.checked { background: #f8fafc; opacity: 0.62; }
     .row-item.checked .row-title { text-decoration: line-through; color: var(--muted); }
     .row-item.archived { background: #f8fafc; border-style: dashed; opacity: 0.85; }
@@ -408,6 +429,7 @@
     }
     .badge-urgent { background: var(--danger); color: #fff; }
     .badge-client { background: var(--client); color: #fff; }
+    .badge-para { background: var(--para-soft); color: var(--para); border: 1px solid var(--para-border); }
     .badge-archived { background: #e2e8f0; color: #334155; }
     .badge-info { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); margin-left: 5px; margin-right: 0; }
     .badge-warn { background: var(--amber-soft); color: var(--amber-text); margin-left: 5px; margin-right: 0; }
@@ -449,6 +471,8 @@
     .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
     .pill.urg-filter.active { background: var(--danger); color: #fff; border-color: var(--danger); }
     .pill.client-filter.active { background: var(--client); color: #fff; border-color: var(--client); }
+    .pill.para-filter.active { background: var(--para); color: #fff; border-color: var(--para); }
+    .pill.med-filter.active { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
     .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .order-search {
       flex: 1;
@@ -462,6 +486,29 @@
     }
     .order-search:focus { border-color: var(--teal); background: #fff; }
     .actions-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* SOUS-SECTIONS MÉDICAMENTS / PARAPHARMACIE */
+    .cat-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+    .cat-section-header.med {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+    }
+    .cat-section-header.para {
+      background: var(--para-soft);
+      color: var(--para);
+      border: 1px solid var(--para-border);
+    }
 
     /* BANDEAU MODE HISTORIQUE */
     .history-banner {
@@ -510,7 +557,7 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin: 14px 0 6px;
+      margin: 14px 0 4px;
       display: flex;
       justify-content: space-between;
     }
@@ -640,6 +687,14 @@
       }
       .print-header h2 { font-size: 18px; margin: 0; color: #000; }
       .print-header p { font-size: 12px; color: #333; margin: 2px 0 0; }
+      .print-section-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-bottom: 1px solid #000;
+        margin: 14px 0 6px;
+        padding-bottom: 2px;
+      }
       .print-line { white-space: pre-wrap; margin-bottom: 2px; }
       .print-urgent { font-weight: 700; }
     }
@@ -777,13 +832,54 @@
   let selectedDays = new Set();
   let urgentOnly = false;
   let clientOnly = false;
+  let categoryFilter = 'all'; // 'all' | 'med' | 'para'
   let historyOpen = false;
-  let viewingHistoryDay = null; // quand on clique un jour dans l'historique (inclut les archivés)
+  let viewingHistoryDay = null;
   let searchTimer = null;
   let lastResults = [];
   let urgentFlags = {};
   let clientUrgent = false;
   let lastDeletedItem = null;
+
+  // Mots-clés pour classer automatiquement en Parapharmacie
+  const PARA_KEYWORDS = [
+    'parapharm', 'cosmet', 'cosmét', 'hygiene', 'hygiène', 'dermo',
+    'couche', 'conbebe', 'conbébé', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe',
+    'biberon', 'tétine', 'tetine', 'sucette', 'liniment', 'lingette',
+    'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomic', 'biomil', 'celia', 'nutrilon', 'modilac', 'nan optipro',
+    'shampoing', 'shampoo', 'apres-shampoing', 'savon', 'gel douche', 'pain dermatologique', 'gel lavant', 'mousse nettoyante',
+    'dentifrice', 'brosse à dents', 'brosse a dents', 'bain de bouche', 'fil dentaire',
+    'deodorant', 'déodorant', 'anti-transpirant', 'parfum', 'eau de toilette',
+    'ecran', 'écran', 'solaire', 'spf', 'brume', 'baume levres', 'baume lèvres', 'stick levres',
+    'creme', 'crème', 'lait corporel', 'lotion', 'serum', 'sérum', 'micellaire', 'demaquillant', 'démaquillant', 'gommage', 'masque visage',
+    'preservatif', 'préservatif', 'durex', 'manix', 'lubrifiant', 'serviette hygienique', 'serviette hygiénique', 'tampon', 'protege-slip', 'protège-slip', 'coton',
+    'mustela', 'bioderma', 'avene', 'avène', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'filorga', 'eucerin', 'topicrem', 'mixa', 'nivea', 'bepanthen', 'venus', 'vénus', 'flux', 'calliderm', 'evoluderm',
+    'complement', 'complément', 'multivit', 'gummies', 'omega 3', 'oméga 3', 'proteine', 'protéine', 'collagene', 'collagène', 'biotine', 'test de grossesse', 'thermometre', 'thermomètre', 'tensiometre', 'tensiomètre'
+  ];
+
+  const MED_OVERRIDE_TAG = '[MED]';
+  const PARA_TAG = '[PARA]';
+
+  function looksLikeParaText(str) {
+    const s = String(str || '').toLowerCase();
+    return PARA_KEYWORDS.some(k => s.includes(k));
+  }
+
+  function isParapharm(item) {
+    const d = String(item.detail || '');
+    if (d.includes(MED_OVERRIDE_TAG)) return false;
+    if (d.includes(PARA_TAG)) return true;
+    if (item.categorie && String(item.categorie).toLowerCase().includes('para')) return true;
+    return looksLikeParaText(`${item.nom_produit || ''} ${d}`);
+  }
+
+  function cleanDetail(detail) {
+    return String(detail || '')
+      .replace(PARA_TAG, '')
+      .replace(MED_OVERRIDE_TAG, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
   if (localStorage.getItem('phr_unlocked') === '1') {
     document.getElementById('pinScreen').style.display = 'none';
@@ -896,7 +992,7 @@
     return item.statut === 'commande' || item.statut === 'recu';
   }
   function isClientOrder(item) {
-    return item.detail === 'Commande spéciale client';
+    return String(item.detail || '').startsWith('Commande spéciale client');
   }
 
   function onSearchInput() {
@@ -918,12 +1014,12 @@
 
   function getExistingStatusBadge(nom, detail) {
     const n = (nom || '').trim().toLowerCase();
-    const d = (detail || '').trim().toLowerCase();
+    const d = cleanDetail(detail).toLowerCase();
     const active = allManquants.filter(x => !isArchived(x));
     const pending = active.find(x =>
       !isChecked(x) &&
       (x.nom_produit || '').trim().toLowerCase() === n &&
-      (x.detail || '').trim().toLowerCase() === d
+      cleanDetail(x.detail).toLowerCase() === d
     );
     if (pending) return `<span class="badge badge-info">Listé x${pending.quantite}</span>`;
     const ordered = active.find(x =>
@@ -982,10 +1078,13 @@
     if (telClient) parts.push(`Tél: ${telClient}`);
     const note = parts.join(' | ');
     const par = (localStorage.getItem('phr_staff') || '').trim();
+    const detail = looksLikeParaText(produit)
+      ? `Commande spéciale client ${PARA_TAG}`
+      : 'Commande spéciale client';
 
     const { error } = await db.from('manquants').insert([{
       nom_produit: produit,
-      detail: 'Commande spéciale client',
+      detail,
       quantite: qty,
       urgent: clientUrgent,
       grossiste: '',
@@ -1011,15 +1110,18 @@
     if (data && data.length > 0) {
       html += data.map(m => {
         const nom = m.nom || m.dci;
-        const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+        const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+        const autoPara = looksLikeParaText(`${nom} ${m.dci || ''} ${baseDetail}`);
+        const detail = autoPara ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
+        const catBadge = autoPara ? '<span class="badge badge-para">PARA</span>' : '';
         const key = 'db-' + m.id;
         const isUrg = !!urgentFlags[key];
         const statusBadge = getExistingStatusBadge(nom, detail);
         return `
-          <div class="row-item">
+          <div class="row-item ${autoPara ? 'para-row-item' : ''}">
             <div class="row-main">
-              <div class="row-title">${escapeHtml(nom)}${statusBadge}</div>
-              <div class="row-sub">${escapeHtml(m.dci)}${detail ? ` · ${escapeHtml(detail)}` : ''}</div>
+              <div class="row-title">${catBadge}${escapeHtml(nom)}${statusBadge}</div>
+              <div class="row-sub">${escapeHtml(m.dci)}${baseDetail ? ` · ${escapeHtml(baseDetail)}` : ''}</div>
             </div>
             <div class="row-actions">
               <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
@@ -1032,17 +1134,19 @@
 
     const mKey = 'manual';
     const mUrg = !!urgentFlags[mKey];
-    const mBadge = getExistingStatusBadge(q, '');
+    const mAutoPara = looksLikeParaText(q);
+    const mDetail = mAutoPara ? PARA_TAG : '';
+    const mBadge = getExistingStatusBadge(q, mDetail);
     html += `
       <div class="row-item manual">
         <div class="row-main">
-          <div class="row-title">Ajouter « ${escapeHtml(q)} »${mBadge}</div>
+          <div class="row-title">${mAutoPara ? '<span class="badge badge-para">PARA</span>' : ''}Ajouter « ${escapeHtml(q)} »${mBadge}</div>
           <div class="row-sub">Hors liste</div>
         </div>
         <div class="row-actions">
-          <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, '', '${mKey}')">
+          <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, '${mKey}')">
           <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
-          <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, "", "${mKey}")'>Ajouter</button>
+          <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, "${mKey}")'>Ajouter</button>
         </div>
       </div>`;
 
@@ -1094,7 +1198,7 @@
       !isClientOrder(x) &&
       getDayKey(x.cree_le) === todayKey &&
       (x.nom_produit || '').trim().toLowerCase() === nom.trim().toLowerCase() &&
-      (x.detail || '').trim().toLowerCase() === (detail || '').trim().toLowerCase()
+      cleanDetail(x.detail).toLowerCase() === cleanDetail(detail).toLowerCase()
     );
 
     if (existing) {
@@ -1185,6 +1289,11 @@
     refreshUI();
   }
 
+  function setCategoryFilter(cat) {
+    categoryFilter = (categoryFilter === cat) ? 'all' : cat;
+    refreshUI();
+  }
+
   function getDayStats(includeArchived = false) {
     const stats = {};
     allManquants.forEach(x => {
@@ -1212,6 +1321,8 @@
     visibleDays.forEach(d => {
       html += `<button class="pill ${!viewingHistoryDay && selectedDays.has(d) ? 'active' : ''}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
     });
+    html += `<button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Médicaments</button>`;
+    html += `<button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Parapharm</button>`;
     html += `<button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
     html += `<button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients</button>`;
     container.innerHTML = html;
@@ -1247,6 +1358,8 @@
         if (isArchived(x)) return false;
         if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
       }
+      if (categoryFilter === 'para' && !isParapharm(x)) return false;
+      if (categoryFilter === 'med' && isParapharm(x)) return false;
       if (urgentOnly && !x.urgent) return false;
       if (clientOnly && !isClientOrder(x)) return false;
       if (qFilter && !`${x.nom_produit || ''} ${x.note || ''}`.toLowerCase().includes(qFilter)) return false;
@@ -1257,9 +1370,15 @@
   function getToOrderForExport() {
     return allManquants
       .filter(x => {
-        if (viewingHistoryDay) return getDayKey(x.cree_le) === viewingHistoryDay;
-        if (isArchived(x) || isChecked(x)) return false;
-        return selectedDays.size === 0 || selectedDays.has(getDayKey(x.cree_le));
+        if (viewingHistoryDay) {
+          if (getDayKey(x.cree_le) !== viewingHistoryDay) return false;
+        } else {
+          if (isArchived(x) || isChecked(x)) return false;
+          if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
+        }
+        if (categoryFilter === 'para' && !isParapharm(x)) return false;
+        if (categoryFilter === 'med' && isParapharm(x)) return false;
+        return true;
       })
       .sort((a, b) => (b.urgent === true) - (a.urgent === true));
   }
@@ -1281,33 +1400,110 @@
         </div>
       </div>`;
     if (list.length === 0) return header + '<p>Aucun produit à commander.</p>';
-    return header + list.map(r => {
-      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
-      const cli = isClientOrder(r) ? ' [CLIENT]' : '';
-      return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}${cli}</div>`;
-    }).join('');
+
+    const meds = list.filter(x => !isParapharm(x));
+    const paras = list.filter(x => isParapharm(x));
+    let body = '';
+
+    if (meds.length > 0) {
+      body += `<div class="print-section-title">Médicaments (${meds.length})</div>`;
+      body += meds.map(r => {
+        const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+        const cli = isClientOrder(r) ? ' [CLIENT]' : '';
+        return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}${cli}</div>`;
+      }).join('');
+    }
+    if (paras.length > 0) {
+      body += `<div class="print-section-title">Parapharmacie (${paras.length})</div>`;
+      body += paras.map(r => {
+        const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+        const cli = isClientOrder(r) ? ' [CLIENT]' : '';
+        return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}${cli}</div>`;
+      }).join('');
+    }
+    return header + body;
   }
 
   function buildWhatsAppText() {
     const list = getToOrderForExport();
     const subtitle = (viewingHistoryDay || selectedDays.size > 0) ? ` — ${getSelectedDaysSubtitle()}` : '';
-    return [`*Commande Pharmacy-H-R${subtitle}*`]
-      .concat(list.map(r => {
-        const u = r.urgent ? ' [URGENT]' : '';
-        const c = isClientOrder(r) ? ' [CLIENT]' : '';
-        return `- ${r.nom_produit} (x${r.quantite})${u}${c}`;
-      }))
-      .join('\n');
+    const meds = list.filter(x => !isParapharm(x));
+    const paras = list.filter(x => isParapharm(x));
+    const lines = [`*Commande Pharmacy-H-R${subtitle}*`];
+
+    const fmt = r => {
+      const u = r.urgent ? ' [URGENT]' : '';
+      const c = isClientOrder(r) ? ' [CLIENT]' : '';
+      return `- ${r.nom_produit} (x${r.quantite})${u}${c}`;
+    };
+
+    if (meds.length > 0) {
+      lines.push(`\n*💊 MÉDICAMENTS (${meds.length})*`);
+      meds.forEach(r => lines.push(fmt(r)));
+    }
+    if (paras.length > 0) {
+      lines.push(`\n*🧴 PARAPHARMACIE (${paras.length})*`);
+      paras.forEach(r => lines.push(fmt(r)));
+    }
+    return lines.join('\n');
   }
 
   function renderClientNoteHtml(note) {
     if (!note) return '';
-    // Rend le numéro de téléphone cliquable si présent ("Tél: 0550...")
     const safe = escapeHtml(note).replace(/(Tél:\s*)([0-9+\s.-]{6,})/i, (m, p1, phone) => {
       const clean = phone.replace(/\s+/g, '');
       return `${p1}<a href="tel:${clean}">${phone}</a>`;
     });
     return `<span class="client-pill">👤 ${safe}</span>`;
+  }
+
+  function renderOrderRow(r) {
+    const archived = isArchived(r);
+    const checked = isChecked(r) || archived;
+    const isCli = isClientOrder(r);
+    const isPara = isParapharm(r);
+    let cls = '';
+    if (archived) cls = 'archived';
+    else if (checked) cls = 'checked';
+    else if (r.urgent) cls = 'urgent';
+    else if (isCli) cls = 'client-row-item';
+    else if (isPara) cls = 'para-row-item';
+
+    const urgBadge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
+    const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
+    const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
+    const noteHtml = isCli
+      ? renderClientNoteHtml(r.note)
+      : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
+
+    return `
+      <div class="row-item ${cls}">
+        <div class="row-left">
+          ${archived
+            ? `<input type="checkbox" class="order-check" checked onchange="toggleArchived(${r.id}, this.checked)" title="Décocher pour remettre dans la liste active">`
+            : `<input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">`
+          }
+          <div class="row-main">
+            <div class="row-title">${archBadge}${cliBadge}${urgBadge}${escapeHtml(r.nom_produit)}</div>
+            ${noteHtml}
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn-cat ${isPara ? 'para' : ''}" onclick="toggleCategory(${r.id})" title="Basculer Médicament / Parapharmacie">${isPara ? 'Para' : 'Méd'}</button>
+          <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
+          <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
+          <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
+        </div>
+      </div>`;
+  }
+
+  function sortItems(items) {
+    return items.sort((a, b) => {
+      if (isArchived(a) !== isArchived(b)) return isArchived(a) ? 1 : -1;
+      if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
+      if (isClientOrder(a) !== isClientOrder(b)) return isClientOrder(a) ? -1 : 1;
+      return (b.urgent === true) - (a.urgent === true);
+    });
   }
 
   function renderOrders() {
@@ -1332,55 +1528,47 @@
 
     let html = '';
     Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(dayKey => {
-      const items = groups[dayKey].sort((a, b) => {
-        if (isArchived(a) !== isArchived(b)) return isArchived(a) ? 1 : -1;
-        if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
-        if (isClientOrder(a) !== isClientOrder(b)) return isClientOrder(a) ? -1 : 1;
-        return (b.urgent === true) - (a.urgent === true);
-      });
+      const dayItems = groups[dayKey];
+      const meds = sortItems(dayItems.filter(x => !isParapharm(x)));
+      const paras = sortItems(dayItems.filter(x => isParapharm(x)));
       const countLabel = viewingHistoryDay
-        ? `${items.length} produit(s)`
-        : `${items.filter(x => !isChecked(x)).length} restant(s)`;
+        ? `${dayItems.length} produit(s)`
+        : `${dayItems.filter(x => !isChecked(x)).length} restant(s)`;
+
       html += `<div class="day-heading"><span>${escapeHtml(formatDayLabel(dayKey))}</span><span>${countLabel}</span></div>`;
-      html += items.map(r => {
-        const archived = isArchived(r);
-        const checked = isChecked(r) || archived;
-        const isCli = isClientOrder(r);
-        let cls = '';
-        if (archived) cls = 'archived';
-        else if (checked) cls = 'checked';
-        else if (r.urgent) cls = 'urgent';
-        else if (isCli) cls = 'client-row-item';
 
-        const urgBadge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
-        const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
-        const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
-        const noteHtml = isCli
-          ? renderClientNoteHtml(r.note)
-          : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
-
-        return `
-          <div class="row-item ${cls}">
-            <div class="row-left">
-              ${archived
-                ? `<input type="checkbox" class="order-check" checked onchange="toggleArchived(${r.id}, this.checked)" title="Décocher pour remettre dans la liste active">`
-                : `<input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">`
-              }
-              <div class="row-main">
-                <div class="row-title">${archBadge}${cliBadge}${urgBadge}${escapeHtml(r.nom_produit)}</div>
-                ${noteHtml}
-              </div>
-            </div>
-            <div class="row-actions">
-              <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
-              <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
-              <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
-            </div>
-          </div>`;
-      }).join('');
+      if (meds.length > 0) {
+        const medLeft = viewingHistoryDay ? meds.length : meds.filter(x => !isChecked(x)).length;
+        html += `<div class="cat-section-header med"><span>💊 Médicaments</span><span>${medLeft} / ${meds.length}</span></div>`;
+        html += meds.map(renderOrderRow).join('');
+      }
+      if (paras.length > 0) {
+        const paraLeft = viewingHistoryDay ? paras.length : paras.filter(x => !isChecked(x)).length;
+        html += `<div class="cat-section-header para"><span>🧴 Parapharmacie</span><span>${paraLeft} / ${paras.length}</span></div>`;
+        html += paras.map(renderOrderRow).join('');
+      }
     });
 
     listEl.innerHTML = html;
+  }
+
+  async function toggleCategory(id) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const currentlyPara = isParapharm(item);
+    const base = cleanDetail(item.detail);
+    const newDetail = currentlyPara
+      ? `${base} ${MED_OVERRIDE_TAG}`.trim()
+      : `${base} ${PARA_TAG}`.trim();
+    item.detail = newDetail;
+    refreshUI();
+    const { error } = await db.from('manquants').update({ detail: newDetail }).eq('id', id);
+    if (error) {
+      toast('Erreur : ' + error.message);
+      loadOrders();
+    } else {
+      toast(`${item.nom_produit} → ${currentlyPara ? 'Médicament' : 'Parapharmacie'}`);
+    }
   }
 
   async function toggleOrdered(id, checked) {
@@ -1408,7 +1596,6 @@
     if (error) toast('Erreur : ' + error.message);
   }
 
-  // SUPPRESSION INSTANTANÉE SANS CONFIRMATION + OPTION ANNULER
   async function deleteItem(id) {
     const item = allManquants.find(x => x.id === id);
     if (!item) return;
@@ -1436,7 +1623,6 @@
     toast(`${restore.nom_produit} restauré`);
   }
 
-  // ARCHIVE LES COCHÉS (RESTE DANS L'HISTORIQUE)
   async function clearChecked() {
     const ids = getSelectedRows().filter(isChecked).map(x => x.id);
     if (ids.length === 0) return;
