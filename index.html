@@ -235,6 +235,26 @@
     }
     .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
+    /* CHAMP QUANTITÉ SAISIE DIRECTE */
+    .qty-input {
+      width: 58px;
+      height: 32px;
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+    }
+    .qty-input:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+
     /* BOUTONS */
     .btn {
       padding: 8px 13px;
@@ -302,21 +322,6 @@
       justify-content: center;
     }
     .btn-del:hover { background: var(--danger-soft); color: var(--danger-text); }
-    .btn-qty {
-      width: 28px;
-      height: 28px;
-      border-radius: 5px;
-      border: 1px solid var(--border-strong);
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-qty:hover { background: #e2e8f0; }
 
     /* CASE À COCHER */
     .check-wrap { display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
@@ -482,9 +487,6 @@
     .history-date { font-size: 13px; font-weight: 700; color: var(--navy); }
     .history-meta { font-size: 11px; color: var(--muted); }
 
-    .qty-ctrl { display: inline-flex; align-items: center; gap: 5px; }
-    .qty-num { min-width: 22px; text-align: center; font-weight: 700; font-size: 14px; }
-
     .empty {
       background: var(--surface);
       border: 1px dashed var(--border-strong);
@@ -533,7 +535,8 @@
       }
       .tab-btn { border-bottom: none; border-top: 3px solid transparent; padding: 12px 8px; }
       .tab-btn.active { border-top-color: var(--accent); }
-      .search-input, .note-input, .order-search { font-size: 16px; }
+      .search-input, .note-input, .order-search, .qty-input { font-size: 16px; }
+      .qty-input { width: 64px; height: 36px; }
       .order-search { max-width: 100%; width: 100%; }
       .item { flex-wrap: wrap; }
       .item-actions { margin-left: auto; }
@@ -879,6 +882,7 @@
               <div class="item-sub">${escapeHtml(m.dci)}${detail ? ` · ${escapeHtml(detail)}` : ''}</div>
             </div>
             <div class="item-actions">
+              <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
               <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Marquer urgent">!</button>
               <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>+ Ajouter</button>
             </div>
@@ -896,6 +900,7 @@
           <div class="item-sub">Hors liste (parapharmacie, produit non référencé)</div>
         </div>
         <div class="item-actions">
+          <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, '', '${mKey}')">
           <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Marquer urgent">!</button>
           <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, "", "${mKey}")'>+ Ajouter</button>
         </div>
@@ -931,8 +936,10 @@
 
   async function quickAdd(nom, detail, key) {
     const urgent = !!urgentFlags[key];
+    const qtyEl = document.getElementById('qty-' + key);
+    const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1, 10) || 1);
     const note = document.getElementById('quickNote').value.trim();
-    await insertOrMerge(nom, detail, 1, urgent, note);
+    await insertOrMerge(nom, detail, qty, urgent, note);
     document.getElementById('quickNote').value = '';
     clearSearch(true);
   }
@@ -963,7 +970,7 @@
         statut: 'a_commander', ajoute_par: par
       }]);
       if (error) return toast('Erreur : ' + error.message);
-      toast(`${nom} ajouté`);
+      toast(`${nom} (x${qty}) ajouté`);
     }
   }
 
@@ -1039,7 +1046,6 @@
     const todayKey = getDayKey(new Date().toISOString());
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
 
-    // Affiche en priorité les 3 jours les plus récents + tout jour sélectionné depuis l'historique
     const visibleDays = days.filter((d, idx) => idx < 3 || selectedDays.has(d) || d === todayKey);
 
     let html = `<button class="filter-btn ${selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${allManquants.length})</button>`;
@@ -1178,11 +1184,7 @@
               </div>
             </div>
             <div class="item-actions">
-              <div class="qty-ctrl">
-                <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-                <span class="qty-num">${r.quantite}</span>
-                <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
-              </div>
+              <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
               <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
               <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
             </div>
@@ -1197,8 +1199,9 @@
     await updateField(id, 'statut', checked ? 'commande' : 'a_commander');
   }
 
-  async function changeQty(id, newQty) {
-    if (newQty < 1) return;
+  async function changeQty(id, rawVal, inputEl) {
+    const newQty = Math.max(1, parseInt(rawVal, 10) || 1);
+    if (inputEl) inputEl.value = newQty;
     const { error } = await db.from('manquants').update({ quantite: newQty }).eq('id', id);
     if (error) toast('Erreur : ' + error.message);
   }
