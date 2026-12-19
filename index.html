@@ -2,16 +2,22 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pharmacy H-R">
+  <meta name="theme-color" content="#006837">
+  <link rel="apple-touch-icon" href="logo.jpeg">
   <title>Pharmacy-H-R — Manquants</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #f3f6f4;
       color: #1f2937;
       font-size: 13px;
+      padding-bottom: 20px;
     }
 
     /* ÉCRAN CODE PIN */
@@ -29,90 +35,70 @@
       background: #fff;
       border: 1px solid #d1d5db;
       border-top: 4px solid #006837;
-      border-radius: 10px;
-      padding: 24px 20px;
+      border-radius: 12px;
+      padding: 26px 22px;
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
     }
-    .pin-card img {
-      width: 110px;
-      height: auto;
-      margin-bottom: 10px;
-    }
-    .pin-card h2 {
-      font-size: 15px;
-      color: #004d28;
-      margin-bottom: 4px;
-    }
-    .pin-card p {
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 14px;
-    }
+    .pin-card img { width: 115px; height: auto; margin-bottom: 10px; }
+    .pin-card h2 { font-size: 17px; color: #004d28; margin-bottom: 4px; }
+    .pin-card p { font-size: 12px; color: #64748b; margin-bottom: 16px; }
     .pin-input {
       width: 100%;
-      padding: 10px;
-      font-size: 20px;
+      padding: 12px;
+      font-size: 22px;
       letter-spacing: 8px;
       text-align: center;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
     }
-    .pin-err {
-      color: #dc2626;
-      font-size: 12px;
-      min-height: 18px;
-      margin-top: 6px;
-    }
+    .pin-err { color: #dc2626; font-size: 12px; min-height: 18px; margin-top: 8px; }
 
     /* EN-TÊTE */
     header {
       background: #ffffff;
       color: #004d28;
       border-bottom: 3px solid #006837;
-      padding: 6px 14px;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand img {
-      height: 40px;
-      width: auto;
-      object-fit: contain;
-    }
-    .brand h1 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #004d28;
-      line-height: 1.2;
-    }
-    .brand span {
-      font-size: 11px;
-      color: #4b5563;
-      display: block;
-    }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .status {
-      font-size: 11px;
-      color: #006837;
-      font-weight: 600;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 38px; width: auto; object-fit: contain; }
+    .brand h1 { font-size: 14px; font-weight: 700; color: #004d28; line-height: 1.2; }
+    .brand span { font-size: 11px; color: #4b5563; display: block; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .status { font-size: 11px; color: #006837; font-weight: 600; }
 
-    /* ONGLETS */
+    /* SÉLECTEUR DE MODE (PC / iPad / Mobile) */
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #006837; color: #fff; }
+
+    /* ONGLETS HAUT (PC & iPad) */
     .tabs {
       display: flex;
       background: #fff;
@@ -120,7 +106,7 @@
     }
     .tab-btn {
       flex: 1;
-      padding: 10px;
+      padding: 11px;
       border: none;
       background: transparent;
       font-size: 13px;
@@ -135,70 +121,77 @@
       background: #eef6f1;
     }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 10px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 12px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
     .search-box, .manual-bar, .toolbar {
       display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
       align-items: center;
     }
     .manual-bar {
-      padding: 8px;
+      padding: 10px;
       background: #fff;
       border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      border-radius: 8px;
     }
     .toolbar { justify-content: space-between; }
 
     input[type="text"], input[type="number"], select {
-      padding: 6px 8px;
+      padding: 7px 9px;
       border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      font-size: 12px;
+      border-radius: 6px;
+      font-size: 13px;
       background: #fff;
+      color: #1f2937;
     }
     input[type="text"].grow { flex: 1; min-width: 160px; }
 
     .btn {
-      padding: 6px 10px;
+      padding: 7px 12px;
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
     .btn-primary { background: #006837; color: #fff; }
     .btn-primary:hover { background: #004d28; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
     .btn-red { background: #dc2626; color: #fff; }
-    .btn-xs { padding: 2px 7px; font-size: 12px; }
+    .btn-xs { padding: 3px 8px; font-size: 12px; }
 
-    .filter-group { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .filter-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .filter-btn {
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       border: 1px solid #cbd5e1;
       background: #fff;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
+      font-weight: 500;
     }
     .filter-btn.active { background: #006837; color: #fff; border-color: #006837; }
 
+    /* TABLEAU PC */
     .list-wrap {
       background: #fff;
       border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      border-radius: 8px;
       overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; }
     th, td {
-      padding: 6px 7px;
+      padding: 7px 8px;
       border-bottom: 1px solid #e5e7eb;
       text-align: left;
       vertical-align: middle;
@@ -210,53 +203,176 @@
       color: #64748b;
     }
     tr:last-child td { border-bottom: none; }
-    tr.urgent-row {
-      background: #fef2f2;
-      border-left: 4px solid #dc2626;
-    }
+    tr.urgent-row { background: #fef2f2; border-left: 4px solid #dc2626; }
     tr.done-row { opacity: 0.55; background: #f9fafb; }
+
+    /* CARTES (iPad & Mobile) */
+    .cards-grid {
+      display: none;
+      gap: 10px;
+    }
+    .card-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card-item.urgent-card {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-left: 5px solid #dc2626;
+    }
+    .card-item.done-card { opacity: 0.6; background: #f9fafb; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; color: #111827; line-height: 1.25; }
+    .card-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .card-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .card-actions select { flex: 1; }
+
     .badge-urgent {
       display: inline-block;
       background: #dc2626;
       color: #fff;
       font-size: 10px;
       font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 3px;
+      padding: 2px 6px;
+      border-radius: 4px;
       margin-right: 4px;
+      vertical-align: middle;
     }
     .note-text {
       display: inline-block;
-      margin-top: 2px;
+      margin-top: 4px;
       font-size: 11px;
       color: #9a3412;
       background: #ffedd5;
-      padding: 1px 5px;
-      border-radius: 3px;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 5px; }
     .muted { color: #64748b; font-size: 11px; }
 
     .toast {
       position: fixed;
-      bottom: 14px;
-      right: 14px;
+      bottom: 20px;
+      right: 16px;
       background: #111827;
       color: #fff;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
       display: none;
       z-index: 1000;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    /* ========== MODE IPAD (GRILLE 2 COLONNES + TACTILE) ========== */
+    body.mode-tablet .list-wrap { display: none; }
+    body.mode-tablet .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    body.mode-tablet .btn,
+    body.mode-tablet input[type="text"],
+    body.mode-tablet input[type="number"],
+    body.mode-tablet select {
+      min-height: 40px;
+      font-size: 14px;
+    }
+    body.mode-tablet .btn-xs { min-height: 36px; min-width: 36px; font-size: 15px; }
+    body.mode-tablet .tab-btn { padding: 13px; font-size: 14px; }
+
+    /* ========== MODE MOBILE (1 COLONNE + BARRE EN BAS + ANTI-ZOOM iOS) ========== */
+    body.mode-mobile { padding-bottom: 78px; }
+    body.mode-mobile .list-wrap { display: none; }
+    body.mode-mobile .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    body.mode-mobile .container { padding: 10px; }
+    body.mode-mobile .brand span { display: none; }
+    body.mode-mobile .status { display: none; }
+    body.mode-mobile header { padding: 8px 10px; }
+    body.mode-mobile .brand img { height: 32px; }
+    body.mode-mobile input[type="text"],
+    body.mode-mobile input[type="number"],
+    body.mode-mobile select {
+      font-size: 16px; /* Évite le zoom automatique sur iPhone/iPad */
+      min-height: 42px;
+    }
+    body.mode-mobile .btn {
+      min-height: 42px;
+      font-size: 14px;
+      padding: 8px 12px;
+    }
+    body.mode-mobile .btn-xs {
+      min-height: 38px;
+      min-width: 38px;
+      font-size: 16px;
+    }
+    body.mode-mobile .search-box > *,
+    body.mode-mobile .manual-bar > * { width: 100%; }
+    body.mode-mobile .manual-bar .half { width: calc(50% - 4px) !important; }
+    body.mode-mobile .toolbar { flex-direction: column; align-items: stretch; }
+    body.mode-mobile .filter-group { width: 100%; }
+    body.mode-mobile .filter-group .filter-btn { flex: 1; text-align: center; }
+    body.mode-mobile .filter-group select,
+    body.mode-mobile .filter-group input[type="text"] { width: 100%; margin-left: 0 !important; }
+    body.mode-mobile .toolbar-actions { display: flex; width: 100%; gap: 6px; }
+    body.mode-mobile .toolbar-actions .btn { flex: 1; }
+    body.mode-mobile .toast {
+      bottom: 76px;
+      left: 12px;
+      right: 12px;
+      text-align: center;
+    }
+    /* Barre de navigation fixée en bas sur Mobile */
+    body.mode-mobile .tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: none;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+      z-index: 60;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    body.mode-mobile .tab-btn {
+      border-bottom: none;
+      border-top: 3px solid transparent;
+      padding: 13px 6px;
+      font-size: 13px;
+    }
+    body.mode-mobile .tab-btn.active {
+      border-top-color: #006837;
     }
 
     @media print {
-      #pinScreen, .tabs, .toolbar, .btn-red, .qty-ctrl button { display: none !important; }
-      body { background: #fff; }
+      #pinScreen, .tabs, .toolbar, .btn-red, .qty-ctrl button, .mode-switch, .cards-grid { display: none !important; }
+      .list-wrap { display: block !important; }
+      body { background: #fff; padding-bottom: 0 !important; }
       .container { max-width: 100%; padding: 0; }
       .panel { display: none !important; }
       #tab-commandes { display: block !important; }
@@ -272,7 +388,7 @@
     <h2>Pharmacy-H-R</h2>
     <p>By dr.Hamza Reguig Wassila</p>
     <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()">
-    <button class="btn btn-primary" style="width:100%;padding:9px;" onclick="checkPin()">Entrer</button>
+    <button class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;" onclick="checkPin()">Entrer</button>
     <div class="pin-err" id="pinErr"></div>
   </div>
 </div>
@@ -287,53 +403,65 @@
     </div>
   </div>
   <div class="header-right">
+    <div class="mode-switch" title="Choisir le format d'affichage">
+      <button class="mode-btn" id="m-auto" onclick="setViewMode('auto')">Auto</button>
+      <button class="mode-btn" id="m-pc" onclick="setViewMode('pc')">PC</button>
+      <button class="mode-btn" id="m-tablet" onclick="setViewMode('tablet')">iPad</button>
+      <button class="mode-btn" id="m-mobile" onclick="setViewMode('mobile')">Mobile</button>
+    </div>
     <div class="status" id="connStatus">Connexion...</div>
-    <button class="btn btn-outline btn-xs" onclick="lockApp()" title="Verrouiller">Verrouiller</button>
+    <button class="btn btn-outline btn-xs" onclick="lockApp()" title="Verrouiller">🔒</button>
   </div>
 </header>
 
-<!-- 2 ONGLETS -->
+<!-- 2 ONGLETS (en haut sur PC/iPad, fixés en bas sur Mobile) -->
 <div class="tabs">
   <button class="tab-btn active" onclick="showTab('saisie', this)">1. Taper les manquants</button>
-  <button class="tab-btn" onclick="showTab('commandes', this)">2. Manquants &amp; Commandes (<span id="countBadge">0</span>)</button>
+  <button class="tab-btn" onclick="showTab('commandes', this)">2. Commandes (<span id="countBadge">0</span>)</button>
 </div>
 
 <div class="container">
   <!-- ONGLET 1 : SAISIE -->
   <div id="tab-saisie" class="panel active">
     <div class="search-box">
-      <input type="text" id="searchInput" class="grow" placeholder="Rechercher un médicament ou DCI (ex: Doliprane, Artiz, Amoxicilline)..." oninput="debouncedSearch()">
+      <input type="text" id="searchInput" class="grow" placeholder="Rechercher médicament ou DCI (ex: Doliprane, Artiz)..." oninput="debouncedSearch()">
       <input type="text" id="staffName" placeholder="Ajouté par (initiales)" style="width:140px;" oninput="localStorage.setItem('phr_staff', this.value)">
       <input type="text" id="quickNote" placeholder="Note optionnelle (ex: client 17h)" style="width:190px;">
     </div>
 
     <div class="manual-bar">
-      <span class="muted">Produit hors liste :</span>
-      <input type="text" id="manualName" class="grow" placeholder="Nom du produit (parapharmacie, etc.)">
-      <input type="number" id="manualQty" value="1" min="1" style="width:52px;">
-      <select id="manualGrossiste" style="width:130px;"></select>
-      <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
-        <input type="checkbox" id="manualUrgent"> Urgent
+      <span class="muted" style="font-weight:600;">Hors liste (parapharmacie, etc.) :</span>
+      <input type="text" id="manualName" class="grow" placeholder="Nom du produit">
+      <input type="number" id="manualQty" class="half" value="1" min="1" style="width:60px;">
+      <select id="manualGrossiste" class="half" style="width:135px;"></select>
+      <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input type="checkbox" id="manualUrgent" style="width:18px;height:18px;"> Urgent
       </label>
       <button class="btn btn-primary" onclick="addManual()">+ Ajouter</button>
     </div>
 
+    <!-- VUE TABLEAU (PC) -->
     <div class="list-wrap">
       <table>
         <thead>
           <tr>
             <th>Médicament / DCI</th>
             <th>Forme &amp; Dosage</th>
-            <th style="width:55px;">Qté</th>
-            <th style="width:125px;">Grossiste</th>
-            <th style="width:60px;">Urgent</th>
-            <th style="width:82px;">Action</th>
+            <th style="width:60px;">Qté</th>
+            <th style="width:128px;">Grossiste</th>
+            <th style="width:62px;">Urgent</th>
+            <th style="width:86px;">Action</th>
           </tr>
         </thead>
         <tbody id="resultsBody">
-          <tr><td colspan="6" class="muted" style="padding:14px;text-align:center;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</td></tr>
+          <tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- VUE CARTES (iPad & Mobile) -->
+    <div class="cards-grid" id="resultsCards">
+      <div class="card-item" style="text-align:center;color:#64748b;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</div>
     </div>
   </div>
 
@@ -347,31 +475,37 @@
         <select id="filterGrossiste" onchange="renderOrders()" style="margin-left:4px;">
           <option value="">Tous grossistes</option>
         </select>
-        <input type="text" id="orderSearch" placeholder="Chercher dans la liste..." oninput="renderOrders()" style="width:160px;">
+        <input type="text" id="orderSearch" placeholder="Chercher dans la liste..." oninput="renderOrders()" style="width:165px;">
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button class="btn btn-outline" onclick="clearReceived()" id="btnClearRecu" style="display:none;">Vider les reçus</button>
+      <div class="toolbar-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="clearReceived()" id="btnClearRecu" style="display:none;">Vider reçus</button>
         <button class="btn btn-green" onclick="copyWhatsApp()">Copier WhatsApp</button>
         <button class="btn btn-outline" onclick="window.print()">Imprimer</button>
       </div>
     </div>
 
+    <!-- VUE TABLEAU (PC) -->
     <div class="list-wrap">
       <table>
         <thead>
           <tr>
             <th>Produit &amp; Note</th>
-            <th style="width:92px;">Qté</th>
-            <th style="width:120px;">Grossiste</th>
-            <th style="width:95px;">Ajouté</th>
-            <th style="width:118px;">Statut</th>
-            <th style="width:36px;"></th>
+            <th style="width:98px;">Qté</th>
+            <th style="width:125px;">Grossiste</th>
+            <th style="width:98px;">Ajouté</th>
+            <th style="width:122px;">Statut</th>
+            <th style="width:38px;"></th>
           </tr>
         </thead>
         <tbody id="ordersBody">
-          <tr><td colspan="6" class="muted" style="padding:14px;text-align:center;">Chargement...</td></tr>
+          <tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">Chargement...</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- VUE CARTES (iPad & Mobile) -->
+    <div class="cards-grid" id="ordersCards">
+      <div class="card-item" style="text-align:center;color:#64748b;">Chargement...</div>
     </div>
   </div>
 </div>
@@ -382,7 +516,7 @@
   // === RÉGLAGES PRINCIPAUX ===
   const SUPABASE_URL = 'https://xdzwvndremutoaojxtwl.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_18wYLoXRuyYakuNUG16v0g_XEhzeftR';
-  const APP_PIN = '1234'; // Changez ce code à 4 chiffres si vous voulez
+  const APP_PIN = '1234';
   const GROSSISTES = ['Grossiste 1', 'Grossiste 2', 'Grossiste 3', 'Labo direct'];
   // ===========================
 
@@ -390,14 +524,44 @@
   let allManquants = [];
   let currentFilter = 'a_commander';
   let searchTimer = null;
+  let lastResults = [];
 
-  // Initialisation PIN & initiales mémorisées
+  // Gestion des 3 modes d'affichage : PC / iPad / Mobile / Auto
+  function applyViewMode() {
+    const saved = localStorage.getItem('phr_view_mode') || 'auto';
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById('m-' + saved);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    let effective = saved;
+    if (saved === 'auto') {
+      const w = window.innerWidth;
+      if (w <= 680) effective = 'mobile';
+      else if (w <= 1024) effective = 'tablet';
+      else effective = 'pc';
+    }
+    document.body.classList.remove('mode-pc', 'mode-tablet', 'mode-mobile');
+    document.body.classList.add('mode-' + effective);
+    renderSearchResults(lastResults);
+    renderOrders();
+  }
+
+  function setViewMode(mode) {
+    localStorage.setItem('phr_view_mode', mode);
+    applyViewMode();
+  }
+  window.addEventListener('resize', () => {
+    if ((localStorage.getItem('phr_view_mode') || 'auto') === 'auto') {
+      applyViewMode();
+    }
+  });
+
+  // PIN & initiales
   if (localStorage.getItem('phr_unlocked') === '1') {
     document.getElementById('pinScreen').style.display = 'none';
   }
   document.getElementById('staffName').value = localStorage.getItem('phr_staff') || '';
 
-  // Remplir les menus déroulants Grossistes
   function initGrossistes() {
     const manualSel = document.getElementById('manualGrossiste');
     const filterSel = document.getElementById('filterGrossiste');
@@ -430,7 +594,7 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 2400);
+    setTimeout(() => t.style.display = 'none', 2300);
   }
 
   function showTab(name, btn) {
@@ -438,13 +602,14 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function setFilter(f, btn) {
     currentFilter = f;
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('btnClearRecu').style.display = (f === 'recu') ? 'inline-block' : 'none';
+    document.getElementById('btnClearRecu').style.display = (f === 'recu') ? 'inline-flex' : 'none';
     renderOrders();
   }
 
@@ -475,9 +640,11 @@
 
   async function searchMedicaments() {
     const q = document.getElementById('searchInput').value.trim();
-    const tbody = document.getElementById('resultsBody');
     if (q.length < 2) {
-      tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:14px;text-align:center;">Tapez au moins 2 lettres pour chercher.</td></tr>';
+      lastResults = [];
+      const msg = 'Tapez au moins 2 lettres pour chercher.';
+      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
+      document.getElementById('resultsCards').innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
       return;
     }
     const { data, error } = await db
@@ -487,34 +654,68 @@
       .limit(30);
 
     if (error) {
-      tbody.innerHTML = `<tr><td colspan="6" style="color:#dc2626;padding:12px;">Erreur Supabase : ${escapeHtml(error.message)}</td></tr>`;
+      const errMsg = `Erreur Supabase : ${escapeHtml(error.message)}`;
+      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="6" style="color:#dc2626;padding:12px;">${errMsg}</td></tr>`;
+      document.getElementById('resultsCards').innerHTML = `<div class="card-item" style="color:#dc2626;">${errMsg}</div>`;
       return;
     }
+    lastResults = data || [];
+    renderSearchResults(lastResults);
+  }
+
+  function renderSearchResults(data) {
+    const tbody = document.getElementById('resultsBody');
+    const cards = document.getElementById('resultsCards');
     if (!data || data.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:14px;text-align:center;">Aucun résultat. Utilisez le champ "Produit hors liste" au-dessus.</td></tr>';
+      const q = document.getElementById('searchInput').value.trim();
+      const msg = q.length < 2
+        ? 'Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.'
+        : 'Aucun résultat. Utilisez le champ "Hors liste" au-dessus.';
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
+      cards.innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
       return;
     }
 
-    const gOpts = '<option value="">-</option>' + GROSSISTES.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+    const gOpts = '<option value="">Grossiste</option>' + GROSSISTES.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+    const isCardMode = document.body.classList.contains('mode-mobile') || document.body.classList.contains('mode-tablet');
+    const pfx = isCardMode ? 'c-' : 't-';
 
     tbody.innerHTML = data.map(m => {
       const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
       return `
         <tr>
-          <td>
-            <strong>${escapeHtml(m.nom || m.dci)}</strong><br>
-            <span class="muted">${escapeHtml(m.dci)}</span>
-          </td>
+          <td><strong>${escapeHtml(m.nom || m.dci)}</strong><br><span class="muted">${escapeHtml(m.dci)}</span></td>
           <td class="muted">${escapeHtml(detail)}</td>
-          <td><input type="number" id="qty-${m.id}" value="1" min="1" style="width:48px;padding:4px;"></td>
-          <td><select id="gro-${m.id}" style="width:115px;padding:4px;">${gOpts}</select></td>
-          <td><label style="font-size:11px;cursor:pointer;"><input type="checkbox" id="urg-${m.id}"> Urg.</label></td>
-          <td><button class="btn btn-primary" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)})'>+ Ajouter</button></td>
+          <td><input type="number" id="t-qty-${m.id}" value="1" min="1" style="width:52px;padding:4px;"></td>
+          <td><select id="t-gro-${m.id}" style="width:118px;padding:4px;">${gOpts}</select></td>
+          <td><label style="font-size:11px;cursor:pointer;"><input type="checkbox" id="t-urg-${m.id}"> Urg.</label></td>
+          <td><button class="btn btn-primary" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "t-")'>+ Ajouter</button></td>
         </tr>`;
+    }).join('');
+
+    cards.innerHTML = data.map(m => {
+      const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+      return `
+        <div class="card-item">
+          <div>
+            <div class="card-title">${escapeHtml(m.nom || m.dci)}</div>
+            <div class="card-sub">${escapeHtml(m.dci)}</div>
+            ${detail ? `<div class="muted" style="margin-top:2px;">${escapeHtml(detail)}</div>` : ''}
+          </div>
+          <div class="card-actions">
+            <input type="number" id="c-qty-${m.id}" value="1" min="1" style="width:62px;text-align:center;">
+            <select id="c-gro-${m.id}">${gOpts}</select>
+          </div>
+          <div class="card-row">
+            <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#b91c1c;">
+              <input type="checkbox" id="c-urg-${m.id}" style="width:20px;height:20px;"> Urgent
+            </label>
+            <button class="btn btn-primary" style="flex:1;max-width:160px;" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "${pfx}")'>+ Ajouter</button>
+          </div>
+        </div>`;
     }).join('');
   }
 
-  // Ajout intelligent avec détection de doublon
   async function insertOrMerge(nom, detail, qty, urgent, grossiste, note) {
     const par = document.getElementById('staffName').value.trim();
     const existing = allManquants.find(x =>
@@ -529,23 +730,15 @@
       const newNote = note ? (existing.note ? `${existing.note} / ${note}` : note) : (existing.note || '');
       const newGrossiste = grossiste || existing.grossiste || '';
       const { error } = await db.from('manquants').update({
-        quantite: newQty,
-        urgent: newUrgent,
-        note: newNote,
-        grossiste: newGrossiste
+        quantite: newQty, urgent: newUrgent, note: newNote, grossiste: newGrossiste
       }).eq('id', existing.id);
       if (error) return toast('Erreur : ' + error.message);
-      toast(`Déjà dans la liste : ${nom} passé à x${newQty}`);
+      toast(`Déjà listé : ${nom} passé à x${newQty}`);
     } else {
       const { error } = await db.from('manquants').insert([{
-        nom_produit: nom,
-        detail: detail,
-        quantite: qty,
-        urgent: urgent,
-        grossiste: grossiste || '',
-        note: note || '',
-        statut: 'a_commander',
-        ajoute_par: par
+        nom_produit: nom, detail, quantite: qty, urgent,
+        grossiste: grossiste || '', note: note || '',
+        statut: 'a_commander', ajoute_par: par
       }]);
       if (error) return toast('Erreur : ' + error.message);
       toast(`${nom} ajouté !`);
@@ -553,15 +746,18 @@
     document.getElementById('quickNote').value = '';
   }
 
-  async function addFromDb(id, nom, detail) {
-    const qty = Math.max(1, parseInt(document.getElementById('qty-' + id).value) || 1);
-    const urgent = document.getElementById('urg-' + id).checked;
-    const grossiste = document.getElementById('gro-' + id).value;
+  async function addFromDb(id, nom, detail, pfx) {
+    const qtyEl = document.getElementById(pfx + 'qty-' + id);
+    const urgEl = document.getElementById(pfx + 'urg-' + id);
+    const groEl = document.getElementById(pfx + 'gro-' + id);
+    const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1) || 1);
+    const urgent = urgEl ? urgEl.checked : false;
+    const grossiste = groEl ? groEl.value : '';
     const note = document.getElementById('quickNote').value.trim();
 
     await insertOrMerge(nom, detail, qty, urgent, grossiste, note);
-    document.getElementById('qty-' + id).value = 1;
-    document.getElementById('urg-' + id).checked = false;
+    if (qtyEl) qtyEl.value = 1;
+    if (urgEl) urgEl.checked = false;
   }
 
   async function addManual() {
@@ -599,6 +795,7 @@
 
   function renderOrders() {
     const tbody = document.getElementById('ordersBody');
+    const cards = document.getElementById('ordersCards');
     const gFilter = document.getElementById('filterGrossiste').value;
     const qFilter = document.getElementById('orderSearch').value.trim().toLowerCase();
 
@@ -614,7 +811,9 @@
     });
 
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:14px;text-align:center;">Aucun produit dans cette liste.</td></tr>';
+      const msg = 'Aucun produit dans cette liste.';
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
+      cards.innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
       return;
     }
 
@@ -624,7 +823,6 @@
       const gOpts = '<option value="">-</option>' + GROSSISTES.map(g =>
         `<option value="${escapeHtml(g)}" ${r.grossiste === g ? 'selected' : ''}>${escapeHtml(g)}</option>`
       ).join('');
-
       return `
         <tr class="${cls}">
           <td>
@@ -635,19 +833,12 @@
           <td>
             <div class="qty-ctrl">
               <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-              <strong style="min-width:18px;text-align:center;">${r.quantite}</strong>
+              <strong style="min-width:20px;text-align:center;">${r.quantite}</strong>
               <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
             </div>
           </td>
-          <td>
-            <select style="width:112px;padding:4px;" onchange="updateField(${r.id}, 'grossiste', this.value)">
-              ${gOpts}
-            </select>
-          </td>
-          <td class="muted">
-            ${escapeHtml(r.ajoute_par || '-')}<br>
-            ${escapeHtml(formatDate(r.cree_le))}
-          </td>
+          <td><select style="width:116px;padding:4px;" onchange="updateField(${r.id}, 'grossiste', this.value)">${gOpts}</select></td>
+          <td class="muted">${escapeHtml(r.ajoute_par || '-')}<br>${escapeHtml(formatDate(r.cree_le))}</td>
           <td>
             <select style="padding:4px;" onchange="updateField(${r.id}, 'statut', this.value)">
               <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
@@ -657,6 +848,41 @@
           </td>
           <td><button class="btn btn-red btn-xs" onclick="deleteItem(${r.id})">×</button></td>
         </tr>`;
+    }).join('');
+
+    cards.innerHTML = rows.map(r => {
+      const cls = r.statut === 'recu' ? 'done-card' : (r.urgent ? 'urgent-card' : '');
+      const badge = r.urgent ? '<span class="badge-urgent">URGENT</span>' : '';
+      const gOpts = '<option value="">Sans grossiste</option>' + GROSSISTES.map(g =>
+        `<option value="${escapeHtml(g)}" ${r.grossiste === g ? 'selected' : ''}>${escapeHtml(g)}</option>`
+      ).join('');
+      return `
+        <div class="card-item ${cls}">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${badge}${escapeHtml(r.nom_produit)}</div>
+              ${r.detail ? `<div class="card-sub">${escapeHtml(r.detail)}</div>` : ''}
+              ${r.note ? `<span class="note-text">${escapeHtml(r.note)}</span>` : ''}
+            </div>
+            <button class="btn btn-red btn-xs" onclick="deleteItem(${r.id})">×</button>
+          </div>
+          <div class="card-row">
+            <div class="qty-ctrl">
+              <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
+              <strong style="min-width:26px;text-align:center;font-size:15px;">${r.quantite}</strong>
+              <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
+            </div>
+            <span class="muted">${escapeHtml(r.ajoute_par || '-')} · ${escapeHtml(formatDate(r.cree_le))}</span>
+          </div>
+          <div class="card-actions">
+            <select onchange="updateField(${r.id}, 'grossiste', this.value)">${gOpts}</select>
+            <select onchange="updateField(${r.id}, 'statut', this.value)">
+              <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
+              <option value="commande" ${r.statut==='commande'?'selected':''}>Commandé</option>
+              <option value="recu" ${r.statut==='recu'?'selected':''}>Reçu</option>
+            </select>
+          </div>
+        </div>`;
     }).join('');
   }
 
@@ -715,6 +941,7 @@
     .subscribe();
 
   initGrossistes();
+  applyViewMode();
   loadOrders();
 </script>
 </body>
