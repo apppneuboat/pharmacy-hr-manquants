@@ -172,12 +172,7 @@
       flex-direction: column;
       gap: 8px;
     }
-    .search-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .search-row { position: relative; display: flex; align-items: center; gap: 8px; }
     .search-input {
       width: 100%;
       padding: 11px 38px 11px 14px;
@@ -258,8 +253,6 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-soft { background: var(--primary-soft); color: var(--primary-text); border-color: #a7f3d0; }
-    .btn-soft:hover { background: #d1fae5; }
     .btn-outline { background: var(--surface); border-color: var(--border); color: #374151; }
     .btn-outline:hover { background: var(--bg); border-color: var(--border-strong); }
     .btn-icon {
@@ -326,12 +319,34 @@
     }
     .btn-qty:hover { background: #e5e7eb; }
 
-    /* LISTE DE RÉSULTATS & COMMANDES (UNIFIÉE, PROPRE) */
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* CHECKBOX COMMANDE */
+    .check-wrap {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
+    .order-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* LISTES */
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .day-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 14px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .day-heading:first-child { margin-top: 2px; }
     .item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -347,7 +362,21 @@
       border-left: 4px solid var(--danger);
       background: #fffafa;
     }
-    .item.done { opacity: 0.6; }
+    .item.checked {
+      background: #f9fafb;
+      opacity: 0.6;
+    }
+    .item.checked .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
     .item-main { flex: 1; min-width: 0; }
     .item-title {
       font-size: 14px;
@@ -355,11 +384,7 @@
       color: var(--text);
       word-break: break-word;
     }
-    .item-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .item-actions {
       display: flex;
       align-items: center;
@@ -402,7 +427,7 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .filters {
+    .day-filters {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
@@ -500,14 +525,14 @@
       }
       .search-input, .note-input, .order-search { font-size: 16px; }
       .order-search { max-width: 100%; width: 100%; }
-      .item { flex-direction: column; align-items: stretch; gap: 10px; }
-      .item-actions { justify-content: space-between; width: 100%; }
+      .item { flex-wrap: wrap; }
+      .item-actions { margin-left: auto; }
       .actions-group { width: 100%; }
       .actions-group .btn { flex: 1; }
       .toast { bottom: 76px; }
     }
 
-    /* ========== IMPRESSION TEXTE SIMPLE FAÇON WHATSAPP ========== */
+    /* ========== IMPRESSION TEXTE SIMPLE + LOGO ========== */
     @media print {
       body * { visibility: hidden !important; }
       #printArea, #printArea * { visibility: visible !important; }
@@ -522,20 +547,39 @@
         top: 0;
         left: 0;
         width: 100%;
-        padding: 18px 22px;
+        padding: 18px 24px;
         color: #000;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 14px;
-        line-height: 1.7;
+        line-height: 1.75;
       }
-      #printArea h2 {
-        font-size: 16px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid #000;
-        padding-bottom: 4px;
+      .print-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 1.5px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
       }
-      #printArea .print-line { white-space: pre-wrap; margin-bottom: 2px; }
-      #printArea .print-urgent { font-weight: 700; }
+      .print-header img {
+        height: 54px;
+        width: auto;
+        object-fit: contain;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-header h2 {
+        font-size: 18px;
+        margin: 0;
+        color: #000;
+      }
+      .print-header p {
+        font-size: 12px;
+        color: #333;
+        margin: 2px 0 0;
+      }
+      .print-line { white-space: pre-wrap; margin-bottom: 2px; }
+      .print-urgent { font-weight: 700; }
     }
   </style>
 </head>
@@ -585,7 +629,7 @@
         <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un médicament, DCI ou parapharmacie..." oninput="onSearchInput()" autocomplete="off">
         <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
       </div>
-      <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: promis client 17h, tél...) — facultatif">
+      <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: promis client 17h) — facultatif">
     </div>
 
     <div class="recents-wrap" id="recentsWrap" style="display:none;">
@@ -598,21 +642,14 @@
     </div>
   </div>
 
-  <!-- ONGLET 2 : COMMANDES -->
+  <!-- ONGLET 2 : LISTE DES COMMANDES PAR JOUR -->
   <div id="tab-commandes" class="panel">
     <div class="toolbar">
-      <div class="filters">
-        <button class="pill active" id="f-a_commander" onclick="setFilter('a_commander')">À commander (0)</button>
-        <button class="pill" id="f-commande" onclick="setFilter('commande')">Commandé (0)</button>
-        <button class="pill" id="f-recu" onclick="setFilter('recu')">Reçu (0)</button>
-        <button class="pill" id="f-rupture" onclick="setFilter('rupture')">Rupture (0)</button>
-        <button class="pill urg-filter" id="f-urgOnly" onclick="toggleUrgOnly()">! Urgents</button>
-      </div>
+      <div class="day-filters" id="dayFilters"></div>
       <div class="toolbar-row">
-        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer la liste..." oninput="renderOrders()">
+        <input type="text" id="orderSearch" class="order-search" placeholder="Chercher dans la liste..." oninput="renderOrders()">
         <div class="actions-group">
-          <button class="btn btn-outline" id="btnMarkAll" onclick="markAllOrdered()" style="display:none;">Tout → Commandé</button>
-          <button class="btn btn-outline" id="btnClearRecu" onclick="clearReceived()" style="display:none;">Vider reçus</button>
+          <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Vider cochés</button>
           <button class="btn btn-primary" onclick="copyWhatsApp()">Copier WhatsApp</button>
           <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
         </div>
@@ -625,7 +662,7 @@
   </div>
 </div>
 
-<!-- ZONE D'IMPRESSION TEXTE SIMPLE -->
+<!-- ZONE D'IMPRESSION TEXTE SIMPLE AVEC LOGO -->
 <div id="printArea"></div>
 
 <div class="toast" id="toast"></div>
@@ -639,11 +676,11 @@
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   let allManquants = [];
-  let currentFilter = 'a_commander';
+  let selectedDays = new Set(); // vide = tous les jours
   let urgentOnly = false;
   let searchTimer = null;
   let lastResults = [];
-  let urgentFlags = {}; // état du bouton ! pour chaque résultat de recherche
+  let urgentFlags = {};
 
   // PIN & initiales
   if (localStorage.getItem('phr_unlocked') === '1') {
@@ -712,32 +749,37 @@
     }
   }
 
-  function setFilter(f) {
-    currentFilter = f;
-    ['a_commander', 'commande', 'recu', 'rupture'].forEach(key => {
-      document.getElementById('f-' + key).classList.toggle('active', key === f);
-    });
-    updateActionButtons();
-    renderOrders();
-  }
-
-  function toggleUrgOnly() {
-    urgentOnly = !urgentOnly;
-    document.getElementById('f-urgOnly').classList.toggle('active', urgentOnly);
-    renderOrders();
-  }
-
-  function updateActionButtons() {
-    const pendingCount = allManquants.filter(x => x.statut === 'a_commander').length;
-    const recuCount = allManquants.filter(x => x.statut === 'recu').length;
-    document.getElementById('btnMarkAll').style.display = (currentFilter === 'a_commander' && pendingCount > 0) ? 'inline-flex' : 'none';
-    document.getElementById('btnClearRecu').style.display = (currentFilter === 'recu' && recuCount > 0) ? 'inline-flex' : 'none';
-  }
-
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({
       '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
     }[m]));
+  }
+
+  // Clé de date YYYY-MM-DD en heure locale
+  function getDayKey(iso) {
+    if (!iso) return 'inconnue';
+    const d = new Date(iso);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDayLabel(dayKey) {
+    if (dayKey === 'inconnue') return 'Autres';
+    const [y, m, d] = dayKey.split('-').map(Number);
+    const target = new Date(y, m - 1, d);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((today - target) / 86400000);
+    const shortDate = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+    if (diff === 0) return `Aujourd'hui (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`;
+    if (diff === 1) return `Hier (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`;
+    return shortDate;
+  }
+
+  function isChecked(item) {
+    return item.statut === 'commande' || item.statut === 'recu';
   }
 
   function onSearchInput() {
@@ -761,7 +803,7 @@
     const n = (nom || '').trim().toLowerCase();
     const d = (detail || '').trim().toLowerCase();
     const pending = allManquants.find(x =>
-      x.statut === 'a_commander' &&
+      !isChecked(x) &&
       (x.nom_produit || '').trim().toLowerCase() === n &&
       (x.detail || '').trim().toLowerCase() === d
     );
@@ -769,11 +811,11 @@
       return `<span class="badge badge-info">Déjà listé x${pending.quantite}</span>`;
     }
     const ordered = allManquants.find(x =>
-      x.statut === 'commande' &&
+      isChecked(x) &&
       (x.nom_produit || '').trim().toLowerCase() === n
     );
     if (ordered) {
-      return `<span class="badge badge-warn">Déjà commandé x${ordered.quantite}</span>`;
+      return `<span class="badge badge-warn">Déjà coché x${ordered.quantite}</span>`;
     }
     return '';
   }
@@ -832,7 +874,6 @@
       }).join('');
     }
 
-    // Bouton d'ajout manuel (hors liste / parapharmacie) toujours proposé à la fin
     const mKey = 'manual';
     const mUrg = !!urgentFlags[mKey];
     const mBadge = getExistingStatusBadge(q, '');
@@ -857,7 +898,6 @@
     const list = document.getElementById('recentsList');
     if (q.length >= 2) { wrap.style.display = 'none'; return; }
 
-    // Top 8 derniers produits distincts
     const seen = new Set();
     const recents = [];
     for (const item of allManquants) {
@@ -887,8 +927,10 @@
 
   async function insertOrMerge(nom, detail, qty, urgent, note) {
     const par = (localStorage.getItem('phr_staff') || '').trim();
+    const todayKey = getDayKey(new Date().toISOString());
     const existing = allManquants.find(x =>
-      x.statut === 'a_commander' &&
+      !isChecked(x) &&
+      getDayKey(x.cree_le) === todayKey &&
       (x.nom_produit || '').trim().toLowerCase() === nom.trim().toLowerCase() &&
       (x.detail || '').trim().toLowerCase() === (detail || '').trim().toLowerCase()
     );
@@ -917,7 +959,6 @@
     const { data, error } = await db
       .from('manquants')
       .select('*')
-      .order('urgent', { ascending: false })
       .order('cree_le', { ascending: false });
 
     const statusEl = document.getElementById('connStatus');
@@ -930,56 +971,57 @@
     statusEl.classList.remove('err');
     allManquants = data || [];
 
-    // Mise à jour des compteurs
-    const cPending = allManquants.filter(x => x.statut === 'a_commander').length;
-    const cCmd = allManquants.filter(x => x.statut === 'commande').length;
-    const cRecu = allManquants.filter(x => x.statut === 'recu').length;
-    const cRup = allManquants.filter(x => x.statut === 'rupture').length;
+    // Nettoie les jours sélectionnés qui n'existent plus
+    const existingDays = new Set(allManquants.map(x => getDayKey(x.cree_le)));
+    selectedDays.forEach(d => { if (!existingDays.has(d)) selectedDays.delete(d); });
 
-    document.getElementById('countBadge').textContent = cPending;
-    document.getElementById('f-a_commander').textContent = `À commander (${cPending})`;
-    document.getElementById('f-commande').textContent = `Commandé (${cCmd})`;
-    document.getElementById('f-recu').textContent = `Reçu (${cRecu})`;
-    document.getElementById('f-rupture').textContent = `Rupture (${cRup})`;
+    const uncheckedCount = allManquants.filter(x => !isChecked(x)).length;
+    document.getElementById('countBadge').textContent = uncheckedCount;
 
-    updateActionButtons();
+    renderDayFilters();
     renderOrders();
     renderRecents();
   }
 
-  function getSortedToOrder() {
-    return allManquants
-      .filter(x => x.statut === 'a_commander')
-      .sort((a, b) => (b.urgent === true) - (a.urgent === true));
-  }
-
-  function buildPlainOrderText(forPrint = false) {
-    const list = getSortedToOrder();
-    if (forPrint) {
-      if (list.length === 0) return '<h2>Commande Pharmacy-H-R</h2><p>Aucun produit à commander.</p>';
-      const lines = list.map(r => {
-        const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
-        return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}</div>`;
-      }).join('');
-      return `<h2>Commande Pharmacy-H-R</h2>${lines}`;
+  function toggleDay(dayKey) {
+    if (dayKey === '__all__') {
+      selectedDays.clear();
     } else {
-      const lines = ['*Commande Pharmacy-H-R*'];
-      list.forEach(r => {
-        const u = r.urgent ? ' [URGENT]' : '';
-        lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
-      });
-      return lines.join('\n');
+      if (selectedDays.has(dayKey)) selectedDays.delete(dayKey);
+      else selectedDays.add(dayKey);
     }
+    renderDayFilters();
+    renderOrders();
   }
 
-  function renderOrders() {
-    const listEl = document.getElementById('ordersList');
+  function toggleUrgOnly() {
+    urgentOnly = !urgentOnly;
+    renderDayFilters();
+    renderOrders();
+  }
+
+  function renderDayFilters() {
+    const container = document.getElementById('dayFilters');
+    const dayCounts = {};
+    allManquants.forEach(x => {
+      const k = getDayKey(x.cree_le);
+      dayCounts[k] = (dayCounts[k] || 0) + 1;
+    });
+    const days = Object.keys(dayCounts).sort((a, b) => b.localeCompare(a));
+
+    let html = `<button class="pill ${selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous les jours (${allManquants.length})</button>`;
+    days.forEach(d => {
+      const active = selectedDays.has(d) ? 'active' : '';
+      html += `<button class="pill ${active}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${dayCounts[d]})</button>`;
+    });
+    html += `<button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
+    container.innerHTML = html;
+  }
+
+  function getSelectedRows() {
     const qFilter = document.getElementById('orderSearch').value.trim().toLowerCase();
-
-    document.getElementById('printArea').innerHTML = buildPlainOrderText(true);
-
-    const rows = allManquants.filter(x => {
-      if (x.statut !== currentFilter) return false;
+    return allManquants.filter(x => {
+      if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
       if (urgentOnly && !x.urgent) return false;
       if (qFilter) {
         const hay = `${x.nom_produit || ''} ${x.note || ''}`.toLowerCase();
@@ -987,50 +1029,121 @@
       }
       return true;
     });
+  }
+
+  function getToOrderForExport() {
+    return allManquants
+      .filter(x => {
+        if (isChecked(x)) return false;
+        if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
+        return true;
+      })
+      .sort((a, b) => (b.urgent === true) - (a.urgent === true));
+  }
+
+  function getSelectedDaysSubtitle() {
+    if (selectedDays.size === 0) return 'Liste complète';
+    const sorted = Array.from(selectedDays).sort((a, b) => b.localeCompare(a));
+    return sorted.map(formatDayLabel).join(' · ');
+  }
+
+  function buildPrintHtml() {
+    const list = getToOrderForExport();
+    const subtitle = getSelectedDaysSubtitle();
+    const header = `
+      <div class="print-header">
+        <img src="logo.jpeg" alt="Logo Pharmacy-H-R" onerror="this.style.display='none'">
+        <div>
+          <h2>Commande Pharmacy-H-R</h2>
+          <p>${escapeHtml(subtitle)}</p>
+        </div>
+      </div>`;
+
+    if (list.length === 0) {
+      return header + '<p>Aucun produit à commander.</p>';
+    }
+    const lines = list.map(r => {
+      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+      return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}</div>`;
+    }).join('');
+    return header + lines;
+  }
+
+  function buildWhatsAppText() {
+    const list = getToOrderForExport();
+    const subtitle = selectedDays.size > 0 ? ` — ${getSelectedDaysSubtitle()}` : '';
+    const lines = [`*Commande Pharmacy-H-R${subtitle}*`];
+    list.forEach(r => {
+      const u = r.urgent ? ' [URGENT]' : '';
+      lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
+    });
+    return lines.join('\n');
+  }
+
+  function renderOrders() {
+    const listEl = document.getElementById('ordersList');
+    const rows = getSelectedRows();
+
+    const checkedInSelection = rows.filter(isChecked).length;
+    document.getElementById('btnClearChecked').style.display = checkedInSelection > 0 ? 'inline-flex' : 'none';
+    document.getElementById('printArea').innerHTML = buildPrintHtml();
 
     if (rows.length === 0) {
-      listEl.innerHTML = `<div class="empty">Aucun produit dans cette liste.</div>`;
+      listEl.innerHTML = `<div class="empty">Aucun produit dans cette sélection.</div>`;
       return;
     }
 
-    listEl.innerHTML = rows.map(r => {
-      const cls = r.statut === 'recu' ? 'done' : (r.urgent ? 'urgent' : '');
-      const badge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
+    // Regroupement par jour
+    const groups = {};
+    rows.forEach(r => {
+      const k = getDayKey(r.cree_le);
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(r);
+    });
+    const sortedDays = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-      let mainAction = '';
-      if (r.statut === 'a_commander') {
-        mainAction = `<button class="btn btn-soft" onclick="updateField(${r.id}, 'statut', 'commande')">Commandé →</button>`;
-      } else if (r.statut === 'commande') {
-        mainAction = `<button class="btn btn-primary" onclick="updateField(${r.id}, 'statut', 'recu')">Reçu ✓</button>`;
-      } else if (r.statut === 'recu') {
-        mainAction = `<button class="btn btn-outline" onclick="updateField(${r.id}, 'statut', 'a_commander')">Remettre</button>`;
-      } else if (r.statut === 'rupture') {
-        mainAction = `<button class="btn btn-soft" onclick="updateField(${r.id}, 'statut', 'a_commander')">À commander</button>`;
-      }
-
-      const pauseBtn = (r.statut === 'a_commander' || r.statut === 'commande')
-        ? `<button class="btn-icon" onclick="updateField(${r.id}, 'statut', 'rupture')" title="Mettre en rupture labo">⏸</button>`
-        : '';
-
-      return `
-        <div class="item ${cls}">
-          <div class="item-main">
-            <div class="item-title">${badge}${escapeHtml(r.nom_produit)}</div>
-            ${r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : ''}
-          </div>
-          <div class="item-actions">
-            <div class="qty-ctrl">
-              <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-              <span class="qty-num">${r.quantite}</span>
-              <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
+    let html = '';
+    sortedDays.forEach(dayKey => {
+      const items = groups[dayKey].sort((a, b) => {
+        if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
+        return (b.urgent === true) - (a.urgent === true);
+      });
+      const remaining = items.filter(x => !isChecked(x)).length;
+      html += `<div class="day-heading"><span>${escapeHtml(formatDayLabel(dayKey))}</span><span>${remaining} restant(s)</span></div>`;
+      html += items.map(r => {
+        const checked = isChecked(r);
+        const cls = checked ? 'checked' : (r.urgent ? 'urgent' : '');
+        const badge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
+        return `
+          <div class="item ${cls}">
+            <div class="item-left">
+              <label class="check-wrap" title="Cocher si déjà commandé">
+                <input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)">
+              </label>
+              <div class="item-main">
+                <div class="item-title">${badge}${escapeHtml(r.nom_produit)}</div>
+                ${r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : ''}
+              </div>
             </div>
-            <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
-            ${mainAction}
-            ${pauseBtn}
-            <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
-          </div>
-        </div>`;
-    }).join('');
+            <div class="item-actions">
+              <div class="qty-ctrl">
+                <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
+                <span class="qty-num">${r.quantite}</span>
+                <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
+              </div>
+              <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
+              <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
+            </div>
+          </div>`;
+      }).join('');
+    });
+
+    listEl.innerHTML = html;
+  }
+
+  async function toggleOrdered(id, checked) {
+    const newStatut = checked ? 'commande' : 'a_commander';
+    await updateField(id, 'statut', newStatut);
   }
 
   async function changeQty(id, newQty) {
@@ -1052,38 +1165,37 @@
     if (error) toast('Erreur : ' + error.message);
   }
 
-  async function markAllOrdered() {
-    const list = allManquants.filter(x => x.statut === 'a_commander');
-    if (list.length === 0) return toast('Rien à commander.');
-    if (!confirm(`Marquer ces ${list.length} produit(s) comme « Commandé » ?`)) return;
-    const { error } = await db.from('manquants').update({ statut: 'commande' }).eq('statut', 'a_commander');
+  async function clearChecked() {
+    const ids = getSelectedRows().filter(isChecked).map(x => x.id);
+    if (ids.length === 0) return toast('Aucun produit coché à vider.');
+    if (!confirm(`Supprimer les ${ids.length} produit(s) cochés ?`)) return;
+    const { error } = await db.from('manquants').delete().in('id', ids);
     if (error) return toast('Erreur : ' + error.message);
-    toast(`${list.length} produit(s) passés en Commandé`);
+    toast('Produits cochés supprimés');
   }
 
-  async function clearReceived() {
-    const count = allManquants.filter(x => x.statut === 'recu').length;
-    if (count === 0) return toast('Aucun produit reçu à vider.');
-    if (!confirm(`Supprimer les ${count} produit(s) marqués « Reçu » ?`)) return;
-    const { error } = await db.from('manquants').delete().eq('statut', 'recu');
+  async function askMarkExportedChecked(list) {
+    const ids = list.map(x => x.id);
+    if (!confirm(`Cocher ces ${ids.length} produit(s) comme déjà commandés ?`)) return;
+    const { error } = await db.from('manquants').update({ statut: 'commande' }).in('id', ids);
     if (error) return toast('Erreur : ' + error.message);
-    toast('Liste des reçus vidée');
+    toast(`${ids.length} produit(s) cochés`);
   }
 
   async function copyWhatsApp() {
-    const list = getSortedToOrder();
-    if (list.length === 0) return toast('Rien à commander.');
-    await navigator.clipboard.writeText(buildPlainOrderText(false));
+    const list = getToOrderForExport();
+    if (list.length === 0) return toast('Rien à commander pour ces jours.');
+    await navigator.clipboard.writeText(buildWhatsAppText());
     toast('Copié pour WhatsApp !');
-    setTimeout(() => markAllOrdered(), 300);
+    setTimeout(() => askMarkExportedChecked(list), 300);
   }
 
   function printOrders() {
-    const list = getSortedToOrder();
-    if (list.length === 0) return toast('Rien à imprimer.');
-    document.getElementById('printArea').innerHTML = buildPlainOrderText(true);
+    const list = getToOrderForExport();
+    if (list.length === 0) return toast('Rien à imprimer pour ces jours.');
+    document.getElementById('printArea').innerHTML = buildPrintHtml();
     window.print();
-    setTimeout(() => markAllOrdered(), 400);
+    setTimeout(() => askMarkExportedChecked(list), 400);
   }
 
   db.channel('manquants-changes')
