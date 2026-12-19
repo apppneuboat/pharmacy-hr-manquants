@@ -98,7 +98,7 @@
     }
     .mode-btn.active { background: #006837; color: #fff; }
 
-    /* ONGLETS HAUT (PC & iPad) */
+    /* ONGLETS */
     .tabs {
       display: flex;
       background: #fff;
@@ -121,7 +121,7 @@
       background: #eef6f1;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 12px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -191,7 +191,7 @@
     }
     table { width: 100%; border-collapse: collapse; }
     th, td {
-      padding: 7px 8px;
+      padding: 8px 10px;
       border-bottom: 1px solid #e5e7eb;
       text-align: left;
       vertical-align: middle;
@@ -209,17 +209,17 @@
     /* CARTES (iPad & Mobile) */
     .cards-grid {
       display: none;
-      gap: 10px;
+      gap: 8px;
     }
     .card-item {
       background: #fff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
     .card-item.urgent-card {
       background: #fef2f2;
@@ -242,13 +242,6 @@
       flex-wrap: wrap;
       justify-content: space-between;
     }
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .card-actions select { flex: 1; }
 
     .badge-urgent {
       display: inline-block;
@@ -258,12 +251,12 @@
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
-      margin-right: 4px;
+      margin-right: 6px;
       vertical-align: middle;
     }
     .note-text {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 11px;
       color: #9a3412;
       background: #ffedd5;
@@ -287,7 +280,10 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
 
-    /* ========== MODE IPAD (GRILLE 2 COLONNES + TACTILE) ========== */
+    /* ZONE D'IMPRESSION TEXTE SIMPLE (cachée à l'écran) */
+    #printArea { display: none; }
+
+    /* ========== MODE IPAD ========== */
     body.mode-tablet .list-wrap { display: none; }
     body.mode-tablet .cards-grid {
       display: grid;
@@ -303,7 +299,7 @@
     body.mode-tablet .btn-xs { min-height: 36px; min-width: 36px; font-size: 15px; }
     body.mode-tablet .tab-btn { padding: 13px; font-size: 14px; }
 
-    /* ========== MODE MOBILE (1 COLONNE + BARRE EN BAS + ANTI-ZOOM iOS) ========== */
+    /* ========== MODE MOBILE ========== */
     body.mode-mobile { padding-bottom: 78px; }
     body.mode-mobile .list-wrap { display: none; }
     body.mode-mobile .cards-grid {
@@ -318,7 +314,7 @@
     body.mode-mobile input[type="text"],
     body.mode-mobile input[type="number"],
     body.mode-mobile select {
-      font-size: 16px; /* Évite le zoom automatique sur iPhone/iPad */
+      font-size: 16px;
       min-height: 42px;
     }
     body.mode-mobile .btn {
@@ -337,8 +333,7 @@
     body.mode-mobile .toolbar { flex-direction: column; align-items: stretch; }
     body.mode-mobile .filter-group { width: 100%; }
     body.mode-mobile .filter-group .filter-btn { flex: 1; text-align: center; }
-    body.mode-mobile .filter-group select,
-    body.mode-mobile .filter-group input[type="text"] { width: 100%; margin-left: 0 !important; }
+    body.mode-mobile .filter-group input[type="text"] { width: 100%; }
     body.mode-mobile .toolbar-actions { display: flex; width: 100%; gap: 6px; }
     body.mode-mobile .toolbar-actions .btn { flex: 1; }
     body.mode-mobile .toast {
@@ -347,7 +342,6 @@
       right: 12px;
       text-align: center;
     }
-    /* Barre de navigation fixée en bas sur Mobile */
     body.mode-mobile .tabs {
       position: fixed;
       bottom: 0;
@@ -369,13 +363,40 @@
       border-top-color: #006837;
     }
 
+    /* ========== IMPRESSION TEXTE SIMPLE FAÇON WHATSAPP ========== */
     @media print {
-      #pinScreen, .tabs, .toolbar, .btn-red, .qty-ctrl button, .mode-switch, .cards-grid { display: none !important; }
-      .list-wrap { display: block !important; }
-      body { background: #fff; padding-bottom: 0 !important; }
-      .container { max-width: 100%; padding: 0; }
-      .panel { display: none !important; }
-      #tab-commandes { display: block !important; }
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #printArea {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 16px 20px;
+        color: #000;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      #printArea h2 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 4px;
+      }
+      #printArea .print-line {
+        white-space: pre-wrap;
+        margin-bottom: 2px;
+      }
+      #printArea .print-urgent {
+        font-weight: 700;
+      }
     }
   </style>
 </head>
@@ -414,7 +435,7 @@
   </div>
 </header>
 
-<!-- 2 ONGLETS (en haut sur PC/iPad, fixés en bas sur Mobile) -->
+<!-- 2 ONGLETS -->
 <div class="tabs">
   <button class="tab-btn active" onclick="showTab('saisie', this)">1. Taper les manquants</button>
   <button class="tab-btn" onclick="showTab('commandes', this)">2. Commandes (<span id="countBadge">0</span>)</button>
@@ -430,10 +451,9 @@
     </div>
 
     <div class="manual-bar">
-      <span class="muted" style="font-weight:600;">Hors liste (parapharmacie, etc.) :</span>
-      <input type="text" id="manualName" class="grow" placeholder="Nom du produit">
-      <input type="number" id="manualQty" class="half" value="1" min="1" style="width:60px;">
-      <select id="manualGrossiste" class="half" style="width:135px;"></select>
+      <span class="muted" style="font-weight:600;">Hors liste :</span>
+      <input type="text" id="manualName" class="grow" placeholder="Nom du produit (parapharmacie, etc.)">
+      <input type="number" id="manualQty" class="half" value="1" min="1" style="width:65px;">
       <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;">
         <input type="checkbox" id="manualUrgent" style="width:18px;height:18px;"> Urgent
       </label>
@@ -447,14 +467,13 @@
           <tr>
             <th>Médicament / DCI</th>
             <th>Forme &amp; Dosage</th>
-            <th style="width:60px;">Qté</th>
-            <th style="width:128px;">Grossiste</th>
-            <th style="width:62px;">Urgent</th>
-            <th style="width:86px;">Action</th>
+            <th style="width:64px;">Qté</th>
+            <th style="width:68px;">Urgent</th>
+            <th style="width:94px;">Action</th>
           </tr>
         </thead>
         <tbody id="resultsBody">
-          <tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</td></tr>
+          <tr><td colspan="5" class="muted" style="padding:16px;text-align:center;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</td></tr>
         </tbody>
       </table>
     </div>
@@ -465,22 +484,19 @@
     </div>
   </div>
 
-  <!-- ONGLET 2 : COMMANDES -->
+  <!-- ONGLET 2 : COMMANDES (SIMPLIFIÉE) -->
   <div id="tab-commandes" class="panel">
     <div class="toolbar">
       <div class="filter-group">
         <button class="filter-btn active" onclick="setFilter('a_commander', this)">À commander</button>
         <button class="filter-btn" onclick="setFilter('commande', this)">Commandé</button>
         <button class="filter-btn" onclick="setFilter('recu', this)">Reçu</button>
-        <select id="filterGrossiste" onchange="renderOrders()" style="margin-left:4px;">
-          <option value="">Tous grossistes</option>
-        </select>
-        <input type="text" id="orderSearch" placeholder="Chercher dans la liste..." oninput="renderOrders()" style="width:165px;">
+        <input type="text" id="orderSearch" placeholder="Chercher..." oninput="renderOrders()" style="width:160px;">
       </div>
       <div class="toolbar-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="btn btn-outline" onclick="clearReceived()" id="btnClearRecu" style="display:none;">Vider reçus</button>
         <button class="btn btn-green" onclick="copyWhatsApp()">Copier WhatsApp</button>
-        <button class="btn btn-outline" onclick="window.print()">Imprimer</button>
+        <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
       </div>
     </div>
 
@@ -489,16 +505,14 @@
       <table>
         <thead>
           <tr>
-            <th>Produit &amp; Note</th>
-            <th style="width:98px;">Qté</th>
-            <th style="width:125px;">Grossiste</th>
-            <th style="width:98px;">Ajouté</th>
-            <th style="width:122px;">Statut</th>
-            <th style="width:38px;"></th>
+            <th>Produit</th>
+            <th style="width:105px;">Qté</th>
+            <th style="width:130px;">Statut</th>
+            <th style="width:40px;"></th>
           </tr>
         </thead>
         <tbody id="ordersBody">
-          <tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">Chargement...</td></tr>
+          <tr><td colspan="4" class="muted" style="padding:16px;text-align:center;">Chargement...</td></tr>
         </tbody>
       </table>
     </div>
@@ -510,6 +524,9 @@
   </div>
 </div>
 
+<!-- ZONE D'IMPRESSION TEXTE SIMPLE -->
+<div id="printArea"></div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -517,7 +534,6 @@
   const SUPABASE_URL = 'https://xdzwvndremutoaojxtwl.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_18wYLoXRuyYakuNUG16v0g_XEhzeftR';
   const APP_PIN = '1234';
-  const GROSSISTES = ['Grossiste 1', 'Grossiste 2', 'Grossiste 3', 'Labo direct'];
   // ===========================
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -526,7 +542,7 @@
   let searchTimer = null;
   let lastResults = [];
 
-  // Gestion des 3 modes d'affichage : PC / iPad / Mobile / Auto
+  // Gestion des modes d'affichage : PC / iPad / Mobile / Auto
   function applyViewMode() {
     const saved = localStorage.getItem('phr_view_mode') || 'auto';
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -561,16 +577,6 @@
     document.getElementById('pinScreen').style.display = 'none';
   }
   document.getElementById('staffName').value = localStorage.getItem('phr_staff') || '';
-
-  function initGrossistes() {
-    const manualSel = document.getElementById('manualGrossiste');
-    const filterSel = document.getElementById('filterGrossiste');
-    manualSel.innerHTML = '<option value="">-- Grossiste --</option>' +
-      GROSSISTES.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-    filterSel.innerHTML = '<option value="">Tous grossistes</option>' +
-      '<option value="__none__">Sans grossiste</option>' +
-      GROSSISTES.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-  }
 
   function checkPin() {
     const val = document.getElementById('pinInput').value.trim();
@@ -619,20 +625,6 @@
     }[m]));
   }
 
-  function formatDate(iso) {
-    if (!iso) return '';
-    const d = new Date(iso);
-    const now = new Date();
-    const time = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    const isToday = d.toDateString() === now.toDateString();
-    const yest = new Date(now);
-    yest.setDate(now.getDate() - 1);
-    const isYesterday = d.toDateString() === yest.toDateString();
-    if (isToday) return `Auj. ${time}`;
-    if (isYesterday) return `Hier ${time}`;
-    return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' ' + time;
-  }
-
   function debouncedSearch() {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(searchMedicaments, 200);
@@ -643,7 +635,7 @@
     if (q.length < 2) {
       lastResults = [];
       const msg = 'Tapez au moins 2 lettres pour chercher.';
-      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
+      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="5" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
       document.getElementById('resultsCards').innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
       return;
     }
@@ -655,7 +647,7 @@
 
     if (error) {
       const errMsg = `Erreur Supabase : ${escapeHtml(error.message)}`;
-      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="6" style="color:#dc2626;padding:12px;">${errMsg}</td></tr>`;
+      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="5" style="color:#dc2626;padding:12px;">${errMsg}</td></tr>`;
       document.getElementById('resultsCards').innerHTML = `<div class="card-item" style="color:#dc2626;">${errMsg}</div>`;
       return;
     }
@@ -671,12 +663,11 @@
       const msg = q.length < 2
         ? 'Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.'
         : 'Aucun résultat. Utilisez le champ "Hors liste" au-dessus.';
-      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
       cards.innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
       return;
     }
 
-    const gOpts = '<option value="">Grossiste</option>' + GROSSISTES.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
     const isCardMode = document.body.classList.contains('mode-mobile') || document.body.classList.contains('mode-tablet');
     const pfx = isCardMode ? 'c-' : 't-';
 
@@ -686,8 +677,7 @@
         <tr>
           <td><strong>${escapeHtml(m.nom || m.dci)}</strong><br><span class="muted">${escapeHtml(m.dci)}</span></td>
           <td class="muted">${escapeHtml(detail)}</td>
-          <td><input type="number" id="t-qty-${m.id}" value="1" min="1" style="width:52px;padding:4px;"></td>
-          <td><select id="t-gro-${m.id}" style="width:118px;padding:4px;">${gOpts}</select></td>
+          <td><input type="number" id="t-qty-${m.id}" value="1" min="1" style="width:54px;padding:4px;"></td>
           <td><label style="font-size:11px;cursor:pointer;"><input type="checkbox" id="t-urg-${m.id}"> Urg.</label></td>
           <td><button class="btn btn-primary" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "t-")'>+ Ajouter</button></td>
         </tr>`;
@@ -702,21 +692,18 @@
             <div class="card-sub">${escapeHtml(m.dci)}</div>
             ${detail ? `<div class="muted" style="margin-top:2px;">${escapeHtml(detail)}</div>` : ''}
           </div>
-          <div class="card-actions">
-            <input type="number" id="c-qty-${m.id}" value="1" min="1" style="width:62px;text-align:center;">
-            <select id="c-gro-${m.id}">${gOpts}</select>
-          </div>
           <div class="card-row">
+            <input type="number" id="c-qty-${m.id}" value="1" min="1" style="width:62px;text-align:center;">
             <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#b91c1c;">
               <input type="checkbox" id="c-urg-${m.id}" style="width:20px;height:20px;"> Urgent
             </label>
-            <button class="btn btn-primary" style="flex:1;max-width:160px;" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "${pfx}")'>+ Ajouter</button>
+            <button class="btn btn-primary" style="flex:1;max-width:140px;" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "${pfx}")'>+ Ajouter</button>
           </div>
         </div>`;
     }).join('');
   }
 
-  async function insertOrMerge(nom, detail, qty, urgent, grossiste, note) {
+  async function insertOrMerge(nom, detail, qty, urgent, note) {
     const par = document.getElementById('staffName').value.trim();
     const existing = allManquants.find(x =>
       x.statut === 'a_commander' &&
@@ -728,16 +715,15 @@
       const newQty = (existing.quantite || 1) + qty;
       const newUrgent = existing.urgent || urgent;
       const newNote = note ? (existing.note ? `${existing.note} / ${note}` : note) : (existing.note || '');
-      const newGrossiste = grossiste || existing.grossiste || '';
       const { error } = await db.from('manquants').update({
-        quantite: newQty, urgent: newUrgent, note: newNote, grossiste: newGrossiste
+        quantite: newQty, urgent: newUrgent, note: newNote
       }).eq('id', existing.id);
       if (error) return toast('Erreur : ' + error.message);
       toast(`Déjà listé : ${nom} passé à x${newQty}`);
     } else {
       const { error } = await db.from('manquants').insert([{
         nom_produit: nom, detail, quantite: qty, urgent,
-        grossiste: grossiste || '', note: note || '',
+        grossiste: '', note: note || '',
         statut: 'a_commander', ajoute_par: par
       }]);
       if (error) return toast('Erreur : ' + error.message);
@@ -749,13 +735,11 @@
   async function addFromDb(id, nom, detail, pfx) {
     const qtyEl = document.getElementById(pfx + 'qty-' + id);
     const urgEl = document.getElementById(pfx + 'urg-' + id);
-    const groEl = document.getElementById(pfx + 'gro-' + id);
     const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1) || 1);
     const urgent = urgEl ? urgEl.checked : false;
-    const grossiste = groEl ? groEl.value : '';
     const note = document.getElementById('quickNote').value.trim();
 
-    await insertOrMerge(nom, detail, qty, urgent, grossiste, note);
+    await insertOrMerge(nom, detail, qty, urgent, note);
     if (qtyEl) qtyEl.value = 1;
     if (urgEl) urgEl.checked = false;
   }
@@ -765,10 +749,9 @@
     if (!nom) return toast('Écrivez le nom du produit.');
     const qty = Math.max(1, parseInt(document.getElementById('manualQty').value) || 1);
     const urgent = document.getElementById('manualUrgent').checked;
-    const grossiste = document.getElementById('manualGrossiste').value;
     const note = document.getElementById('quickNote').value.trim();
 
-    await insertOrMerge(nom, 'Hors liste', qty, urgent, grossiste, note);
+    await insertOrMerge(nom, '', qty, urgent, note);
     document.getElementById('manualName').value = '';
     document.getElementById('manualQty').value = 1;
     document.getElementById('manualUrgent').checked = false;
@@ -793,26 +776,41 @@
     renderOrders();
   }
 
-  function renderOrders() {
-    const tbody = document.getElementById('ordersBody');
-    const cards = document.getElementById('ordersCards');
-    const gFilter = document.getElementById('filterGrossiste').value;
+  function getFilteredOrders() {
     const qFilter = document.getElementById('orderSearch').value.trim().toLowerCase();
-
-    const rows = allManquants.filter(x => {
+    return allManquants.filter(x => {
       if (x.statut !== currentFilter) return false;
-      if (gFilter === '__none__' && x.grossiste) return false;
-      if (gFilter && gFilter !== '__none__' && x.grossiste !== gFilter) return false;
       if (qFilter) {
-        const hay = `${x.nom_produit || ''} ${x.detail || ''} ${x.note || ''} ${x.ajoute_par || ''}`.toLowerCase();
+        const hay = `${x.nom_produit || ''} ${x.note || ''}`.toLowerCase();
         if (!hay.includes(qFilter)) return false;
       }
       return true;
     });
+  }
+
+  function updatePrintArea() {
+    const list = allManquants.filter(x => x.statut === 'a_commander');
+    const area = document.getElementById('printArea');
+    if (list.length === 0) {
+      area.innerHTML = '<h2>Commande Pharmacy-H-R</h2><p>Aucun produit à commander.</p>';
+      return;
+    }
+    const lines = list.map(r => {
+      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+      return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}</div>`;
+    }).join('');
+    area.innerHTML = `<h2>Commande Pharmacy-H-R</h2>${lines}`;
+  }
+
+  function renderOrders() {
+    const tbody = document.getElementById('ordersBody');
+    const cards = document.getElementById('ordersCards');
+    const rows = getFilteredOrders();
+    updatePrintArea();
 
     if (rows.length === 0) {
       const msg = 'Aucun produit dans cette liste.';
-      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
       cards.innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
       return;
     }
@@ -820,27 +818,21 @@
     tbody.innerHTML = rows.map(r => {
       const cls = r.statut === 'recu' ? 'done-row' : (r.urgent ? 'urgent-row' : '');
       const badge = r.urgent ? '<span class="badge-urgent">URGENT</span>' : '';
-      const gOpts = '<option value="">-</option>' + GROSSISTES.map(g =>
-        `<option value="${escapeHtml(g)}" ${r.grossiste === g ? 'selected' : ''}>${escapeHtml(g)}</option>`
-      ).join('');
       return `
         <tr class="${cls}">
           <td>
             ${badge}<strong>${escapeHtml(r.nom_produit)}</strong>
-            ${r.detail ? `<br><span class="muted">${escapeHtml(r.detail)}</span>` : ''}
             ${r.note ? `<br><span class="note-text">${escapeHtml(r.note)}</span>` : ''}
           </td>
           <td>
             <div class="qty-ctrl">
               <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-              <strong style="min-width:20px;text-align:center;">${r.quantite}</strong>
+              <strong style="min-width:22px;text-align:center;">${r.quantite}</strong>
               <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
             </div>
           </td>
-          <td><select style="width:116px;padding:4px;" onchange="updateField(${r.id}, 'grossiste', this.value)">${gOpts}</select></td>
-          <td class="muted">${escapeHtml(r.ajoute_par || '-')}<br>${escapeHtml(formatDate(r.cree_le))}</td>
           <td>
-            <select style="padding:4px;" onchange="updateField(${r.id}, 'statut', this.value)">
+            <select style="padding:5px;" onchange="updateField(${r.id}, 'statut', this.value)">
               <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
               <option value="commande" ${r.statut==='commande'?'selected':''}>Commandé</option>
               <option value="recu" ${r.statut==='recu'?'selected':''}>Reçu</option>
@@ -853,15 +845,11 @@
     cards.innerHTML = rows.map(r => {
       const cls = r.statut === 'recu' ? 'done-card' : (r.urgent ? 'urgent-card' : '');
       const badge = r.urgent ? '<span class="badge-urgent">URGENT</span>' : '';
-      const gOpts = '<option value="">Sans grossiste</option>' + GROSSISTES.map(g =>
-        `<option value="${escapeHtml(g)}" ${r.grossiste === g ? 'selected' : ''}>${escapeHtml(g)}</option>`
-      ).join('');
       return `
         <div class="card-item ${cls}">
           <div class="card-top">
             <div>
               <div class="card-title">${badge}${escapeHtml(r.nom_produit)}</div>
-              ${r.detail ? `<div class="card-sub">${escapeHtml(r.detail)}</div>` : ''}
               ${r.note ? `<span class="note-text">${escapeHtml(r.note)}</span>` : ''}
             </div>
             <button class="btn btn-red btn-xs" onclick="deleteItem(${r.id})">×</button>
@@ -869,14 +857,10 @@
           <div class="card-row">
             <div class="qty-ctrl">
               <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-              <strong style="min-width:26px;text-align:center;font-size:15px;">${r.quantite}</strong>
+              <strong style="min-width:24px;text-align:center;font-size:15px;">${r.quantite}</strong>
               <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
             </div>
-            <span class="muted">${escapeHtml(r.ajoute_par || '-')} · ${escapeHtml(formatDate(r.cree_le))}</span>
-          </div>
-          <div class="card-actions">
-            <select onchange="updateField(${r.id}, 'grossiste', this.value)">${gOpts}</select>
-            <select onchange="updateField(${r.id}, 'statut', this.value)">
+            <select style="flex:1;max-width:165px;" onchange="updateField(${r.id}, 'statut', this.value)">
               <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
               <option value="commande" ${r.statut==='commande'?'selected':''}>Commandé</option>
               <option value="recu" ${r.statut==='recu'?'selected':''}>Reçu</option>
@@ -915,32 +899,28 @@
   }
 
   function copyWhatsApp() {
-    const gFilter = document.getElementById('filterGrossiste').value;
-    const list = allManquants.filter(x => {
-      if (x.statut !== 'a_commander') return false;
-      if (gFilter === '__none__' && x.grossiste) return false;
-      if (gFilter && gFilter !== '__none__' && x.grossiste !== gFilter) return false;
-      return true;
-    });
-    if (list.length === 0) return toast('Rien à commander pour cette sélection.');
-    const titre = (gFilter && gFilter !== '__none__')
-      ? `*Commande Pharmacy-H-R (${gFilter})*`
-      : '*Commande Pharmacy-H-R*';
-    const lines = [titre];
+    const list = allManquants.filter(x => x.statut === 'a_commander');
+    if (list.length === 0) return toast('Rien à commander.');
+    const lines = ['*Commande Pharmacy-H-R*'];
     list.forEach(r => {
       const u = r.urgent ? ' [URGENT]' : '';
-      const n = r.note ? ` — ${r.note}` : '';
-      lines.push(`- ${r.nom_produit} (x${r.quantite})${u}${n}`);
+      lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
     });
     navigator.clipboard.writeText(lines.join('\n'));
     toast('Liste copiée pour WhatsApp !');
+  }
+
+  function printOrders() {
+    const list = allManquants.filter(x => x.statut === 'a_commander');
+    if (list.length === 0) return toast('Rien à imprimer.');
+    updatePrintArea();
+    window.print();
   }
 
   db.channel('manquants-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'manquants' }, () => loadOrders())
     .subscribe();
 
-  initGrossistes();
   applyViewMode();
   loadOrders();
 </script>
