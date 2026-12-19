@@ -6,25 +6,46 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Pharmacy H-R">
-  <meta name="theme-color" content="#006837">
+  <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="logo.jpeg">
   <title>Pharmacy-H-R — Manquants</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #ecfdf5;
+      --primary-text: #047857;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --warn-soft: #fef3c7;
+      --warn-text: #b45309;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f3f6f4;
-      color: #1f2937;
-      font-size: 13px;
-      padding-bottom: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+      padding-bottom: 24px;
     }
 
     /* ÉCRAN CODE PIN */
     #pinScreen {
       position: fixed;
       inset: 0;
-      background: #f3f6f4;
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -32,335 +53,458 @@
       padding: 16px;
     }
     .pin-card {
-      background: #fff;
-      border: 1px solid #d1d5db;
-      border-top: 4px solid #006837;
-      border-radius: 12px;
-      padding: 26px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 24px;
       width: 100%;
       max-width: 340px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
     }
-    .pin-card img { width: 115px; height: auto; margin-bottom: 10px; }
-    .pin-card h2 { font-size: 17px; color: #004d28; margin-bottom: 4px; }
-    .pin-card p { font-size: 12px; color: #64748b; margin-bottom: 16px; }
+    .pin-card img { width: 108px; height: auto; margin-bottom: 12px; border-radius: 10px; }
+    .pin-card h2 { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .pin-card p { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
     .pin-input {
       width: 100%;
       padding: 12px;
-      font-size: 22px;
-      letter-spacing: 8px;
+      font-size: 24px;
+      letter-spacing: 10px;
       text-align: center;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
       margin-bottom: 12px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
     }
-    .pin-err { color: #dc2626; font-size: 12px; min-height: 18px; margin-top: 8px; }
+    .pin-input:focus { border-color: var(--primary); background: #fff; }
+    .pin-err { color: var(--danger); font-size: 12px; min-height: 18px; margin-top: 8px; }
 
     /* EN-TÊTE */
     header {
-      background: #ffffff;
-      color: #004d28;
-      border-bottom: 3px solid #006837;
-      padding: 8px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 50;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { height: 38px; width: auto; object-fit: contain; }
-    .brand h1 { font-size: 14px; font-weight: 700; color: #004d28; line-height: 1.2; }
-    .brand span { font-size: 11px; color: #4b5563; display: block; }
-    .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .status { font-size: 11px; color: #006837; font-weight: 600; }
-
-    /* SÉLECTEUR DE MODE (PC / iPad / Mobile) */
-    .mode-switch {
+    .brand img { height: 34px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand h1 { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.15; }
+    .brand span { font-size: 11px; color: var(--muted); display: block; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .status-dot {
       display: inline-flex;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #f8fafc;
-    }
-    .mode-btn {
-      border: none;
-      background: transparent;
-      padding: 4px 7px;
+      align-items: center;
+      gap: 5px;
       font-size: 11px;
       font-weight: 600;
-      color: #475569;
-      cursor: pointer;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-    .mode-btn.active { background: #006837; color: #fff; }
+    .status-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .status-dot.err { color: var(--danger-text); background: var(--danger-soft); }
+    .status-dot.err::before { background: var(--danger); }
 
     /* ONGLETS */
+    .tabs-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+    }
     .tabs {
       display: flex;
-      background: #fff;
-      border-bottom: 1px solid #d1d5db;
+      gap: 6px;
+      width: 100%;
+      max-width: 960px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
     .tab-btn {
       flex: 1;
-      padding: 11px;
+      padding: 9px 14px;
       border: none;
       background: transparent;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      color: #4b5563;
+      color: var(--muted);
       cursor: pointer;
-      border-bottom: 3px solid transparent;
+      transition: all 0.15s ease;
     }
     .tab-btn.active {
-      color: #006837;
-      border-bottom-color: #006837;
-      background: #eef6f1;
+      background: var(--surface);
+      color: var(--primary-text);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
-    .container { max-width: 1000px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 14px 16px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .search-box, .manual-bar, .toolbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .manual-bar {
+    /* BARRE DE RECHERCHE UNIQUE */
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 10px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .toolbar { justify-content: space-between; }
-
-    input[type="text"], input[type="number"], select {
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: #e5e7eb;
+      color: #4b5563;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .note-input {
+      width: 100%;
+      padding: 7px 11px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
       font-size: 13px;
       background: #fff;
-      color: #1f2937;
+      color: var(--text);
+      outline: none;
     }
-    input[type="text"].grow { flex: 1; min-width: 160px; }
+    .note-input:focus { border-color: var(--primary); border-style: solid; }
 
-    .btn {
-      padding: 7px 12px;
-      border: none;
-      border-radius: 6px;
+    /* RACCOURCIS RÉCENTS */
+    .recents-wrap { margin-bottom: 12px; }
+    .recents-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+    .recents-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
       font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow);
+    }
+    .chip-btn:hover { border-color: var(--primary); color: var(--primary-text); background: var(--primary-soft); }
+
+    /* BOUTONS */
+    .btn {
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
+      transition: background 0.12s, border-color 0.12s;
     }
-    .btn-primary { background: #006837; color: #fff; }
-    .btn-primary:hover { background: #004d28; }
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
-    .btn-red { background: #dc2626; color: #fff; }
-    .btn-xs { padding: 3px 8px; font-size: 12px; }
-
-    .filter-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-    .filter-btn {
-      padding: 6px 10px;
-      font-size: 12px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      border-radius: 6px;
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-text); border-color: #a7f3d0; }
+    .btn-soft:hover { background: #d1fae5; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: #374151; }
+    .btn-outline:hover { background: var(--bg); border-color: var(--border-strong); }
+    .btn-icon {
+      padding: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #4b5563;
       cursor: pointer;
-      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
     }
-    .filter-btn.active { background: #006837; color: #fff; border-color: #006837; }
-
-    /* TABLEAU PC */
-    .list-wrap {
-      background: #fff;
-      border: 1px solid #e2e8f0;
+    .btn-icon:hover { background: var(--bg); }
+    .btn-urg {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #9ca3af;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-urg.active {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger-text);
+    }
+    .btn-del {
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      overflow-x: auto;
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    table { width: 100%; border-collapse: collapse; }
-    th, td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e5e7eb;
-      text-align: left;
-      vertical-align: middle;
+    .btn-del:hover { background: var(--danger-soft); color: var(--danger-text); }
+    .btn-qty {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    th {
-      background: #f8fafc;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: #64748b;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr.urgent-row { background: #fef2f2; border-left: 4px solid #dc2626; }
-    tr.done-row { opacity: 0.55; background: #f9fafb; }
+    .btn-qty:hover { background: #e5e7eb; }
 
-    /* CARTES (iPad & Mobile) */
-    .cards-grid {
-      display: none;
-      gap: 8px;
-    }
-    .card-item {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
+    /* LISTE DE RÉSULTATS & COMMANDES (UNIFIÉE, PROPRE) */
+    .list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
-    .card-item.urgent-card {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      border-left: 5px solid #dc2626;
-    }
-    .card-item.done-card { opacity: 0.6; background: #f9fafb; }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .card-title { font-size: 14px; font-weight: 700; color: #111827; line-height: 1.25; }
-    .card-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
-    .card-row {
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
       justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .item.urgent {
+      border-left: 4px solid var(--danger);
+      background: #fffafa;
+    }
+    .item.done { opacity: 0.6; }
+    .item-main { flex: 1; min-width: 0; }
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .item-manual {
+      border-style: dashed;
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    .badge-urgent {
+    /* BADGES */
+    .badge {
       display: inline-block;
-      background: #dc2626;
-      color: #fff;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
       vertical-align: middle;
+      margin-right: 5px;
     }
-    .note-text {
+    .badge-urgent { background: var(--danger-soft); color: var(--danger-text); }
+    .badge-info { background: var(--primary-soft); color: var(--primary-text); margin-left: 4px; margin-right: 0; }
+    .badge-warn { background: var(--warn-soft); color: var(--warn-text); margin-left: 4px; margin-right: 0; }
+    .note-pill {
       display: inline-block;
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 11px;
-      color: #9a3412;
-      background: #ffedd5;
-      padding: 2px 6px;
-      border-radius: 4px;
+      color: var(--warn-text);
+      background: var(--warn-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
-    .qty-ctrl { display: inline-flex; align-items: center; gap: 5px; }
-    .muted { color: #64748b; font-size: 11px; }
+
+    /* BARRE D'OUTILS COMMANDES */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: #a7f3d0;
+    }
+    .pill.urg-filter.active {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: #fca5a5;
+    }
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .order-search {
+      flex: 1;
+      min-width: 160px;
+      max-width: 280px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      background: var(--surface);
+      outline: none;
+    }
+    .order-search:focus { border-color: var(--primary); }
+    .actions-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-num { min-width: 22px; text-align: center; font-weight: 700; font-size: 14px; }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     .toast {
       position: fixed;
       bottom: 20px;
-      right: 16px;
+      left: 50%;
+      transform: translateX(-50%);
       background: #111827;
       color: #fff;
-      padding: 10px 14px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 13px;
+      font-weight: 500;
       display: none;
       z-index: 1000;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      white-space: nowrap;
     }
 
-    /* ZONE D'IMPRESSION TEXTE SIMPLE (cachée à l'écran) */
     #printArea { display: none; }
 
-    /* ========== MODE IPAD ========== */
-    body.mode-tablet .list-wrap { display: none; }
-    body.mode-tablet .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    body.mode-tablet .btn,
-    body.mode-tablet input[type="text"],
-    body.mode-tablet input[type="number"],
-    body.mode-tablet select {
-      min-height: 40px;
-      font-size: 14px;
-    }
-    body.mode-tablet .btn-xs { min-height: 36px; min-width: 36px; font-size: 15px; }
-    body.mode-tablet .tab-btn { padding: 13px; font-size: 14px; }
-
-    /* ========== MODE MOBILE ========== */
-    body.mode-mobile { padding-bottom: 78px; }
-    body.mode-mobile .list-wrap { display: none; }
-    body.mode-mobile .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-    body.mode-mobile .container { padding: 10px; }
-    body.mode-mobile .brand span { display: none; }
-    body.mode-mobile .status { display: none; }
-    body.mode-mobile header { padding: 8px 10px; }
-    body.mode-mobile .brand img { height: 32px; }
-    body.mode-mobile input[type="text"],
-    body.mode-mobile input[type="number"],
-    body.mode-mobile select {
-      font-size: 16px;
-      min-height: 42px;
-    }
-    body.mode-mobile .btn {
-      min-height: 42px;
-      font-size: 14px;
-      padding: 8px 12px;
-    }
-    body.mode-mobile .btn-xs {
-      min-height: 38px;
-      min-width: 38px;
-      font-size: 16px;
-    }
-    body.mode-mobile .search-box > *,
-    body.mode-mobile .manual-bar > * { width: 100%; }
-    body.mode-mobile .manual-bar .half { width: calc(50% - 4px) !important; }
-    body.mode-mobile .toolbar { flex-direction: column; align-items: stretch; }
-    body.mode-mobile .filter-group { width: 100%; }
-    body.mode-mobile .filter-group .filter-btn { flex: 1; text-align: center; }
-    body.mode-mobile .filter-group input[type="text"] { width: 100%; }
-    body.mode-mobile .toolbar-actions { display: flex; width: 100%; gap: 6px; }
-    body.mode-mobile .toolbar-actions .btn { flex: 1; }
-    body.mode-mobile .toast {
-      bottom: 76px;
-      left: 12px;
-      right: 12px;
-      text-align: center;
-    }
-    body.mode-mobile .tabs {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      border-top: 1px solid #cbd5e1;
-      border-bottom: none;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-      z-index: 60;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-    body.mode-mobile .tab-btn {
-      border-bottom: none;
-      border-top: 3px solid transparent;
-      padding: 13px 6px;
-      font-size: 13px;
-    }
-    body.mode-mobile .tab-btn.active {
-      border-top-color: #006837;
+    /* ========== RESPONSIVE MOBILE (<= 680px) ========== */
+    @media (max-width: 680px) {
+      body { padding-bottom: 82px; }
+      header { padding: 9px 12px; }
+      .brand span, .status-dot { display: none; }
+      .container { padding: 10px 12px; }
+      .tabs-wrap {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        border-top: 1px solid var(--border);
+        border-bottom: none;
+        padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+        z-index: 60;
+        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+      }
+      .search-input, .note-input, .order-search { font-size: 16px; }
+      .order-search { max-width: 100%; width: 100%; }
+      .item { flex-direction: column; align-items: stretch; gap: 10px; }
+      .item-actions { justify-content: space-between; width: 100%; }
+      .actions-group { width: 100%; }
+      .actions-group .btn { flex: 1; }
+      .toast { bottom: 76px; }
     }
 
     /* ========== IMPRESSION TEXTE SIMPLE FAÇON WHATSAPP ========== */
@@ -378,7 +522,7 @@
         top: 0;
         left: 0;
         width: 100%;
-        padding: 16px 20px;
+        padding: 18px 22px;
         color: #000;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 14px;
@@ -390,13 +534,8 @@
         border-bottom: 1px solid #000;
         padding-bottom: 4px;
       }
-      #printArea .print-line {
-        white-space: pre-wrap;
-        margin-bottom: 2px;
-      }
-      #printArea .print-urgent {
-        font-weight: 700;
-      }
+      #printArea .print-line { white-space: pre-wrap; margin-bottom: 2px; }
+      #printArea .print-urgent { font-weight: 700; }
     }
   </style>
 </head>
@@ -424,102 +563,64 @@
     </div>
   </div>
   <div class="header-right">
-    <div class="mode-switch" title="Choisir le format d'affichage">
-      <button class="mode-btn" id="m-auto" onclick="setViewMode('auto')">Auto</button>
-      <button class="mode-btn" id="m-pc" onclick="setViewMode('pc')">PC</button>
-      <button class="mode-btn" id="m-tablet" onclick="setViewMode('tablet')">iPad</button>
-      <button class="mode-btn" id="m-mobile" onclick="setViewMode('mobile')">Mobile</button>
-    </div>
-    <div class="status" id="connStatus">Connexion...</div>
-    <button class="btn btn-outline btn-xs" onclick="lockApp()" title="Verrouiller">🔒</button>
+    <div class="status-dot" id="connStatus">Connexion...</div>
+    <button class="btn-icon" onclick="setInitials()" id="staffBtn" title="Définir mes initiales">👤</button>
+    <button class="btn-icon" onclick="lockApp()" title="Verrouiller">🔒</button>
   </div>
 </header>
 
 <!-- 2 ONGLETS -->
-<div class="tabs">
-  <button class="tab-btn active" onclick="showTab('saisie', this)">1. Taper les manquants</button>
-  <button class="tab-btn" onclick="showTab('commandes', this)">2. Commandes (<span id="countBadge">0</span>)</button>
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('saisie', this)">1. Saisie</button>
+    <button class="tab-btn" onclick="showTab('commandes', this)">2. Commandes (<span id="countBadge">0</span>)</button>
+  </div>
 </div>
 
 <div class="container">
   <!-- ONGLET 1 : SAISIE -->
   <div id="tab-saisie" class="panel active">
-    <div class="search-box">
-      <input type="text" id="searchInput" class="grow" placeholder="Rechercher médicament ou DCI (ex: Doliprane, Artiz)..." oninput="debouncedSearch()">
-      <input type="text" id="staffName" placeholder="Ajouté par (initiales)" style="width:140px;" oninput="localStorage.setItem('phr_staff', this.value)">
-      <input type="text" id="quickNote" placeholder="Note optionnelle (ex: client 17h)" style="width:190px;">
+    <div class="search-card">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un médicament, DCI ou parapharmacie..." oninput="onSearchInput()" autocomplete="off">
+        <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
+      </div>
+      <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: promis client 17h, tél...) — facultatif">
     </div>
 
-    <div class="manual-bar">
-      <span class="muted" style="font-weight:600;">Hors liste :</span>
-      <input type="text" id="manualName" class="grow" placeholder="Nom du produit (parapharmacie, etc.)">
-      <input type="number" id="manualQty" class="half" value="1" min="1" style="width:65px;">
-      <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;">
-        <input type="checkbox" id="manualUrgent" style="width:18px;height:18px;"> Urgent
-      </label>
-      <button class="btn btn-primary" onclick="addManual()">+ Ajouter</button>
+    <div class="recents-wrap" id="recentsWrap" style="display:none;">
+      <div class="recents-label">Récents (ajout en 1 clic)</div>
+      <div class="recents-list" id="recentsList"></div>
     </div>
 
-    <!-- VUE TABLEAU (PC) -->
-    <div class="list-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Médicament / DCI</th>
-            <th>Forme &amp; Dosage</th>
-            <th style="width:64px;">Qté</th>
-            <th style="width:68px;">Urgent</th>
-            <th style="width:94px;">Action</th>
-          </tr>
-        </thead>
-        <tbody id="resultsBody">
-          <tr><td colspan="5" class="muted" style="padding:16px;text-align:center;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- VUE CARTES (iPad & Mobile) -->
-    <div class="cards-grid" id="resultsCards">
-      <div class="card-item" style="text-align:center;color:#64748b;">Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.</div>
+    <div class="list" id="resultsList">
+      <div class="empty">Tapez au moins 2 lettres pour rechercher ou ajouter un produit.</div>
     </div>
   </div>
 
-  <!-- ONGLET 2 : COMMANDES (SIMPLIFIÉE) -->
+  <!-- ONGLET 2 : COMMANDES -->
   <div id="tab-commandes" class="panel">
     <div class="toolbar">
-      <div class="filter-group">
-        <button class="filter-btn active" onclick="setFilter('a_commander', this)">À commander</button>
-        <button class="filter-btn" onclick="setFilter('commande', this)">Commandé</button>
-        <button class="filter-btn" onclick="setFilter('recu', this)">Reçu</button>
-        <input type="text" id="orderSearch" placeholder="Chercher..." oninput="renderOrders()" style="width:160px;">
+      <div class="filters">
+        <button class="pill active" id="f-a_commander" onclick="setFilter('a_commander')">À commander (0)</button>
+        <button class="pill" id="f-commande" onclick="setFilter('commande')">Commandé (0)</button>
+        <button class="pill" id="f-recu" onclick="setFilter('recu')">Reçu (0)</button>
+        <button class="pill" id="f-rupture" onclick="setFilter('rupture')">Rupture (0)</button>
+        <button class="pill urg-filter" id="f-urgOnly" onclick="toggleUrgOnly()">! Urgents</button>
       </div>
-      <div class="toolbar-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-outline" onclick="clearReceived()" id="btnClearRecu" style="display:none;">Vider reçus</button>
-        <button class="btn btn-green" onclick="copyWhatsApp()">Copier WhatsApp</button>
-        <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
+      <div class="toolbar-row">
+        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer la liste..." oninput="renderOrders()">
+        <div class="actions-group">
+          <button class="btn btn-outline" id="btnMarkAll" onclick="markAllOrdered()" style="display:none;">Tout → Commandé</button>
+          <button class="btn btn-outline" id="btnClearRecu" onclick="clearReceived()" style="display:none;">Vider reçus</button>
+          <button class="btn btn-primary" onclick="copyWhatsApp()">Copier WhatsApp</button>
+          <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
+        </div>
       </div>
     </div>
 
-    <!-- VUE TABLEAU (PC) -->
-    <div class="list-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Produit</th>
-            <th style="width:105px;">Qté</th>
-            <th style="width:130px;">Statut</th>
-            <th style="width:40px;"></th>
-          </tr>
-        </thead>
-        <tbody id="ordersBody">
-          <tr><td colspan="4" class="muted" style="padding:16px;text-align:center;">Chargement...</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- VUE CARTES (iPad & Mobile) -->
-    <div class="cards-grid" id="ordersCards">
-      <div class="card-item" style="text-align:center;color:#64748b;">Chargement...</div>
+    <div class="list" id="ordersList">
+      <div class="empty">Chargement...</div>
     </div>
   </div>
 </div>
@@ -539,44 +640,39 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   let allManquants = [];
   let currentFilter = 'a_commander';
+  let urgentOnly = false;
   let searchTimer = null;
   let lastResults = [];
-
-  // Gestion des modes d'affichage : PC / iPad / Mobile / Auto
-  function applyViewMode() {
-    const saved = localStorage.getItem('phr_view_mode') || 'auto';
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-    const activeBtn = document.getElementById('m-' + saved);
-    if (activeBtn) activeBtn.classList.add('active');
-
-    let effective = saved;
-    if (saved === 'auto') {
-      const w = window.innerWidth;
-      if (w <= 680) effective = 'mobile';
-      else if (w <= 1024) effective = 'tablet';
-      else effective = 'pc';
-    }
-    document.body.classList.remove('mode-pc', 'mode-tablet', 'mode-mobile');
-    document.body.classList.add('mode-' + effective);
-    renderSearchResults(lastResults);
-    renderOrders();
-  }
-
-  function setViewMode(mode) {
-    localStorage.setItem('phr_view_mode', mode);
-    applyViewMode();
-  }
-  window.addEventListener('resize', () => {
-    if ((localStorage.getItem('phr_view_mode') || 'auto') === 'auto') {
-      applyViewMode();
-    }
-  });
+  let urgentFlags = {}; // état du bouton ! pour chaque résultat de recherche
 
   // PIN & initiales
   if (localStorage.getItem('phr_unlocked') === '1') {
     document.getElementById('pinScreen').style.display = 'none';
   }
-  document.getElementById('staffName').value = localStorage.getItem('phr_staff') || '';
+  updateStaffBtn();
+
+  function updateStaffBtn() {
+    const staff = (localStorage.getItem('phr_staff') || '').trim();
+    const btn = document.getElementById('staffBtn');
+    if (staff) {
+      btn.textContent = staff.slice(0, 3).toUpperCase();
+      btn.style.fontSize = '11px';
+      btn.style.fontWeight = '700';
+      btn.title = `Initiales : ${staff} (cliquer pour changer)`;
+    } else {
+      btn.textContent = '👤';
+      btn.style.fontSize = '15px';
+      btn.title = 'Définir mes initiales';
+    }
+  }
+
+  function setInitials() {
+    const current = localStorage.getItem('phr_staff') || '';
+    const val = prompt('Vos initiales (optionnel) :', current);
+    if (val === null) return;
+    localStorage.setItem('phr_staff', val.trim());
+    updateStaffBtn();
+  }
 
   function checkPin() {
     const val = document.getElementById('pinInput').value.trim();
@@ -584,6 +680,7 @@
       localStorage.setItem('phr_unlocked', '1');
       document.getElementById('pinScreen').style.display = 'none';
       document.getElementById('pinErr').textContent = '';
+      setTimeout(() => document.getElementById('searchInput').focus(), 100);
     } else {
       document.getElementById('pinErr').textContent = 'Code incorrect.';
       document.getElementById('pinInput').value = '';
@@ -600,7 +697,8 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 2300);
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => t.style.display = 'none', 2400);
   }
 
   function showTab(name, btn) {
@@ -609,14 +707,31 @@
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'saisie') {
+      setTimeout(() => document.getElementById('searchInput').focus(), 80);
+    }
   }
 
-  function setFilter(f, btn) {
+  function setFilter(f) {
     currentFilter = f;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('btnClearRecu').style.display = (f === 'recu') ? 'inline-flex' : 'none';
+    ['a_commander', 'commande', 'recu', 'rupture'].forEach(key => {
+      document.getElementById('f-' + key).classList.toggle('active', key === f);
+    });
+    updateActionButtons();
     renderOrders();
+  }
+
+  function toggleUrgOnly() {
+    urgentOnly = !urgentOnly;
+    document.getElementById('f-urgOnly').classList.toggle('active', urgentOnly);
+    renderOrders();
+  }
+
+  function updateActionButtons() {
+    const pendingCount = allManquants.filter(x => x.statut === 'a_commander').length;
+    const recuCount = allManquants.filter(x => x.statut === 'recu').length;
+    document.getElementById('btnMarkAll').style.display = (currentFilter === 'a_commander' && pendingCount > 0) ? 'inline-flex' : 'none';
+    document.getElementById('btnClearRecu').style.display = (currentFilter === 'recu' && recuCount > 0) ? 'inline-flex' : 'none';
   }
 
   function escapeHtml(str) {
@@ -625,86 +740,153 @@
     }[m]));
   }
 
-  function debouncedSearch() {
+  function onSearchInput() {
+    const q = document.getElementById('searchInput').value;
+    document.getElementById('clearSearchBtn').style.display = q ? 'flex' : 'none';
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(searchMedicaments, 200);
+    searchTimer = setTimeout(searchMedicaments, 180);
+  }
+
+  function clearSearch(focus = true) {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('clearSearchBtn').style.display = 'none';
+    lastResults = [];
+    urgentFlags = {};
+    document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour rechercher ou ajouter un produit.</div>';
+    renderRecents();
+    if (focus) document.getElementById('searchInput').focus();
+  }
+
+  function getExistingStatusBadge(nom, detail) {
+    const n = (nom || '').trim().toLowerCase();
+    const d = (detail || '').trim().toLowerCase();
+    const pending = allManquants.find(x =>
+      x.statut === 'a_commander' &&
+      (x.nom_produit || '').trim().toLowerCase() === n &&
+      (x.detail || '').trim().toLowerCase() === d
+    );
+    if (pending) {
+      return `<span class="badge badge-info">Déjà listé x${pending.quantite}</span>`;
+    }
+    const ordered = allManquants.find(x =>
+      x.statut === 'commande' &&
+      (x.nom_produit || '').trim().toLowerCase() === n
+    );
+    if (ordered) {
+      return `<span class="badge badge-warn">Déjà commandé x${ordered.quantite}</span>`;
+    }
+    return '';
   }
 
   async function searchMedicaments() {
     const q = document.getElementById('searchInput').value.trim();
     if (q.length < 2) {
       lastResults = [];
-      const msg = 'Tapez au moins 2 lettres pour chercher.';
-      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="5" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
-      document.getElementById('resultsCards').innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
+      document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour rechercher ou ajouter un produit.</div>';
+      renderRecents();
       return;
     }
+    document.getElementById('recentsWrap').style.display = 'none';
+
     const { data, error } = await db
       .from('medicaments')
       .select('*')
       .or(`nom.ilike.%${q}%,dci.ilike.%${q}%`)
-      .limit(30);
+      .limit(25);
 
     if (error) {
-      const errMsg = `Erreur Supabase : ${escapeHtml(error.message)}`;
-      document.getElementById('resultsBody').innerHTML = `<tr><td colspan="5" style="color:#dc2626;padding:12px;">${errMsg}</td></tr>`;
-      document.getElementById('resultsCards').innerHTML = `<div class="card-item" style="color:#dc2626;">${errMsg}</div>`;
+      document.getElementById('resultsList').innerHTML = `<div class="empty" style="color:var(--danger);">Erreur Supabase : ${escapeHtml(error.message)}</div>`;
       return;
     }
     lastResults = data || [];
-    renderSearchResults(lastResults);
+    renderSearchResults(lastResults, q);
   }
 
-  function renderSearchResults(data) {
-    const tbody = document.getElementById('resultsBody');
-    const cards = document.getElementById('resultsCards');
-    if (!data || data.length === 0) {
-      const q = document.getElementById('searchInput').value.trim();
-      const msg = q.length < 2
-        ? 'Tapez au moins 2 lettres pour chercher dans la nomenclature Algérie.'
-        : 'Aucun résultat. Utilisez le champ "Hors liste" au-dessus.';
-      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
-      cards.innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
-      return;
+  function toggleSearchUrgent(key, btn) {
+    urgentFlags[key] = !urgentFlags[key];
+    btn.classList.toggle('active', urgentFlags[key]);
+  }
+
+  function renderSearchResults(data, q) {
+    const list = document.getElementById('resultsList');
+    let html = '';
+
+    if (data && data.length > 0) {
+      html += data.map(m => {
+        const nom = m.nom || m.dci;
+        const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+        const key = 'db-' + m.id;
+        const isUrg = !!urgentFlags[key];
+        const statusBadge = getExistingStatusBadge(nom, detail);
+        return `
+          <div class="item">
+            <div class="item-main">
+              <div class="item-title">${escapeHtml(nom)}${statusBadge}</div>
+              <div class="item-sub">${escapeHtml(m.dci)}${detail ? ` · ${escapeHtml(detail)}` : ''}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Marquer urgent">!</button>
+              <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>+ Ajouter</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
-    const isCardMode = document.body.classList.contains('mode-mobile') || document.body.classList.contains('mode-tablet');
-    const pfx = isCardMode ? 'c-' : 't-';
+    // Bouton d'ajout manuel (hors liste / parapharmacie) toujours proposé à la fin
+    const mKey = 'manual';
+    const mUrg = !!urgentFlags[mKey];
+    const mBadge = getExistingStatusBadge(q, '');
+    html += `
+      <div class="item item-manual">
+        <div class="item-main">
+          <div class="item-title">Ajouter « ${escapeHtml(q)} »${mBadge}</div>
+          <div class="item-sub">Hors liste (parapharmacie, produit non référencé)</div>
+        </div>
+        <div class="item-actions">
+          <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Marquer urgent">!</button>
+          <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, "", "${mKey}")'>+ Ajouter</button>
+        </div>
+      </div>`;
 
-    tbody.innerHTML = data.map(m => {
-      const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
-      return `
-        <tr>
-          <td><strong>${escapeHtml(m.nom || m.dci)}</strong><br><span class="muted">${escapeHtml(m.dci)}</span></td>
-          <td class="muted">${escapeHtml(detail)}</td>
-          <td><input type="number" id="t-qty-${m.id}" value="1" min="1" style="width:54px;padding:4px;"></td>
-          <td><label style="font-size:11px;cursor:pointer;"><input type="checkbox" id="t-urg-${m.id}"> Urg.</label></td>
-          <td><button class="btn btn-primary" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "t-")'>+ Ajouter</button></td>
-        </tr>`;
-    }).join('');
+    list.innerHTML = html;
+  }
 
-    cards.innerHTML = data.map(m => {
-      const detail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
-      return `
-        <div class="card-item">
-          <div>
-            <div class="card-title">${escapeHtml(m.nom || m.dci)}</div>
-            <div class="card-sub">${escapeHtml(m.dci)}</div>
-            ${detail ? `<div class="muted" style="margin-top:2px;">${escapeHtml(detail)}</div>` : ''}
-          </div>
-          <div class="card-row">
-            <input type="number" id="c-qty-${m.id}" value="1" min="1" style="width:62px;text-align:center;">
-            <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#b91c1c;">
-              <input type="checkbox" id="c-urg-${m.id}" style="width:20px;height:20px;"> Urgent
-            </label>
-            <button class="btn btn-primary" style="flex:1;max-width:140px;" onclick='addFromDb(${m.id}, ${JSON.stringify(m.nom || m.dci)}, ${JSON.stringify(detail)}, "${pfx}")'>+ Ajouter</button>
-          </div>
-        </div>`;
-    }).join('');
+  function renderRecents() {
+    const q = document.getElementById('searchInput').value.trim();
+    const wrap = document.getElementById('recentsWrap');
+    const list = document.getElementById('recentsList');
+    if (q.length >= 2) { wrap.style.display = 'none'; return; }
+
+    // Top 8 derniers produits distincts
+    const seen = new Set();
+    const recents = [];
+    for (const item of allManquants) {
+      const k = (item.nom_produit || '').trim().toLowerCase();
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      recents.push(item);
+      if (recents.length >= 8) break;
+    }
+
+    if (recents.length === 0) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    list.innerHTML = recents.map(r => `
+      <button class="chip-btn" onclick='insertOrMerge(${JSON.stringify(r.nom_produit)}, ${JSON.stringify(r.detail || "")}, 1, false, "")'>
+        <span>+</span> ${escapeHtml(r.nom_produit)}
+      </button>
+    `).join('');
+  }
+
+  async function quickAdd(nom, detail, key) {
+    const urgent = !!urgentFlags[key];
+    const note = document.getElementById('quickNote').value.trim();
+    await insertOrMerge(nom, detail, 1, urgent, note);
+    document.getElementById('quickNote').value = '';
+    clearSearch(true);
   }
 
   async function insertOrMerge(nom, detail, qty, urgent, note) {
-    const par = document.getElementById('staffName').value.trim();
+    const par = (localStorage.getItem('phr_staff') || '').trim();
     const existing = allManquants.find(x =>
       x.statut === 'a_commander' &&
       (x.nom_produit || '').trim().toLowerCase() === nom.trim().toLowerCase() &&
@@ -719,7 +901,7 @@
         quantite: newQty, urgent: newUrgent, note: newNote
       }).eq('id', existing.id);
       if (error) return toast('Erreur : ' + error.message);
-      toast(`Déjà listé : ${nom} passé à x${newQty}`);
+      toast(`${nom} → x${newQty}`);
     } else {
       const { error } = await db.from('manquants').insert([{
         nom_produit: nom, detail, quantite: qty, urgent,
@@ -727,34 +909,8 @@
         statut: 'a_commander', ajoute_par: par
       }]);
       if (error) return toast('Erreur : ' + error.message);
-      toast(`${nom} ajouté !`);
+      toast(`${nom} ajouté`);
     }
-    document.getElementById('quickNote').value = '';
-  }
-
-  async function addFromDb(id, nom, detail, pfx) {
-    const qtyEl = document.getElementById(pfx + 'qty-' + id);
-    const urgEl = document.getElementById(pfx + 'urg-' + id);
-    const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1) || 1);
-    const urgent = urgEl ? urgEl.checked : false;
-    const note = document.getElementById('quickNote').value.trim();
-
-    await insertOrMerge(nom, detail, qty, urgent, note);
-    if (qtyEl) qtyEl.value = 1;
-    if (urgEl) urgEl.checked = false;
-  }
-
-  async function addManual() {
-    const nom = document.getElementById('manualName').value.trim();
-    if (!nom) return toast('Écrivez le nom du produit.');
-    const qty = Math.max(1, parseInt(document.getElementById('manualQty').value) || 1);
-    const urgent = document.getElementById('manualUrgent').checked;
-    const note = document.getElementById('quickNote').value.trim();
-
-    await insertOrMerge(nom, '', qty, urgent, note);
-    document.getElementById('manualName').value = '';
-    document.getElementById('manualQty').value = 1;
-    document.getElementById('manualUrgent').checked = false;
   }
 
   async function loadOrders() {
@@ -766,105 +922,112 @@
 
     const statusEl = document.getElementById('connStatus');
     if (error) {
-      statusEl.textContent = 'Erreur connexion';
+      statusEl.textContent = 'Hors ligne';
+      statusEl.classList.add('err');
       return;
     }
-    statusEl.textContent = 'En ligne · Temps réel';
+    statusEl.textContent = 'En ligne';
+    statusEl.classList.remove('err');
     allManquants = data || [];
-    const pending = allManquants.filter(x => x.statut === 'a_commander').length;
-    document.getElementById('countBadge').textContent = pending;
+
+    // Mise à jour des compteurs
+    const cPending = allManquants.filter(x => x.statut === 'a_commander').length;
+    const cCmd = allManquants.filter(x => x.statut === 'commande').length;
+    const cRecu = allManquants.filter(x => x.statut === 'recu').length;
+    const cRup = allManquants.filter(x => x.statut === 'rupture').length;
+
+    document.getElementById('countBadge').textContent = cPending;
+    document.getElementById('f-a_commander').textContent = `À commander (${cPending})`;
+    document.getElementById('f-commande').textContent = `Commandé (${cCmd})`;
+    document.getElementById('f-recu').textContent = `Reçu (${cRecu})`;
+    document.getElementById('f-rupture').textContent = `Rupture (${cRup})`;
+
+    updateActionButtons();
     renderOrders();
+    renderRecents();
   }
 
-  function getFilteredOrders() {
+  function getSortedToOrder() {
+    return allManquants
+      .filter(x => x.statut === 'a_commander')
+      .sort((a, b) => (b.urgent === true) - (a.urgent === true));
+  }
+
+  function buildPlainOrderText(forPrint = false) {
+    const list = getSortedToOrder();
+    if (forPrint) {
+      if (list.length === 0) return '<h2>Commande Pharmacy-H-R</h2><p>Aucun produit à commander.</p>';
+      const lines = list.map(r => {
+        const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+        return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}</div>`;
+      }).join('');
+      return `<h2>Commande Pharmacy-H-R</h2>${lines}`;
+    } else {
+      const lines = ['*Commande Pharmacy-H-R*'];
+      list.forEach(r => {
+        const u = r.urgent ? ' [URGENT]' : '';
+        lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
+      });
+      return lines.join('\n');
+    }
+  }
+
+  function renderOrders() {
+    const listEl = document.getElementById('ordersList');
     const qFilter = document.getElementById('orderSearch').value.trim().toLowerCase();
-    return allManquants.filter(x => {
+
+    document.getElementById('printArea').innerHTML = buildPlainOrderText(true);
+
+    const rows = allManquants.filter(x => {
       if (x.statut !== currentFilter) return false;
+      if (urgentOnly && !x.urgent) return false;
       if (qFilter) {
         const hay = `${x.nom_produit || ''} ${x.note || ''}`.toLowerCase();
         if (!hay.includes(qFilter)) return false;
       }
       return true;
     });
-  }
-
-  function updatePrintArea() {
-    const list = allManquants.filter(x => x.statut === 'a_commander');
-    const area = document.getElementById('printArea');
-    if (list.length === 0) {
-      area.innerHTML = '<h2>Commande Pharmacy-H-R</h2><p>Aucun produit à commander.</p>';
-      return;
-    }
-    const lines = list.map(r => {
-      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
-      return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}</div>`;
-    }).join('');
-    area.innerHTML = `<h2>Commande Pharmacy-H-R</h2>${lines}`;
-  }
-
-  function renderOrders() {
-    const tbody = document.getElementById('ordersBody');
-    const cards = document.getElementById('ordersCards');
-    const rows = getFilteredOrders();
-    updatePrintArea();
 
     if (rows.length === 0) {
-      const msg = 'Aucun produit dans cette liste.';
-      tbody.innerHTML = `<tr><td colspan="4" class="muted" style="padding:16px;text-align:center;">${msg}</td></tr>`;
-      cards.innerHTML = `<div class="card-item" style="text-align:center;color:#64748b;">${msg}</div>`;
+      listEl.innerHTML = `<div class="empty">Aucun produit dans cette liste.</div>`;
       return;
     }
 
-    tbody.innerHTML = rows.map(r => {
-      const cls = r.statut === 'recu' ? 'done-row' : (r.urgent ? 'urgent-row' : '');
-      const badge = r.urgent ? '<span class="badge-urgent">URGENT</span>' : '';
-      return `
-        <tr class="${cls}">
-          <td>
-            ${badge}<strong>${escapeHtml(r.nom_produit)}</strong>
-            ${r.note ? `<br><span class="note-text">${escapeHtml(r.note)}</span>` : ''}
-          </td>
-          <td>
-            <div class="qty-ctrl">
-              <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-              <strong style="min-width:22px;text-align:center;">${r.quantite}</strong>
-              <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
-            </div>
-          </td>
-          <td>
-            <select style="padding:5px;" onchange="updateField(${r.id}, 'statut', this.value)">
-              <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
-              <option value="commande" ${r.statut==='commande'?'selected':''}>Commandé</option>
-              <option value="recu" ${r.statut==='recu'?'selected':''}>Reçu</option>
-            </select>
-          </td>
-          <td><button class="btn btn-red btn-xs" onclick="deleteItem(${r.id})">×</button></td>
-        </tr>`;
-    }).join('');
+    listEl.innerHTML = rows.map(r => {
+      const cls = r.statut === 'recu' ? 'done' : (r.urgent ? 'urgent' : '');
+      const badge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
 
-    cards.innerHTML = rows.map(r => {
-      const cls = r.statut === 'recu' ? 'done-card' : (r.urgent ? 'urgent-card' : '');
-      const badge = r.urgent ? '<span class="badge-urgent">URGENT</span>' : '';
+      let mainAction = '';
+      if (r.statut === 'a_commander') {
+        mainAction = `<button class="btn btn-soft" onclick="updateField(${r.id}, 'statut', 'commande')">Commandé →</button>`;
+      } else if (r.statut === 'commande') {
+        mainAction = `<button class="btn btn-primary" onclick="updateField(${r.id}, 'statut', 'recu')">Reçu ✓</button>`;
+      } else if (r.statut === 'recu') {
+        mainAction = `<button class="btn btn-outline" onclick="updateField(${r.id}, 'statut', 'a_commander')">Remettre</button>`;
+      } else if (r.statut === 'rupture') {
+        mainAction = `<button class="btn btn-soft" onclick="updateField(${r.id}, 'statut', 'a_commander')">À commander</button>`;
+      }
+
+      const pauseBtn = (r.statut === 'a_commander' || r.statut === 'commande')
+        ? `<button class="btn-icon" onclick="updateField(${r.id}, 'statut', 'rupture')" title="Mettre en rupture labo">⏸</button>`
+        : '';
+
       return `
-        <div class="card-item ${cls}">
-          <div class="card-top">
-            <div>
-              <div class="card-title">${badge}${escapeHtml(r.nom_produit)}</div>
-              ${r.note ? `<span class="note-text">${escapeHtml(r.note)}</span>` : ''}
-            </div>
-            <button class="btn btn-red btn-xs" onclick="deleteItem(${r.id})">×</button>
+        <div class="item ${cls}">
+          <div class="item-main">
+            <div class="item-title">${badge}${escapeHtml(r.nom_produit)}</div>
+            ${r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : ''}
           </div>
-          <div class="card-row">
+          <div class="item-actions">
             <div class="qty-ctrl">
-              <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
-              <strong style="min-width:24px;text-align:center;font-size:15px;">${r.quantite}</strong>
-              <button class="btn btn-outline btn-xs" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
+              <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite - 1})">−</button>
+              <span class="qty-num">${r.quantite}</span>
+              <button class="btn-qty" onclick="changeQty(${r.id}, ${r.quantite + 1})">+</button>
             </div>
-            <select style="flex:1;max-width:165px;" onchange="updateField(${r.id}, 'statut', this.value)">
-              <option value="a_commander" ${r.statut==='a_commander'?'selected':''}>À commander</option>
-              <option value="commande" ${r.statut==='commande'?'selected':''}>Commandé</option>
-              <option value="recu" ${r.statut==='recu'?'selected':''}>Reçu</option>
-            </select>
+            <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
+            ${mainAction}
+            ${pauseBtn}
+            <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
           </div>
         </div>`;
     }).join('');
@@ -889,39 +1052,44 @@
     if (error) toast('Erreur : ' + error.message);
   }
 
+  async function markAllOrdered() {
+    const list = allManquants.filter(x => x.statut === 'a_commander');
+    if (list.length === 0) return toast('Rien à commander.');
+    if (!confirm(`Marquer ces ${list.length} produit(s) comme « Commandé » ?`)) return;
+    const { error } = await db.from('manquants').update({ statut: 'commande' }).eq('statut', 'a_commander');
+    if (error) return toast('Erreur : ' + error.message);
+    toast(`${list.length} produit(s) passés en Commandé`);
+  }
+
   async function clearReceived() {
     const count = allManquants.filter(x => x.statut === 'recu').length;
     if (count === 0) return toast('Aucun produit reçu à vider.');
-    if (!confirm(`Supprimer les ${count} produit(s) marqué(s) "Reçu" ?`)) return;
+    if (!confirm(`Supprimer les ${count} produit(s) marqués « Reçu » ?`)) return;
     const { error } = await db.from('manquants').delete().eq('statut', 'recu');
     if (error) return toast('Erreur : ' + error.message);
-    toast('Liste des reçus vidée !');
+    toast('Liste des reçus vidée');
   }
 
-  function copyWhatsApp() {
-    const list = allManquants.filter(x => x.statut === 'a_commander');
+  async function copyWhatsApp() {
+    const list = getSortedToOrder();
     if (list.length === 0) return toast('Rien à commander.');
-    const lines = ['*Commande Pharmacy-H-R*'];
-    list.forEach(r => {
-      const u = r.urgent ? ' [URGENT]' : '';
-      lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
-    });
-    navigator.clipboard.writeText(lines.join('\n'));
-    toast('Liste copiée pour WhatsApp !');
+    await navigator.clipboard.writeText(buildPlainOrderText(false));
+    toast('Copié pour WhatsApp !');
+    setTimeout(() => markAllOrdered(), 300);
   }
 
   function printOrders() {
-    const list = allManquants.filter(x => x.statut === 'a_commander');
+    const list = getSortedToOrder();
     if (list.length === 0) return toast('Rien à imprimer.');
-    updatePrintArea();
+    document.getElementById('printArea').innerHTML = buildPlainOrderText(true);
     window.print();
+    setTimeout(() => markAllOrdered(), 400);
   }
 
   db.channel('manquants-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'manquants' }, () => loadOrders())
     .subscribe();
 
-  applyViewMode();
   loadOrders();
 </script>
 </body>
