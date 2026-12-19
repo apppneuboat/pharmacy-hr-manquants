@@ -4,51 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Pharmacy H-R">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="logo.jpeg">
   <title>Pharmacy-H-R — Manquants</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --navy: #0f172a;
-      --navy-soft: #1e293b;
-      --bg: #f1f5f9;
+      --bg: #f4f6f8;
       --surface: #ffffff;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #b91c1c;
+      --border: #e6eaee;
+      --border-strong: #cfd6de;
+      --text: #182026;
+      --muted: #667580;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
       --amber-soft: #fffbeb;
       --amber-text: #b45309;
-      --radius: 8px;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(24, 32, 38, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
       line-height: 1.4;
-      padding-bottom: 28px;
+      min-height: 100vh;
     }
 
     /* ÉCRAN CODE PIN */
     #pinScreen {
       position: fixed;
       inset: 0;
-      background: var(--navy);
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -57,147 +54,146 @@
     }
     .pin-card {
       background: var(--surface);
-      border-radius: 10px;
-      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
       width: 100%;
       max-width: 340px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      border-top: 4px solid var(--accent);
+      box-shadow: 0 18px 40px rgba(24, 32, 38, 0.08);
     }
-    .pin-card img { width: 100px; height: auto; margin-bottom: 12px; border-radius: 6px; }
-    .pin-card h2 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
-    .pin-card p { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .pin-card img { width: 92px; height: auto; margin-bottom: 14px; border-radius: 12px; }
+    .pin-card h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .pin-card p { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
     .pin-input {
       width: 100%;
-      padding: 11px;
+      padding: 12px;
       font-size: 24px;
       letter-spacing: 10px;
       text-align: center;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
       margin-bottom: 12px;
       background: var(--bg);
       color: var(--text);
       outline: none;
     }
-    .pin-input:focus { border-color: var(--accent); background: #fff; }
+    .pin-input:focus { border-color: var(--teal); background: #fff; }
     .pin-err { color: var(--danger); font-size: 12px; min-height: 18px; margin-top: 8px; }
 
-    /* EN-TÊTE BLEU NUIT (STYLE ERP) */
+    /* BARRE SUPÉRIEURE ÉPURÉE */
     header {
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { height: 34px; width: auto; object-fit: contain; border-radius: 4px; background: #fff; padding: 2px; }
-    .brand h1 { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: 0.2px; }
-    .brand span { font-size: 11px; color: #94a3b8; display: block; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { height: 36px; width: auto; object-fit: contain; border-radius: 8px; }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand span { font-size: 11px; color: var(--muted); display: block; }
     .header-right { display: flex; align-items: center; gap: 8px; }
-    .status-dot {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 11px;
       font-weight: 600;
-      color: #93c5fd;
-      background: var(--navy-soft);
-      padding: 4px 9px;
-      border-radius: 5px;
-      border: 1px solid #334155;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 5px 10px;
+      border-radius: 999px;
     }
-    .status-dot::before {
+    .status-pill::before {
       content: "";
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #22c55e;
+      background: var(--teal);
     }
-    .status-dot.err { color: #fca5a5; }
-    .status-dot.err::before { background: var(--danger); }
+    .status-pill.err { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+    .status-pill.err::before { background: var(--danger); }
 
-    /* ONGLETS */
-    .tabs-wrap {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-    }
-    .tabs {
-      display: flex;
-      width: 100%;
-      max-width: 980px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 12px 14px;
-      border: none;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.12s;
-    }
-    .tab-btn:hover { color: var(--text); background: #f8fafc; }
-    .tab-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-      background: var(--accent-soft);
+    /* NAVIGATION MOBILE (cachée sur grand écran) */
+    .mobile-tabs { display: none; }
+
+    /* GRILLE PRINCIPALE : 2 COLONNES SUR PC/IPAD */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
     }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 14px 16px; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    /* RECHERCHE */
-    .search-card {
+    .card-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px;
       box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 74px;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
       margin-bottom: 12px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
     }
-    .search-row { position: relative; display: flex; align-items: center; }
+    .count-chip {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* RECHERCHE */
+    .search-row { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
     .search-input {
       width: 100%;
-      padding: 10px 36px 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      padding: 12px 38px 12px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
       font-size: 14px;
-      background: #f8fafc;
+      background: var(--bg);
       color: var(--text);
       outline: none;
+      transition: all 0.15s;
     }
     .search-input:focus {
-      border-color: var(--accent);
+      border-color: var(--teal);
       background: #fff;
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
     }
     .clear-btn {
       position: absolute;
-      right: 8px;
+      right: 10px;
       border: none;
       background: #e2e8f0;
       color: #475569;
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      font-size: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 15px;
       line-height: 1;
       cursor: pointer;
       display: none;
@@ -206,26 +202,27 @@
     }
     .note-input {
       width: 100%;
-      padding: 7px 10px;
+      padding: 8px 12px;
       border: 1px dashed var(--border-strong);
-      border-radius: 6px;
+      border-radius: 9px;
       font-size: 13px;
       background: #fff;
       color: var(--text);
       outline: none;
+      margin-bottom: 12px;
     }
-    .note-input:focus { border-color: var(--accent); border-style: solid; }
+    .note-input:focus { border-color: var(--teal); border-style: solid; }
 
     /* RACCOURCIS RÉCENTS */
     .recents-wrap { margin-bottom: 12px; }
-    .recents-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+    .recents-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     .recents-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
       padding: 5px 10px;
-      border-radius: 5px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
@@ -233,33 +230,23 @@
       align-items: center;
       gap: 4px;
     }
-    .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .chip-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
 
-    /* CHAMP QUANTITÉ SAISIE DIRECTE */
-    .qty-input {
-      width: 58px;
-      height: 32px;
-      padding: 4px 6px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      background: #f8fafc;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      outline: none;
-    }
-    .qty-input:focus {
-      border-color: var(--accent);
-      background: #fff;
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    /* RÉSULTATS RECHERCHE (SCROLLABLE DANS LE PANNEAU GAUCHE) */
+    .results-scroll {
+      max-height: calc(100vh - 280px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
     }
 
     /* BOUTONS */
     .btn {
       padding: 8px 13px;
       border: 1px solid transparent;
-      border-radius: 6px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -268,31 +255,31 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: all 0.12s;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
     .btn-outline { background: var(--surface); border-color: var(--border-strong); color: #334155; }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-outline.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-    .btn-header {
-      padding: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 5px;
-      border: 1px solid #334155;
-      background: var(--navy-soft);
-      color: #e2e8f0;
+    .btn-outline:hover { background: var(--bg); }
+    .btn-outline.active { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-dark); }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
     }
-    .btn-header:hover { background: #334155; }
+    .btn-icon:hover { background: var(--bg); color: var(--text); }
     .btn-urg {
       width: 32px;
       height: 32px;
-      border-radius: 6px;
+      border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: #94a3b8;
@@ -303,93 +290,76 @@
       align-items: center;
       justify-content: center;
     }
-    .btn-urg.active {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
+    .btn-urg.active { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
     .btn-del {
-      width: 28px;
-      height: 28px;
-      border-radius: 5px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: #94a3b8;
-      font-size: 18px;
+      font-size: 20px;
+      line-height: 1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .btn-del:hover { background: var(--danger-soft); color: var(--danger-text); }
+    .btn-del:hover { background: var(--danger-soft); color: var(--danger); }
 
-    /* CASE À COCHER */
-    .check-wrap { display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
-    .order-check { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
-
-    /* LISTES STYLE TABLEAU */
-    .list { display: flex; flex-direction: column; gap: 6px; }
-    .day-heading {
-      font-size: 11px;
+    /* SAISIE DIRECTE QUANTITÉ */
+    .qty-input {
+      width: 56px;
+      height: 32px;
+      padding: 4px;
+      text-align: center;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 14px 0 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      outline: none;
     }
-    .day-heading:first-child { margin-top: 2px; }
-    .item {
+    .qty-input:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+
+    /* LIGNES */
+    .row-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 11px;
       padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      gap: 10px;
+      transition: background 0.12s, border-color 0.12s;
     }
-    .item.urgent {
-      border-left: 4px solid var(--danger);
-      background: var(--danger-soft);
-    }
-    .item.checked {
-      background: #f8fafc;
-      opacity: 0.62;
-    }
-    .item.checked .item-title {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .item-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
-    .item-main { flex: 1; min-width: 0; }
-    .item-title { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-    .item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .item-manual {
-      border-style: dashed;
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .row-item:hover { border-color: var(--border-strong); }
+    .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
+    .row-item.urgent { border-left: 4px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+    .row-item.checked { background: #f8fafc; opacity: 0.58; }
+    .row-item.checked .row-title { text-decoration: line-through; color: var(--muted); }
 
-    /* BADGES */
+    .row-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
+    .row-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .order-check { width: 20px; height: 20px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
+
     .badge {
       display: inline-block;
       font-size: 10px;
       font-weight: 700;
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: 6px;
       vertical-align: middle;
       margin-right: 5px;
-      text-transform: uppercase;
     }
     .badge-urgent { background: var(--danger); color: #fff; }
-    .badge-info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin-left: 5px; margin-right: 0; }
+    .badge-info { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); margin-left: 5px; margin-right: 0; }
     .badge-warn { background: var(--amber-soft); color: var(--amber-text); margin-left: 5px; margin-right: 0; }
     .note-pill {
       display: inline-block;
@@ -397,153 +367,163 @@
       font-size: 11px;
       color: var(--amber-text);
       background: var(--amber-soft);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
-    /* BARRE D'OUTILS COMMANDES */
-    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    /* BARRE COMMANDES */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .day-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .filter-btn {
-      padding: 6px 11px;
+    .pill {
+      padding: 5px 11px;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: #334155;
-      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 999px;
       cursor: pointer;
     }
-    .filter-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .filter-btn.urg-filter.active {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-    .toolbar-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .pill.urg-filter.active { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .order-search {
       flex: 1;
-      min-width: 160px;
-      max-width: 280px;
-      padding: 8px 11px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      min-width: 150px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
       font-size: 13px;
-      background: var(--surface);
+      background: var(--bg);
       outline: none;
     }
-    .order-search:focus { border-color: var(--accent); }
+    .order-search:focus { border-color: var(--teal); background: #fff; }
     .actions-group { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    /* PANNEAU HISTORIQUE (TOGGLE) */
+    /* HISTORIQUE */
     .history-panel {
       display: none;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--navy);
-      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow);
     }
     .history-panel.open { display: block; }
-    .history-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .history-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 8px;
-    }
+    .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text); }
+    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
     .history-card {
       border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 6px;
-      padding: 9px 11px;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 10px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
       text-align: left;
     }
-    .history-card:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .history-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-    .history-date { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .history-card:hover { border-color: var(--teal); }
+    .history-card.active { border-color: var(--teal); background: var(--teal-soft); }
+    .history-date { font-size: 13px; font-weight: 700; color: var(--text); }
     .history-meta { font-size: 11px; color: var(--muted); }
 
+    .day-heading {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 14px 0 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .day-heading:first-child { margin-top: 2px; }
+    .orders-list { display: flex; flex-direction: column; gap: 7px; }
     .empty {
-      background: var(--surface);
       border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      padding: 22px 16px;
+      border-radius: 11px;
+      padding: 20px 14px;
       text-align: center;
       color: var(--muted);
       font-size: 13px;
     }
 
+    /* TOAST AVEC BOUTON ANNULER */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--navy);
+      background: #182026;
       color: #fff;
-      padding: 9px 16px;
-      border-radius: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
       display: none;
+      align-items: center;
+      gap: 12px;
       z-index: 1000;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       white-space: nowrap;
+    }
+    .toast-undo {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     #printArea { display: none; }
 
-    /* ========== RESPONSIVE MOBILE (<= 680px) ========== */
-    @media (max-width: 680px) {
-      body { padding-bottom: 74px; }
-      header { padding: 9px 12px; }
-      .brand span, .status-dot { display: none; }
-      .container { padding: 10px 12px; }
-      .tabs-wrap {
+    /* ========== MOBILE (<= 820px) ========== */
+    @media (max-width: 820px) {
+      body { padding-bottom: 78px; }
+      header { padding: 10px 14px; }
+      .brand span, .status-pill { display: none; }
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px 12px 24px;
+        gap: 12px;
+      }
+      .panel-sticky { position: static; }
+      .results-scroll { max-height: none; }
+      .col-panel { display: none; }
+      .col-panel.mobile-active { display: block; }
+      .mobile-tabs {
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
-        border-top: 1px solid var(--border-strong);
-        border-bottom: none;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 6px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
         z-index: 60;
-        padding-bottom: env(safe-area-inset-bottom);
-        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 -2px 12px rgba(24, 32, 38, 0.06);
       }
-      .tab-btn { border-bottom: none; border-top: 3px solid transparent; padding: 12px 8px; }
-      .tab-btn.active { border-top-color: var(--accent); }
+      .m-tab {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .m-tab.active { background: var(--teal); color: #fff; }
       .search-input, .note-input, .order-search, .qty-input { font-size: 16px; }
-      .qty-input { width: 64px; height: 36px; }
-      .order-search { max-width: 100%; width: 100%; }
-      .item { flex-wrap: wrap; }
-      .item-actions { margin-left: auto; }
+      .qty-input { width: 62px; height: 36px; }
+      .row-item { flex-wrap: wrap; }
+      .row-actions { margin-left: auto; }
       .actions-group { width: 100%; }
       .actions-group .btn { flex: 1; }
-      .history-grid { grid-template-columns: 1fr 1fr; }
-      .toast { bottom: 72px; }
+      .toast { bottom: 76px; }
     }
 
     /* ========== IMPRESSION TEXTE SIMPLE + LOGO ========== */
@@ -594,7 +574,7 @@
     <h2>Pharmacy-H-R</h2>
     <p>By dr.Hamza Reguig Wassila</p>
     <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()">
-    <button class="btn btn-primary" style="width:100%;padding:11px;font-size:15px;" onclick="checkPin()">Entrer</button>
+    <button class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;" onclick="checkPin()">Entrer</button>
     <div class="pin-err" id="pinErr"></div>
   </div>
 </div>
@@ -605,79 +585,85 @@
     <img src="logo.jpeg" alt="Logo" onerror="this.style.display='none'">
     <div>
       <h1>Pharmacy-H-R</h1>
-      <span>By dr.Hamza Reguig Wassila</span>
+      <span>Gestion des manquants</span>
     </div>
   </div>
   <div class="header-right">
-    <div class="status-dot" id="connStatus">Connexion...</div>
-    <button class="btn-header" onclick="setInitials()" id="staffBtn" title="Définir mes initiales">👤</button>
-    <button class="btn-header" onclick="lockApp()" title="Verrouiller">🔒</button>
+    <div class="status-pill" id="connStatus">Connexion...</div>
+    <button class="btn-icon" onclick="setInitials()" id="staffBtn" title="Initiales">👤</button>
+    <button class="btn-icon" onclick="lockApp()" title="Verrouiller">🔒</button>
   </div>
 </header>
 
-<!-- 2 ONGLETS -->
-<div class="tabs-wrap">
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('saisie', this)">1. Saisie</button>
-    <button class="tab-btn" onclick="showTab('commandes', this)">2. Commandes (<span id="countBadge">0</span>)</button>
-  </div>
-</div>
-
-<div class="container">
-  <!-- ONGLET 1 : SAISIE -->
-  <div id="tab-saisie" class="panel active">
-    <div class="search-card">
-      <div class="search-row">
-        <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI, couche, parapharmacie..." oninput="onSearchInput()" autocomplete="off">
-        <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
-      </div>
-      <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: promis client 17h) — facultatif">
+<!-- ESPACE DE TRAVAIL (2 COLONNES SUR PC/IPAD) -->
+<main class="workspace">
+  <!-- COLONNE GAUCHE : SAISIE -->
+  <section class="card-panel panel-sticky col-panel mobile-active" id="panelSaisie">
+    <div class="panel-title">
+      <span>Ajouter un manquant</span>
     </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI, couche..." oninput="onSearchInput()" autocomplete="off">
+      <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
+    </div>
+    <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: client 17h)">
 
     <div class="recents-wrap" id="recentsWrap" style="display:none;">
-      <div class="recents-label">Récents (ajout en 1 clic)</div>
+      <div class="recents-label">Récents (ajout rapide)</div>
       <div class="recents-list" id="recentsList"></div>
     </div>
 
-    <div class="list" id="resultsList">
-      <div class="empty">Tapez au moins 2 lettres pour rechercher ou ajouter un produit.</div>
+    <div class="results-scroll" id="resultsList">
+      <div class="empty">Tapez au moins 2 lettres pour chercher ou ajouter un produit.</div>
     </div>
-  </div>
+  </section>
 
-  <!-- ONGLET 2 : COMMANDES & HISTORIQUE -->
-  <div id="tab-commandes" class="panel">
+  <!-- COLONNE DROITE : COMMANDES -->
+  <section class="card-panel col-panel" id="panelCommandes">
+    <div class="panel-title">
+      <span>Liste des commandes</span>
+      <span class="count-chip" id="countBadge">0 à commander</span>
+    </div>
+
     <div class="toolbar">
       <div class="day-filters" id="dayFilters"></div>
       <div class="toolbar-row">
-        <input type="text" id="orderSearch" class="order-search" placeholder="Chercher dans la liste..." oninput="renderOrders()">
+        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer la liste..." oninput="renderOrders()">
         <div class="actions-group">
           <button class="btn btn-outline" id="btnHistory" onclick="toggleHistory()">📅 Historique</button>
           <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Vider cochés</button>
-          <button class="btn btn-primary" onclick="copyWhatsApp()">Copier WhatsApp</button>
+          <button class="btn btn-primary" onclick="copyWhatsApp()">WhatsApp</button>
           <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
         </div>
       </div>
     </div>
 
-    <!-- PANNEAU HISTORIQUE PAR JOUR (OUVERT À LA DEMANDE) -->
     <div class="history-panel" id="historyPanel">
       <div class="history-head">
-        <span>Historique des jours passés</span>
+        <span>Historique par jour</span>
         <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="toggleHistory()">Fermer</button>
       </div>
       <div class="history-grid" id="historyGrid"></div>
     </div>
 
-    <div class="list" id="ordersList">
+    <div class="orders-list" id="ordersList">
       <div class="empty">Chargement...</div>
     </div>
-  </div>
-</div>
+  </section>
+</main>
 
-<!-- ZONE D'IMPRESSION TEXTE SIMPLE + LOGO -->
+<!-- ONGLETS MOBILE -->
+<nav class="mobile-tabs">
+  <button class="m-tab active" id="mTabSaisie" onclick="showMobilePanel('saisie')">1. Saisie</button>
+  <button class="m-tab" id="mTabCommandes" onclick="showMobilePanel('commandes')">2. Liste (<span id="mCountBadge">0</span>)</button>
+</nav>
+
 <div id="printArea"></div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast">
+  <span id="toastMsg"></span>
+  <button class="toast-undo" id="toastUndo" style="display:none;" onclick="undoLastDelete()">Annuler</button>
+</div>
 
 <script>
   // === RÉGLAGES PRINCIPAUX ===
@@ -688,14 +674,14 @@
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   let allManquants = [];
-  let selectedDays = new Set(); // vide = tous les jours
+  let selectedDays = new Set();
   let urgentOnly = false;
   let historyOpen = false;
   let searchTimer = null;
   let lastResults = [];
   let urgentFlags = {};
+  let lastDeletedItem = null;
 
-  // PIN & initiales
   if (localStorage.getItem('phr_unlocked') === '1') {
     document.getElementById('pinScreen').style.display = 'none';
   }
@@ -708,7 +694,7 @@
       btn.textContent = staff.slice(0, 3).toUpperCase();
       btn.style.fontSize = '11px';
       btn.style.fontWeight = '700';
-      btn.title = `Initiales : ${staff} (cliquer pour changer)`;
+      btn.title = `Initiales : ${staff}`;
     } else {
       btn.textContent = '👤';
       btn.style.fontSize = '14px';
@@ -743,23 +729,22 @@
     document.getElementById('pinScreen').style.display = 'flex';
   }
 
-  function toast(msg) {
+  function toast(msg, showUndo = false, duration = 2400) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.display = 'block';
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastUndo').style.display = showUndo ? 'inline-block' : 'none';
+    t.style.display = 'inline-flex';
     clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => t.style.display = 'none', 2400);
+    toast._timer = setTimeout(() => { t.style.display = 'none'; }, duration);
   }
 
-  function showTab(name, btn) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
+  function showMobilePanel(name) {
+    const isSaisie = name === 'saisie';
+    document.getElementById('panelSaisie').classList.toggle('mobile-active', isSaisie);
+    document.getElementById('panelCommandes').classList.toggle('mobile-active', !isSaisie);
+    document.getElementById('mTabSaisie').classList.toggle('active', isSaisie);
+    document.getElementById('mTabCommandes').classList.toggle('active', !isSaisie);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (name === 'saisie') {
-      setTimeout(() => document.getElementById('searchInput').focus(), 80);
-    }
   }
 
   function toggleHistory() {
@@ -778,10 +763,7 @@
   function getDayKey(iso) {
     if (!iso) return 'inconnue';
     const d = new Date(iso);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
   function formatDayLabel(dayKey) {
@@ -791,10 +773,10 @@
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const diff = Math.round((today - target) / 86400000);
-    const shortDate = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
-    if (diff === 0) return `Aujourd'hui (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`;
-    if (diff === 1) return `Hier (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`;
-    return shortDate;
+    const ddmm = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
+    if (diff === 0) return `Aujourd'hui (${ddmm})`;
+    if (diff === 1) return `Hier (${ddmm})`;
+    return `${ddmm}/${y}`;
   }
 
   function isChecked(item) {
@@ -813,7 +795,7 @@
     document.getElementById('clearSearchBtn').style.display = 'none';
     lastResults = [];
     urgentFlags = {};
-    document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour rechercher ou ajouter un produit.</div>';
+    document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour chercher ou ajouter un produit.</div>';
     renderRecents();
     if (focus) document.getElementById('searchInput').focus();
   }
@@ -826,12 +808,12 @@
       (x.nom_produit || '').trim().toLowerCase() === n &&
       (x.detail || '').trim().toLowerCase() === d
     );
-    if (pending) return `<span class="badge badge-info">Déjà listé x${pending.quantite}</span>`;
+    if (pending) return `<span class="badge badge-info">Listé x${pending.quantite}</span>`;
     const ordered = allManquants.find(x =>
       isChecked(x) &&
       (x.nom_produit || '').trim().toLowerCase() === n
     );
-    if (ordered) return `<span class="badge badge-warn">Déjà coché x${ordered.quantite}</span>`;
+    if (ordered) return `<span class="badge badge-warn">Coché x${ordered.quantite}</span>`;
     return '';
   }
 
@@ -839,7 +821,7 @@
     const q = document.getElementById('searchInput').value.trim();
     if (q.length < 2) {
       lastResults = [];
-      document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour rechercher ou ajouter un produit.</div>';
+      document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour chercher ou ajouter un produit.</div>';
       renderRecents();
       return;
     }
@@ -876,15 +858,15 @@
         const isUrg = !!urgentFlags[key];
         const statusBadge = getExistingStatusBadge(nom, detail);
         return `
-          <div class="item">
-            <div class="item-main">
-              <div class="item-title">${escapeHtml(nom)}${statusBadge}</div>
-              <div class="item-sub">${escapeHtml(m.dci)}${detail ? ` · ${escapeHtml(detail)}` : ''}</div>
+          <div class="row-item">
+            <div class="row-main">
+              <div class="row-title">${escapeHtml(nom)}${statusBadge}</div>
+              <div class="row-sub">${escapeHtml(m.dci)}${detail ? ` · ${escapeHtml(detail)}` : ''}</div>
             </div>
-            <div class="item-actions">
+            <div class="row-actions">
               <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
-              <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Marquer urgent">!</button>
-              <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>+ Ajouter</button>
+              <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Urgent">!</button>
+              <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>Ajouter</button>
             </div>
           </div>`;
       }).join('');
@@ -894,15 +876,15 @@
     const mUrg = !!urgentFlags[mKey];
     const mBadge = getExistingStatusBadge(q, '');
     html += `
-      <div class="item item-manual">
-        <div class="item-main">
-          <div class="item-title">Ajouter « ${escapeHtml(q)} »${mBadge}</div>
-          <div class="item-sub">Hors liste (parapharmacie, produit non référencé)</div>
+      <div class="row-item manual">
+        <div class="row-main">
+          <div class="row-title">Ajouter « ${escapeHtml(q)} »${mBadge}</div>
+          <div class="row-sub">Hors liste</div>
         </div>
-        <div class="item-actions">
+        <div class="row-actions">
           <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, '', '${mKey}')">
-          <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Marquer urgent">!</button>
-          <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, "", "${mKey}")'>+ Ajouter</button>
+          <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
+          <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, "", "${mKey}")'>Ajouter</button>
         </div>
       </div>`;
 
@@ -929,7 +911,7 @@
     wrap.style.display = 'block';
     list.innerHTML = recents.map(r => `
       <button class="chip-btn" onclick='insertOrMerge(${JSON.stringify(r.nom_produit)}, ${JSON.stringify(r.detail || "")}, 1, false, "")'>
-        <span>+</span> ${escapeHtml(r.nom_produit)}
+        + ${escapeHtml(r.nom_produit)}
       </button>
     `).join('');
   }
@@ -989,12 +971,16 @@
     statusEl.textContent = 'En ligne';
     statusEl.classList.remove('err');
     allManquants = data || [];
+    refreshUI();
+  }
 
+  function refreshUI() {
     const existingDays = new Set(allManquants.map(x => getDayKey(x.cree_le)));
     selectedDays.forEach(d => { if (!existingDays.has(d)) selectedDays.delete(d); });
 
     const uncheckedCount = allManquants.filter(x => !isChecked(x)).length;
-    document.getElementById('countBadge').textContent = uncheckedCount;
+    document.getElementById('countBadge').textContent = `${uncheckedCount} à commander`;
+    document.getElementById('mCountBadge').textContent = uncheckedCount;
 
     renderDayFilters();
     if (historyOpen) renderHistoryPanel();
@@ -1003,29 +989,21 @@
   }
 
   function toggleDay(dayKey) {
-    if (dayKey === '__all__') {
-      selectedDays.clear();
-    } else {
-      if (selectedDays.has(dayKey)) selectedDays.delete(dayKey);
-      else selectedDays.add(dayKey);
-    }
-    renderDayFilters();
-    if (historyOpen) renderHistoryPanel();
-    renderOrders();
+    if (dayKey === '__all__') selectedDays.clear();
+    else if (selectedDays.has(dayKey)) selectedDays.delete(dayKey);
+    else selectedDays.add(dayKey);
+    refreshUI();
   }
 
   function selectOnlyDayFromHistory(dayKey) {
     selectedDays.clear();
     selectedDays.add(dayKey);
-    renderDayFilters();
-    renderHistoryPanel();
-    renderOrders();
+    refreshUI();
   }
 
   function toggleUrgOnly() {
     urgentOnly = !urgentOnly;
-    renderDayFilters();
-    renderOrders();
+    refreshUI();
   }
 
   function getDayStats() {
@@ -1045,15 +1023,13 @@
     const stats = getDayStats();
     const todayKey = getDayKey(new Date().toISOString());
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
-
     const visibleDays = days.filter((d, idx) => idx < 3 || selectedDays.has(d) || d === todayKey);
 
-    let html = `<button class="filter-btn ${selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${allManquants.length})</button>`;
+    let html = `<button class="pill ${selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${allManquants.length})</button>`;
     visibleDays.forEach(d => {
-      const active = selectedDays.has(d) ? 'active' : '';
-      html += `<button class="filter-btn ${active}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
+      html += `<button class="pill ${selectedDays.has(d) ? 'active' : ''}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
     });
-    html += `<button class="filter-btn urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
+    html += `<button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
     container.innerHTML = html;
   }
 
@@ -1061,12 +1037,10 @@
     const grid = document.getElementById('historyGrid');
     const stats = getDayStats();
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
-
     if (days.length === 0) {
-      grid.innerHTML = '<div class="muted" style="grid-column:1/-1;font-size:12px;">Aucun historique disponible.</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);">Aucun historique.</div>';
       return;
     }
-
     grid.innerHTML = days.map(d => {
       const s = stats[d];
       const active = selectedDays.size === 1 && selectedDays.has(d) ? 'active' : '';
@@ -1084,71 +1058,55 @@
     return allManquants.filter(x => {
       if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
       if (urgentOnly && !x.urgent) return false;
-      if (qFilter) {
-        const hay = `${x.nom_produit || ''} ${x.note || ''}`.toLowerCase();
-        if (!hay.includes(qFilter)) return false;
-      }
+      if (qFilter && !`${x.nom_produit || ''} ${x.note || ''}`.toLowerCase().includes(qFilter)) return false;
       return true;
     });
   }
 
   function getToOrderForExport() {
     return allManquants
-      .filter(x => {
-        if (isChecked(x)) return false;
-        if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
-        return true;
-      })
+      .filter(x => !isChecked(x) && (selectedDays.size === 0 || selectedDays.has(getDayKey(x.cree_le))))
       .sort((a, b) => (b.urgent === true) - (a.urgent === true));
   }
 
   function getSelectedDaysSubtitle() {
     if (selectedDays.size === 0) return 'Liste complète';
-    const sorted = Array.from(selectedDays).sort((a, b) => b.localeCompare(a));
-    return sorted.map(formatDayLabel).join(' · ');
+    return Array.from(selectedDays).sort((a, b) => b.localeCompare(a)).map(formatDayLabel).join(' · ');
   }
 
   function buildPrintHtml() {
     const list = getToOrderForExport();
-    const subtitle = getSelectedDaysSubtitle();
     const header = `
       <div class="print-header">
         <img src="logo.jpeg" alt="Logo Pharmacy-H-R" onerror="this.style.display='none'">
         <div>
           <h2>Commande Pharmacy-H-R</h2>
-          <p>${escapeHtml(subtitle)}</p>
+          <p>${escapeHtml(getSelectedDaysSubtitle())}</p>
         </div>
       </div>`;
-
     if (list.length === 0) return header + '<p>Aucun produit à commander.</p>';
-    const lines = list.map(r => {
-      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
-      return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}</div>`;
-    }).join('');
-    return header + lines;
+    return header + list.map(r =>
+      `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : ''}</div>`
+    ).join('');
   }
 
   function buildWhatsAppText() {
     const list = getToOrderForExport();
     const subtitle = selectedDays.size > 0 ? ` — ${getSelectedDaysSubtitle()}` : '';
-    const lines = [`*Commande Pharmacy-H-R${subtitle}*`];
-    list.forEach(r => {
-      const u = r.urgent ? ' [URGENT]' : '';
-      lines.push(`- ${r.nom_produit} (x${r.quantite})${u}`);
-    });
-    return lines.join('\n');
+    return [`*Commande Pharmacy-H-R${subtitle}*`]
+      .concat(list.map(r => `- ${r.nom_produit} (x${r.quantite})${r.urgent ? ' [URGENT]' : ''}`))
+      .join('\n');
   }
 
   function renderOrders() {
     const listEl = document.getElementById('ordersList');
     const rows = getSelectedRows();
 
-    const checkedInSelection = rows.filter(isChecked).length;
-    document.getElementById('btnClearChecked').style.display = checkedInSelection > 0 ? 'inline-flex' : 'none';
+    document.getElementById('btnClearChecked').style.display = rows.some(isChecked) ? 'inline-flex' : 'none';
     document.getElementById('printArea').innerHTML = buildPrintHtml();
 
     if (rows.length === 0) {
-      listEl.innerHTML = `<div class="empty">Aucun produit dans cette sélection.</div>`;
+      listEl.innerHTML = `<div class="empty">Aucun produit dans cette liste.</div>`;
       return;
     }
 
@@ -1158,10 +1116,9 @@
       if (!groups[k]) groups[k] = [];
       groups[k].push(r);
     });
-    const sortedDays = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
     let html = '';
-    sortedDays.forEach(dayKey => {
+    Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(dayKey => {
       const items = groups[dayKey].sort((a, b) => {
         if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
         return (b.urgent === true) - (a.urgent === true);
@@ -1173,17 +1130,15 @@
         const cls = checked ? 'checked' : (r.urgent ? 'urgent' : '');
         const badge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
         return `
-          <div class="item ${cls}">
-            <div class="item-left">
-              <label class="check-wrap" title="Cocher si déjà commandé">
-                <input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)">
-              </label>
-              <div class="item-main">
-                <div class="item-title">${badge}${escapeHtml(r.nom_produit)}</div>
+          <div class="row-item ${cls}">
+            <div class="row-left">
+              <input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">
+              <div class="row-main">
+                <div class="row-title">${badge}${escapeHtml(r.nom_produit)}</div>
                 ${r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : ''}
               </div>
             </div>
-            <div class="item-actions">
+            <div class="row-actions">
               <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
               <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
               <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
@@ -1213,19 +1168,45 @@
     if (error) toast('Erreur : ' + error.message);
   }
 
+  // SUPPRESSION INSTANTANÉE SANS CONFIRMATION + OPTION ANNULER
   async function deleteItem(id) {
-    if (!confirm('Supprimer cette ligne ?')) return;
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+
+    lastDeletedItem = { ...item };
+    allManquants = allManquants.filter(x => x.id !== id);
+    refreshUI();
+    toast(`${item.nom_produit} supprimé`, true, 4500);
+
     const { error } = await db.from('manquants').delete().eq('id', id);
-    if (error) toast('Erreur : ' + error.message);
+    if (error) {
+      allManquants.unshift(lastDeletedItem);
+      refreshUI();
+      toast('Erreur : ' + error.message);
+    }
+  }
+
+  async function undoLastDelete() {
+    if (!lastDeletedItem) return;
+    const restore = { ...lastDeletedItem };
+    lastDeletedItem = null;
+    const { id, ...fields } = restore;
+    const { error } = await db.from('manquants').insert([fields]);
+    if (error) return toast('Impossible d’annuler : ' + error.message);
+    toast(`${restore.nom_produit} restauré`);
   }
 
   async function clearChecked() {
     const ids = getSelectedRows().filter(isChecked).map(x => x.id);
-    if (ids.length === 0) return toast('Aucun produit coché à vider.');
-    if (!confirm(`Supprimer les ${ids.length} produit(s) cochés ?`)) return;
+    if (ids.length === 0) return;
+    allManquants = allManquants.filter(x => !ids.includes(x.id));
+    refreshUI();
+    toast(`${ids.length} produit(s) cochés retirés`);
     const { error } = await db.from('manquants').delete().in('id', ids);
-    if (error) return toast('Erreur : ' + error.message);
-    toast('Produits cochés supprimés');
+    if (error) {
+      toast('Erreur : ' + error.message);
+      loadOrders();
+    }
   }
 
   async function askMarkExportedChecked(list) {
@@ -1238,7 +1219,7 @@
 
   async function copyWhatsApp() {
     const list = getToOrderForExport();
-    if (list.length === 0) return toast('Rien à commander pour ces jours.');
+    if (list.length === 0) return toast('Rien à commander.');
     await navigator.clipboard.writeText(buildWhatsAppText());
     toast('Copié pour WhatsApp !');
     setTimeout(() => askMarkExportedChecked(list), 300);
@@ -1246,7 +1227,7 @@
 
   function printOrders() {
     const list = getToOrderForExport();
-    if (list.length === 0) return toast('Rien à imprimer pour ces jours.');
+    if (list.length === 0) return toast('Rien à imprimer.');
     document.getElementById('printArea').innerHTML = buildPrintHtml();
     window.print();
     setTimeout(() => askMarkExportedChecked(list), 400);
