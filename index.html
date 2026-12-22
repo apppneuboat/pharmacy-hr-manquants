@@ -136,7 +136,7 @@
       margin: 0 auto;
       padding: 18px 20px 30px;
       display: grid;
-      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
@@ -169,6 +169,39 @@
       border-radius: 999px;
     }
 
+    /* 2 ONGLETS DE RECHERCHE : MÉDICAMENTS / PARAPHARM */
+    .search-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .s-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .s-tab.active-med {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+    }
+    .s-tab.active-para {
+      background: var(--para);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
     /* RECHERCHE */
     .search-row { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
     .search-input {
@@ -186,6 +219,10 @@
       border-color: var(--teal);
       background: #fff;
       box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
+    .search-input.para-focus:focus {
+      border-color: var(--para);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
     }
     .clear-btn {
       position: absolute;
@@ -254,10 +291,7 @@
       gap: 7px;
       align-items: center;
     }
-    .btn-client {
-      background: var(--client);
-      color: #fff;
-    }
+    .btn-client { background: var(--client); color: #fff; }
     .btn-client:hover { background: #5b21b6; }
 
     /* RACCOURCIS RÉCENTS */
@@ -281,7 +315,7 @@
 
     /* RÉSULTATS RECHERCHE */
     .results-scroll {
-      max-height: calc(100vh - 430px);
+      max-height: calc(100vh - 460px);
       min-height: 120px;
       overflow-y: auto;
       display: flex;
@@ -307,6 +341,8 @@
     }
     .btn-primary { background: var(--teal); color: #fff; }
     .btn-primary:hover { background: var(--teal-dark); }
+    .btn-para { background: var(--para); color: #fff; }
+    .btn-para:hover { background: #0369a1; }
     .btn-outline { background: var(--surface); border-color: var(--border-strong); color: #334155; }
     .btn-outline:hover { background: var(--bg); }
     .btn-outline.active { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-dark); }
@@ -405,6 +441,7 @@
     }
     .row-item:hover { border-color: var(--border-strong); }
     .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
+    .row-item.manual-para { border-style: dashed; border-color: var(--para); background: var(--para-soft); }
     .row-item.urgent { border-left: 4px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
     .row-item.client-row-item { border-left: 4px solid var(--client); background: #faf9ff; border-color: var(--client-border); }
     .row-item.para-row-item { border-left: 4px solid var(--para); }
@@ -416,7 +453,7 @@
     .row-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
     .row-main { flex: 1; min-width: 0; }
     .row-title { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
-    .row-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .order-check { width: 20px; height: 20px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
@@ -735,13 +772,19 @@
 
 <!-- ESPACE DE TRAVAIL -->
 <main class="workspace">
-  <!-- COLONNE GAUCHE : SAISIE + COMMANDE SPÉCIALE CLIENT -->
+  <!-- COLONNE GAUCHE : 2 ONGLETS DE RECHERCHE (MÉDICAMENTS / PARAPHARM) -->
   <section class="card-panel panel-sticky col-panel mobile-active" id="panelSaisie">
     <div class="panel-title">
       <span>Ajouter un manquant</span>
     </div>
+
+    <div class="search-tabs">
+      <button class="s-tab active-med" id="sTabMed" onclick="setSearchTab('med')">💊 Médicaments</button>
+      <button class="s-tab" id="sTabPara" onclick="setSearchTab('para')">🧴 Parapharm</button>
+    </div>
+
     <div class="search-row">
-      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI, couche..." oninput="onSearchInput()" autocomplete="off">
+      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI ou dosage..." oninput="onSearchInput()" autocomplete="off">
       <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
     </div>
     <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: client 17h)">
@@ -762,12 +805,12 @@
     </div>
 
     <div class="recents-wrap" id="recentsWrap" style="display:none;">
-      <div class="recents-label">Récents (ajout rapide)</div>
+      <div class="recents-label" id="recentsLabel">Récents (ajout rapide)</div>
       <div class="recents-list" id="recentsList"></div>
     </div>
 
     <div class="results-scroll" id="resultsList">
-      <div class="empty">Tapez au moins 2 lettres pour chercher ou ajouter un produit.</div>
+      <div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>
     </div>
   </section>
 
@@ -781,7 +824,7 @@
     <div class="toolbar">
       <div class="day-filters" id="dayFilters"></div>
       <div class="toolbar-row">
-        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, client, tél..." oninput="renderOrders()">
+        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, dosage, client, tél..." oninput="renderOrders()">
         <div class="actions-group">
           <button class="btn btn-outline" id="btnHistory" onclick="toggleHistory()">📅 Historique</button>
           <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Archiver cochés</button>
@@ -835,7 +878,8 @@
   let selectedDays = new Set();
   let urgentOnly = false;
   let clientOnly = false;
-  let categoryFilter = 'all'; // 'all' | 'med' | 'para'
+  let categoryFilter = 'all'; // 'all' | 'med' | 'para' (liste commandes)
+  let searchTab = 'med';      // 'med' | 'para' (onglet recherche séparé)
   let historyOpen = false;
   let viewingHistoryDay = null;
   let searchTimer = null;
@@ -844,10 +888,13 @@
   let clientUrgent = false;
   let lastDeletedItem = null;
 
-  // Mots-clés pour classer automatiquement en Parapharmacie
+  const MED_OVERRIDE_TAG = '[MED]';
+  const PARA_TAG = '[PARA]';
+
+  // Mots-clés pour classer automatiquement les saisies manuelles en Parapharmacie
   const PARA_KEYWORDS = [
     'parapharm', 'cosmet', 'cosmét', 'hygiene', 'hygiène', 'dermo',
-    'couche', 'conbebe', 'conbébé', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe',
+    'couche', 'conbebe', 'conbébé', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe', 'bb cool',
     'biberon', 'tétine', 'tetine', 'sucette', 'liniment', 'lingette',
     'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomic', 'biomil', 'celia', 'nutrilon', 'modilac', 'nan optipro',
     'shampoing', 'shampoo', 'apres-shampoing', 'savon', 'gel douche', 'pain dermatologique', 'gel lavant', 'mousse nettoyante',
@@ -859,9 +906,6 @@
     'mustela', 'bioderma', 'avene', 'avène', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'filorga', 'eucerin', 'topicrem', 'mixa', 'nivea', 'bepanthen', 'venus', 'vénus', 'flux', 'calliderm', 'evoluderm',
     'complement', 'complément', 'multivit', 'gummies', 'omega 3', 'oméga 3', 'proteine', 'protéine', 'collagene', 'collagène', 'biotine', 'test de grossesse', 'thermometre', 'thermomètre', 'tensiometre', 'tensiomètre'
   ];
-
-  const MED_OVERRIDE_TAG = '[MED]';
-  const PARA_TAG = '[PARA]';
 
   function looksLikeParaText(str) {
     const s = String(str || '').toLowerCase();
@@ -882,6 +926,31 @@
       .replace(MED_OVERRIDE_TAG, '')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  // Bascule entre l'onglet Médicaments et l'onglet Parapharm
+  function setSearchTab(tab) {
+    searchTab = tab;
+    const isPara = tab === 'para';
+    document.getElementById('sTabMed').className = 's-tab' + (!isPara ? ' active-med' : '');
+    document.getElementById('sTabPara').className = 's-tab' + (isPara ? ' active-para' : '');
+
+    const input = document.getElementById('searchInput');
+    input.classList.toggle('para-focus', isPara);
+    input.placeholder = isPara
+      ? 'Rechercher parapharm, couche, solaire, marque...'
+      : 'Rechercher médicament, DCI ou dosage...';
+
+    urgentFlags = {};
+    if (input.value.trim().length >= 2) {
+      searchMedicaments();
+    } else {
+      document.getElementById('resultsList').innerHTML = isPara
+        ? '<div class="empty">Tapez au moins 2 lettres pour chercher un produit de parapharmacie.</div>'
+        : '<div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>';
+      renderRecents();
+    }
+    input.focus();
   }
 
   if (localStorage.getItem('phr_unlocked') === '1') {
@@ -988,21 +1057,15 @@
     return `${ddmm}/${y}`;
   }
 
-  function isArchived(item) {
-    return item.statut === 'archive';
-  }
-  function isChecked(item) {
-    return item.statut === 'commande' || item.statut === 'recu';
-  }
-  function isClientOrder(item) {
-    return String(item.detail || '').startsWith('Commande spéciale client');
-  }
+  function isArchived(item) { return item.statut === 'archive'; }
+  function isChecked(item) { return item.statut === 'commande' || item.statut === 'recu'; }
+  function isClientOrder(item) { return String(item.detail || '').startsWith('Commande spéciale client'); }
 
   function onSearchInput() {
     const q = document.getElementById('searchInput').value;
     document.getElementById('clearSearchBtn').style.display = q ? 'flex' : 'none';
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(searchMedicaments, 180);
+    searchTimer = setTimeout(searchMedicaments, 150);
   }
 
   function clearSearch(focus = true) {
@@ -1010,7 +1073,9 @@
     document.getElementById('clearSearchBtn').style.display = 'none';
     lastResults = [];
     urgentFlags = {};
-    document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour chercher ou ajouter un produit.</div>';
+    document.getElementById('resultsList').innerHTML = searchTab === 'para'
+      ? '<div class="empty">Tapez au moins 2 lettres pour chercher un produit de parapharmacie.</div>'
+      : '<div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>';
     renderRecents();
     if (focus) document.getElementById('searchInput').focus();
   }
@@ -1033,21 +1098,34 @@
     return '';
   }
 
+  // Recherche STRICTEMENT filtrée par onglet (Médicaments vs Parapharm) + nom/dci/dosage/forme
   async function searchMedicaments() {
     const q = document.getElementById('searchInput').value.trim();
     if (q.length < 2) {
       lastResults = [];
-      document.getElementById('resultsList').innerHTML = '<div class="empty">Tapez au moins 2 lettres pour chercher ou ajouter un produit.</div>';
+      document.getElementById('resultsList').innerHTML = searchTab === 'para'
+        ? '<div class="empty">Tapez au moins 2 lettres pour chercher un produit de parapharmacie.</div>'
+        : '<div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>';
       renderRecents();
       return;
     }
     document.getElementById('recentsWrap').style.display = 'none';
 
-    const { data, error } = await db
-      .from('medicaments')
-      .select('*')
-      .or(`nom.ilike.%${q}%,dci.ilike.%${q}%`)
-      .limit(30);
+    let query = db.from('medicaments').select('*');
+
+    // Filtrage strict de la catégorie dans Supabase
+    if (searchTab === 'para') {
+      query = query.ilike('dci', 'PARAPHARMACIE%');
+    } else {
+      query = query.not('dci', 'ilike', 'PARAPHARMACIE%');
+    }
+
+    // Recherche dans nom, dci, dosage et forme
+    query = query
+      .or(`nom.ilike.%${q}%,dci.ilike.%${q}%,dosage.ilike.%${q}%,forme.ilike.%${q}%`)
+      .limit(40);
+
+    const { data, error } = await query;
 
     if (error) {
       document.getElementById('resultsList').innerHTML = `<div class="empty" style="color:var(--danger);">Erreur Supabase : ${escapeHtml(error.message)}</div>`;
@@ -1081,7 +1159,7 @@
     if (telClient) parts.push(`Tél: ${telClient}`);
     const note = parts.join(' | ');
     const par = (localStorage.getItem('phr_staff') || '').trim();
-    const detail = looksLikeParaText(produit)
+    const detail = (searchTab === 'para' || looksLikeParaText(produit))
       ? `Commande spéciale client ${PARA_TAG}`
       : 'Commande spéciale client';
 
@@ -1108,48 +1186,55 @@
 
   function renderSearchResults(data, q) {
     const list = document.getElementById('resultsList');
+    const isParaTab = searchTab === 'para';
     let html = '';
 
     if (data && data.length > 0) {
       html += data.map(m => {
         const nom = m.nom || m.dci;
         const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
-        const autoPara = looksLikeParaText(`${nom} ${m.dci || ''} ${baseDetail}`);
-        const detail = autoPara ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
-        const catBadge = autoPara ? '<span class="badge badge-para">PARA</span>' : '';
+        const detail = isParaTab ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
+        const catBadge = isParaTab ? '<span class="badge badge-para">PARA</span>' : '';
         const key = 'db-' + m.id;
         const isUrg = !!urgentFlags[key];
         const statusBadge = getExistingStatusBadge(nom, detail);
+        const subText = isParaTab
+          ? (baseDetail || escapeHtml(m.labo || ''))
+          : `${escapeHtml(m.dci)}${baseDetail ? ` · ${escapeHtml(baseDetail)}` : ''}`;
         return `
-          <div class="row-item ${autoPara ? 'para-row-item' : ''}">
+          <div class="row-item ${isParaTab ? 'para-row-item' : ''}">
             <div class="row-main">
               <div class="row-title">${catBadge}${escapeHtml(nom)}${statusBadge}</div>
-              <div class="row-sub">${escapeHtml(m.dci)}${baseDetail ? ` · ${escapeHtml(baseDetail)}` : ''}</div>
+              <div class="row-sub">${subText}</div>
             </div>
             <div class="row-actions">
               <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
               <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Urgent">!</button>
-              <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>Ajouter</button>
+              <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>Ajouter</button>
             </div>
           </div>`;
       }).join('');
+    } else {
+      html += `<div class="empty">${isParaTab
+        ? 'Aucun article de parapharmacie trouvé pour « ' + escapeHtml(q) + ' ».'
+        : 'Aucun médicament trouvé pour « ' + escapeHtml(q) + ' ».'}</div>`;
     }
 
+    // Option Hors liste taguée automatiquement selon l'onglet actif
     const mKey = 'manual';
     const mUrg = !!urgentFlags[mKey];
-    const mAutoPara = looksLikeParaText(q);
-    const mDetail = mAutoPara ? PARA_TAG : '';
+    const mDetail = isParaTab ? PARA_TAG : MED_OVERRIDE_TAG;
     const mBadge = getExistingStatusBadge(q, mDetail);
     html += `
-      <div class="row-item manual">
+      <div class="row-item ${isParaTab ? 'manual-para' : 'manual'}">
         <div class="row-main">
-          <div class="row-title">${mAutoPara ? '<span class="badge badge-para">PARA</span>' : ''}Ajouter « ${escapeHtml(q)} »${mBadge}</div>
-          <div class="row-sub">Hors liste</div>
+          <div class="row-title">${isParaTab ? '<span class="badge badge-para">PARA</span>' : ''}Ajouter « ${escapeHtml(q)} »${mBadge}</div>
+          <div class="row-sub">Hors liste (${isParaTab ? 'Parapharmacie' : 'Médicament'})</div>
         </div>
         <div class="row-actions">
           <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, '${mKey}')">
           <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
-          <button class="btn btn-primary" onclick='quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, "${mKey}")'>Ajouter</button>
+          <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, "${mKey}")'>Ajouter</button>
         </div>
       </div>`;
 
@@ -1160,12 +1245,17 @@
     const q = document.getElementById('searchInput').value.trim();
     const wrap = document.getElementById('recentsWrap');
     const list = document.getElementById('recentsList');
+    const labelEl = document.getElementById('recentsLabel');
     if (q.length >= 2) { wrap.style.display = 'none'; return; }
+
+    const isParaTab = searchTab === 'para';
+    labelEl.textContent = isParaTab ? 'Récents Parapharm (ajout rapide)' : 'Récents Médicaments (ajout rapide)';
 
     const seen = new Set();
     const recents = [];
     for (const item of allManquants) {
       if (isClientOrder(item)) continue;
+      if (isParapharm(item) !== isParaTab) continue;
       const dClean = cleanDetail(item.detail);
       const k = `${(item.nom_produit || '').trim().toLowerCase()}|${dClean.toLowerCase()}`;
       if (!k || seen.has(k)) continue;
@@ -1286,20 +1376,9 @@
     refreshUI();
   }
 
-  function toggleUrgOnly() {
-    urgentOnly = !urgentOnly;
-    refreshUI();
-  }
-
-  function toggleClientOnly() {
-    clientOnly = !clientOnly;
-    refreshUI();
-  }
-
-  function setCategoryFilter(cat) {
-    categoryFilter = (categoryFilter === cat) ? 'all' : cat;
-    refreshUI();
-  }
+  function toggleUrgOnly() { urgentOnly = !urgentOnly; refreshUI(); }
+  function toggleClientOnly() { clientOnly = !clientOnly; refreshUI(); }
+  function setCategoryFilter(cat) { categoryFilter = (categoryFilter === cat) ? 'all' : cat; refreshUI(); }
 
   function getDayStats(includeArchived = false) {
     const stats = {};
