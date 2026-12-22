@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Pharmacy H-R">
+  <meta name="apple-mobile-web-app-title" content="Pharmacy HR.W">
   <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="logo.jpeg">
-  <title>Pharmacy-H-R — Manquants</title>
+  <title>Pharmacy HR.W — Manquants</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -29,6 +29,7 @@
       --danger-soft: #fff1f2;
       --danger-border: #fecdd3;
       --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
       --amber-text: #b45309;
       --client: #6d28d9;
       --client-soft: #f5f3ff;
@@ -64,12 +65,12 @@
       border-radius: 20px;
       padding: 32px 26px;
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
       text-align: center;
       box-shadow: 0 18px 40px rgba(24, 32, 38, 0.08);
     }
     .pin-card img { width: 92px; height: auto; margin-bottom: 14px; border-radius: 12px; }
-    .pin-card h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .pin-card h2 { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
     .pin-card p { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
     .pin-input {
       width: 100%;
@@ -132,11 +133,11 @@
 
     /* GRILLE PRINCIPALE : 2 COLONNES SUR PC/IPAD */
     .workspace {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 18px 20px 30px;
       display: grid;
-      grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
@@ -159,6 +160,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .count-chip {
       background: var(--teal-soft);
@@ -249,26 +251,38 @@
       background: #fff;
       color: var(--text);
       outline: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .note-input:focus { border-color: var(--teal); border-style: solid; }
 
-    /* BLOC COMMANDE SPÉCIALE CLIENT */
+    /* BOUTON DÉROULANT COMMANDE SPÉCIALE CLIENT */
+    .client-toggle-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--client-border);
+      background: var(--client-soft);
+      color: var(--client);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.15s;
+    }
+    .client-toggle-btn:hover { background: #ede9fe; }
     .client-box {
+      display: none;
       background: var(--client-soft);
       border: 1px solid var(--client-border);
       border-radius: 12px;
       padding: 11px;
       margin-bottom: 12px;
+      position: relative;
     }
-    .client-box-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--client);
-      margin-bottom: 8px;
-    }
+    .client-box.open { display: block; }
     .client-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -291,6 +305,31 @@
       gap: 7px;
       align-items: center;
     }
+    .client-suggest-wrap { position: relative; flex: 1; min-width: 0; }
+    .client-suggest-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--client-border);
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(24, 32, 38, 0.14);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 40;
+    }
+    .client-suggest-list.open { display: block; }
+    .client-suggest-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .client-suggest-item:last-child { border-bottom: none; }
+    .client-suggest-item:hover { background: var(--client-soft); }
+    .client-suggest-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .client-suggest-sub { font-size: 11px; color: var(--muted); }
     .btn-client { background: var(--client); color: #fff; }
     .btn-client:hover { background: #5b21b6; }
 
@@ -313,9 +352,93 @@
     }
     .chip-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
 
+    /* SUGGESTIONS "VOULEZ-VOUS DIRE... ?" */
+    .suggest-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--amber-text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .suggest-chip {
+      border: 1px solid var(--amber-border);
+      background: #fff;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .suggest-chip:hover { background: #fef3c7; }
+
+    /* BANDEAU "DÉJÀ DANS LA LISTE" */
+    .already-bar {
+      margin-top: 6px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      color: var(--amber-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .already-btn {
+      border: 1px solid var(--amber-border);
+      background: #fff;
+      color: var(--amber-text);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .already-btn:hover { background: #fef3c7; }
+
+    /* BOUTONS RAPIDES QUANTITÉ (+1, +2, +5, +10) */
+    .quick-qty-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .q-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
+
+    /* CASE MÉMORISER HORS LISTE */
+    .memo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
     /* RÉSULTATS RECHERCHE */
     .results-scroll {
-      max-height: calc(100vh - 460px);
+      max-height: calc(100vh - 380px);
       min-height: 120px;
       overflow-y: auto;
       display: flex;
@@ -395,9 +518,23 @@
       border-color: var(--para-border);
       color: var(--para);
     }
+    .btn-edit {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-edit:hover { background: var(--bg); color: var(--text); }
     .btn-del {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       border: none;
       background: transparent;
@@ -413,7 +550,7 @@
 
     /* SAISIE DIRECTE QUANTITÉ */
     .qty-input {
-      width: 56px;
+      width: 54px;
       height: 32px;
       padding: 4px;
       text-align: center;
@@ -440,6 +577,8 @@
       transition: background 0.12s, border-color 0.12s;
     }
     .row-item:hover { border-color: var(--border-strong); }
+    .row-item.search-card { flex-direction: column; align-items: stretch; gap: 6px; }
+    .search-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
     .row-item.manual-para { border-style: dashed; border-color: var(--para); background: var(--para-soft); }
     .row-item.urgent { border-left: 4px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
@@ -450,11 +589,20 @@
     .row-item.archived { background: #f8fafc; border-style: dashed; opacity: 0.85; }
     .row-item.archived .row-title { color: #475569; }
 
+    /* MODE COMPACT */
+    .orders-list.compact .row-item { padding: 5px 9px; gap: 6px; border-radius: 8px; }
+    .orders-list.compact .row-title { font-size: 13px; }
+    .orders-list.compact .row-sub { font-size: 10.5px; margin-top: 0; }
+    .orders-list.compact .qty-input { width: 46px; height: 26px; font-size: 13px; }
+    .orders-list.compact .btn-urg { width: 26px; height: 26px; font-size: 13px; }
+    .orders-list.compact .btn-cat { height: 24px; font-size: 10px; padding: 0 6px; }
+    .orders-list.compact .btn-edit, .orders-list.compact .btn-del { width: 24px; height: 24px; }
+
     .row-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
     .row-main { flex: 1; min-width: 0; }
     .row-title { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
     .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .order-check { width: 20px; height: 20px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
 
@@ -471,8 +619,6 @@
     .badge-client { background: var(--client); color: #fff; }
     .badge-para { background: var(--para-soft); color: var(--para); border: 1px solid var(--para-border); }
     .badge-archived { background: #e2e8f0; color: #334155; }
-    .badge-info { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); margin-left: 5px; margin-right: 0; }
-    .badge-warn { background: var(--amber-soft); color: var(--amber-text); margin-left: 5px; margin-right: 0; }
     .note-pill {
       display: inline-block;
       margin-top: 3px;
@@ -483,7 +629,10 @@
       border-radius: 6px;
     }
     .client-pill {
-      display: inline-block;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
       margin-top: 3px;
       font-size: 11px;
       font-weight: 600;
@@ -494,6 +643,19 @@
       border-radius: 6px;
     }
     .client-pill a { color: var(--client); text-decoration: underline; }
+    .wa-client-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #16a34a;
+      color: #fff !important;
+      text-decoration: none !important;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .wa-client-btn:hover { background: #15803d; }
 
     /* BARRE COMMANDES */
     .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
@@ -576,7 +738,17 @@
       margin-bottom: 14px;
     }
     .history-panel.open { display: block; }
-    .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text); }
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
     .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 7px; }
     .history-card {
       border: 1px solid var(--border);
@@ -606,11 +778,45 @@
     .empty {
       border: 1px dashed var(--border-strong);
       border-radius: 11px;
-      padding: 20px 14px;
+      padding: 18px 14px;
       text-align: center;
       color: var(--muted);
       font-size: 13px;
     }
+
+    /* MODALE ÉDITION RAPIDE */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .modal-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .modal-field { margin-bottom: 10px; }
+    .modal-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .modal-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+    }
+    .modal-field input:focus { border-color: var(--teal); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
     /* TOAST AVEC BOUTON ANNULER */
     .toast {
@@ -745,9 +951,9 @@
 <!-- ÉCRAN CODE PIN -->
 <div id="pinScreen">
   <div class="pin-card">
-    <img src="logo.jpeg" alt="Logo Pharmacie H-R-W" onerror="this.style.display='none'">
-    <h2>Pharmacy-H-R</h2>
-    <p>By dr.Hamza Reguig Wassila</p>
+    <img src="logo.jpeg" alt="Logo Pharmacy HR.W" onerror="this.style.display='none'">
+    <h2>Pharmacy HR.W — Manquants</h2>
+    <p>by Dr. Hamza Reguig Wassila</p>
     <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()">
     <button class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;" onclick="checkPin()">Entrer</button>
     <div class="pin-err" id="pinErr"></div>
@@ -759,8 +965,8 @@
   <div class="brand">
     <img src="logo.jpeg" alt="Logo" onerror="this.style.display='none'">
     <div>
-      <h1>Pharmacy-H-R</h1>
-      <span>Gestion des manquants</span>
+      <h1>Pharmacy HR.W — Manquants</h1>
+      <span>by Dr. Hamza Reguig Wassila</span>
     </div>
   </div>
   <div class="header-right">
@@ -772,7 +978,7 @@
 
 <!-- ESPACE DE TRAVAIL -->
 <main class="workspace">
-  <!-- COLONNE GAUCHE : 2 ONGLETS DE RECHERCHE (MÉDICAMENTS / PARAPHARM) -->
+  <!-- COLONNE GAUCHE : 2 ONGLETS DE RECHERCHE + BOUTON DÉROULANT CLIENT -->
   <section class="card-panel panel-sticky col-panel mobile-active" id="panelSaisie">
     <div class="panel-title">
       <span>Ajouter un manquant</span>
@@ -784,20 +990,26 @@
     </div>
 
     <div class="search-row">
-      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI ou dosage..." oninput="onSearchInput()" autocomplete="off">
+      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI ou dosage... (Entrée = ajout)" oninput="onSearchInput()" onkeydown="onSearchKeydown(event)" autocomplete="off">
       <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
     </div>
     <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: client 17h)">
 
-    <!-- COMMANDE SPÉCIALE CLIENT -->
-    <div class="client-box">
-      <div class="client-box-title">👤 Commande spéciale client</div>
+    <!-- BOUTON DÉROULANT COMMANDE SPÉCIALE CLIENT -->
+    <button class="client-toggle-btn" onclick="toggleClientBox()">
+      <span>👤 Commande spéciale client</span>
+      <span id="clientChevron">▼</span>
+    </button>
+    <div class="client-box" id="clientBox">
       <div class="client-grid">
         <input type="text" id="clientName" class="client-input" placeholder="Nom du client">
         <input type="tel" id="clientPhone" class="client-input" placeholder="Téléphone">
       </div>
       <div class="client-row">
-        <input type="text" id="clientProduct" class="client-input" placeholder="Produit demandé..." onkeydown="if(event.key==='Enter') addClientOrder()">
+        <div class="client-suggest-wrap">
+          <input type="text" id="clientProduct" class="client-input" placeholder="Produit demandé..." oninput="onClientProductInput()" autocomplete="off" onkeydown="if(event.key==='Enter') addClientOrder()">
+          <div class="client-suggest-list" id="clientSuggestList"></div>
+        </div>
         <input type="number" inputmode="numeric" min="1" value="1" id="clientQty" class="qty-input" title="Quantité">
         <button class="btn-urg" id="clientUrgBtn" onclick="toggleClientUrgent()" title="Urgent">!</button>
         <button class="btn btn-client" onclick="addClientOrder()">Ajouter</button>
@@ -826,6 +1038,7 @@
       <div class="toolbar-row">
         <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, dosage, client, tél..." oninput="renderOrders()">
         <div class="actions-group">
+          <button class="btn btn-outline" id="btnCompact" onclick="toggleCompact()">Vue compacte</button>
           <button class="btn btn-outline" id="btnHistory" onclick="toggleHistory()">📅 Historique</button>
           <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Archiver cochés</button>
           <button class="btn btn-primary" onclick="copyWhatsApp()">WhatsApp</button>
@@ -842,7 +1055,10 @@
     <div class="history-panel" id="historyPanel">
       <div class="history-head">
         <span>Historique complet des achats (cliquer sur un jour)</span>
-        <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="toggleHistory()">Fermer</button>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exportHistoryCSV()">⬇ Exporter CSV</button>
+          <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="toggleHistory()">Fermer</button>
+        </div>
       </div>
       <div class="history-grid" id="historyGrid"></div>
     </div>
@@ -852,6 +1068,30 @@
     </div>
   </section>
 </main>
+
+<!-- MODALE D'ÉDITION RAPIDE D'UNE LIGNE -->
+<div class="modal-bg" id="editModal">
+  <div class="modal-card">
+    <h3>Modifier la ligne</h3>
+    <input type="hidden" id="editId">
+    <div class="modal-field">
+      <label>Nom du produit</label>
+      <input type="text" id="editNom">
+    </div>
+    <div class="modal-field">
+      <label>Grammage / Forme / Détail</label>
+      <input type="text" id="editDetail" placeholder="ex: 1000MG · COMPRIME · B/8">
+    </div>
+    <div class="modal-field">
+      <label>Note / Info client</label>
+      <input type="text" id="editNote">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeEditModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="saveEditModal()">Enregistrer</button>
+    </div>
+  </div>
+</div>
 
 <!-- ONGLETS MOBILE -->
 <nav class="mobile-tabs">
@@ -877,21 +1117,183 @@
   let allManquants = [];
   let selectedDays = new Set();
   let urgentOnly = false;
+  let urgentFirst = true;
   let clientOnly = false;
-  let categoryFilter = 'all'; // 'all' | 'med' | 'para' (liste commandes)
-  let searchTab = 'med';      // 'med' | 'para' (onglet recherche séparé)
+  let categoryFilter = 'all'; // 'all' | 'med' | 'para'
+  let searchTab = 'med';      // 'med' | 'para'
   let historyOpen = false;
   let viewingHistoryDay = null;
+  let compactMode = localStorage.getItem('phr_compact') === '1';
   let searchTimer = null;
+  let clientSearchTimer = null;
   let lastResults = [];
   let urgentFlags = {};
   let clientUrgent = false;
+  let clientSelectedDetail = '';
   let lastDeletedItem = null;
 
   const MED_OVERRIDE_TAG = '[MED]';
   const PARA_TAG = '[PARA]';
 
-  // Mots-clés pour classer automatiquement les saisies manuelles en Parapharmacie
+  // Applique le mode compact sauvegardé
+  document.getElementById('ordersList').classList.toggle('compact', compactMode);
+  document.getElementById('btnCompact').classList.toggle('active', compactMode);
+
+  function toggleCompact() {
+    compactMode = !compactMode;
+    localStorage.setItem('phr_compact', compactMode ? '1' : '0');
+    document.getElementById('ordersList').classList.toggle('compact', compactMode);
+    document.getElementById('btnCompact').classList.toggle('active', compactMode);
+  }
+
+  function toggleClientBox(forceState) {
+    const box = document.getElementById('clientBox');
+    const chev = document.getElementById('clientChevron');
+    const open = (typeof forceState === 'boolean') ? forceState : !box.classList.contains('open');
+    box.classList.toggle('open', open);
+    chev.textContent = open ? '▲' : '▼';
+    if (open) setTimeout(() => document.getElementById('clientName').focus(), 80);
+  }
+
+  // Normalise le texte (minuscules + sans accents)
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Dictionnaire de raccourcis / synonymes
+  const SYNONYMS = {
+    'capote': 'preservatif',
+    'capotes': 'preservatif',
+    'preserv': 'preservatif',
+    'presev': 'preservatif',
+    'prezerv': 'preservatif',
+    'durex': 'preservatif',
+    'doli': 'doliprane',
+    'dolipran': 'doliprane',
+    'parac': 'paracetamol',
+    'amox': 'amoxicilline',
+    'pampres': 'pampers',
+    'cp': 'comprime',
+    'supp': 'suppositoire',
+    'suppo': 'suppositoire',
+    'sirop': 'solution buvable'
+  };
+
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      }
+    }
+    return dp[m][n];
+  }
+
+  function buildFuzzyTerms(word) {
+    const w = normalizeText(word);
+    if (!w) return [];
+    const terms = new Set([w]);
+    if (SYNONYMS[w]) terms.add(SYNONYMS[w]);
+    if (w === '1000' || w === '1000mg' || w === '1g') {
+      terms.add('1000');
+      terms.add('1g');
+    }
+    if (w.length >= 5) {
+      terms.add(w.slice(0, 4));
+      terms.add(w.slice(0, 3) + '%' + w.slice(-3));
+    } else if (w.length >= 4) {
+      terms.add(w.slice(0, 3));
+    }
+    return Array.from(terms);
+  }
+
+  function scoreRow(row, queryWords) {
+    const nom = normalizeText(row.nom);
+    const dci = normalizeText(row.dci);
+    const dosage = normalizeText(row.dosage);
+    const forme = normalizeText(row.forme);
+    const full = `${nom} ${dci} ${dosage} ${forme}`;
+    const tokens = full.split(' ').filter(Boolean);
+
+    let score = 0;
+    let exactMatch = true;
+    for (const rawW of queryWords) {
+      const w = SYNONYMS[rawW] || rawW;
+      if (nom.startsWith(w)) score += 100;
+      else if (nom.includes(w)) score += 65;
+      else if (dosage.includes(w) || (w === '1000' && dosage.includes('1g')) || (w === '1g' && dosage.includes('1000'))) score += 55;
+      else if (dci.includes(w) || forme.includes(w)) score += 35;
+      else {
+        exactMatch = false;
+        let bestDist = 99;
+        for (const t of tokens) {
+          if (Math.abs(t.length - w.length) <= 3) {
+            const d = levenshtein(w, t);
+            if (d < bestDist) bestDist = d;
+          }
+        }
+        const maxAllowed = w.length >= 7 ? 3 : (w.length >= 5 ? 2 : 1);
+        if (bestDist <= maxAllowed) {
+          score += Math.max(5, 30 - bestDist * 8);
+        }
+      }
+    }
+    return { score, exactMatch };
+  }
+
+  async function smartSearchDB(rawQuery, filterTab) {
+    const norm = normalizeText(rawQuery);
+    const words = norm.split(' ').filter(Boolean);
+    if (words.length === 0) return { results: [], hasExact: false };
+
+    const firstWord = words[0];
+    const fuzzyTerms = buildFuzzyTerms(firstWord);
+    const orClauses = [];
+    fuzzyTerms.forEach(t => {
+      orClauses.push(`nom.ilike.%${t}%`);
+      orClauses.push(`dci.ilike.%${t}%`);
+      orClauses.push(`dosage.ilike.%${t}%`);
+      orClauses.push(`forme.ilike.%${t}%`);
+    });
+
+    let query = db.from('medicaments').select('*');
+    if (filterTab === 'para') {
+      query = query.ilike('dci', 'PARAPHARMACIE%');
+    } else if (filterTab === 'med') {
+      query = query.not('dci', 'ilike', 'PARAPHARMACIE%');
+    }
+    query = query.or(orClauses.join(',')).limit(150);
+
+    const { data, error } = await query;
+    if (error || !data) return { results: [], hasExact: false };
+
+    const scored = data
+      .map(row => {
+        const res = scoreRow(row, words);
+        return { row, score: res.score, exactMatch: res.exactMatch };
+      })
+      .filter(x => x.score > 0);
+
+    scored.sort((a, b) => b.score - a.score);
+    const hasExact = scored.some(x => x.exactMatch);
+    return {
+      results: scored.slice(0, 40).map(x => x.row),
+      hasExact
+    };
+  }
+
   const PARA_KEYWORDS = [
     'parapharm', 'cosmet', 'cosmét', 'hygiene', 'hygiène', 'dermo',
     'couche', 'conbebe', 'conbébé', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe', 'bb cool',
@@ -908,8 +1310,8 @@
   ];
 
   function looksLikeParaText(str) {
-    const s = String(str || '').toLowerCase();
-    return PARA_KEYWORDS.some(k => s.includes(k));
+    const s = normalizeText(str);
+    return PARA_KEYWORDS.some(k => s.includes(normalizeText(k)));
   }
 
   function isParapharm(item) {
@@ -928,7 +1330,6 @@
       .trim();
   }
 
-  // Bascule entre l'onglet Médicaments et l'onglet Parapharm
   function setSearchTab(tab) {
     searchTab = tab;
     const isPara = tab === 'para';
@@ -938,8 +1339,8 @@
     const input = document.getElementById('searchInput');
     input.classList.toggle('para-focus', isPara);
     input.placeholder = isPara
-      ? 'Rechercher parapharm, couche, solaire, marque...'
-      : 'Rechercher médicament, DCI ou dosage...';
+      ? 'Rechercher parapharm, couche, solaire... (Entrée = ajout)'
+      : 'Rechercher médicament, DCI ou dosage... (Entrée = ajout)';
 
     urgentFlags = {};
     if (input.value.trim().length >= 2) {
@@ -1065,7 +1466,25 @@
     const q = document.getElementById('searchInput').value;
     document.getElementById('clearSearchBtn').style.display = q ? 'flex' : 'none';
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(searchMedicaments, 150);
+    searchTimer = setTimeout(searchMedicaments, 180);
+  }
+
+  // Ajout rapide avec la touche Entrée dans la barre de recherche
+  function onSearchKeydown(e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const q = document.getElementById('searchInput').value.trim();
+    if (q.length < 2) return;
+    if (lastResults && lastResults.length > 0) {
+      const m = lastResults[0];
+      const nom = m.nom || m.dci;
+      const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+      const detail = searchTab === 'para' ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
+      quickAdd(nom, detail, 'db-' + m.id);
+    } else {
+      const mDetail = searchTab === 'para' ? PARA_TAG : MED_OVERRIDE_TAG;
+      quickAdd(q, mDetail, 'manual');
+    }
   }
 
   function clearSearch(focus = true) {
@@ -1080,25 +1499,85 @@
     if (focus) document.getElementById('searchInput').focus();
   }
 
-  function getExistingStatusBadge(nom, detail) {
+  function onClientProductInput() {
+    clientSelectedDetail = '';
+    const q = document.getElementById('clientProduct').value.trim();
+    const box = document.getElementById('clientSuggestList');
+    if (q.length < 2) {
+      box.classList.remove('open');
+      box.innerHTML = '';
+      return;
+    }
+    clearTimeout(clientSearchTimer);
+    clientSearchTimer = setTimeout(async () => {
+      const { results } = await smartSearchDB(q, 'all');
+      if (results.length === 0) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = results.slice(0, 12).map(m => {
+        const nom = m.nom || m.dci;
+        const isPara = String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
+        const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+        const tag = isPara ? ` ${PARA_TAG}` : '';
+        const badge = isPara ? '<span class="badge badge-para">PARA</span>' : '';
+        return `
+          <div class="client-suggest-item" onclick='selectClientSuggestion(${JSON.stringify(nom)}, ${JSON.stringify((baseDetail + tag).trim())})'>
+            <div class="client-suggest-title">${badge}${escapeHtml(nom)}</div>
+            <div class="client-suggest-sub">${escapeHtml(baseDetail || m.labo || '')}</div>
+          </div>`;
+      }).join('');
+      box.classList.add('open');
+    }, 180);
+  }
+
+  function selectClientSuggestion(nom, detail) {
+    document.getElementById('clientProduct').value = nom;
+    clientSelectedDetail = detail;
+    const box = document.getElementById('clientSuggestList');
+    box.classList.remove('open');
+    box.innerHTML = '';
+    document.getElementById('clientQty').focus();
+  }
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.client-suggest-wrap')) {
+      const box = document.getElementById('clientSuggestList');
+      if (box) box.classList.remove('open');
+    }
+  });
+
+  function findTodayPending(nom, detail) {
     const n = (nom || '').trim().toLowerCase();
     const d = cleanDetail(detail).toLowerCase();
-    const active = allManquants.filter(x => !isArchived(x));
-    const pending = active.find(x =>
+    const todayKey = getDayKey(new Date().toISOString());
+    return allManquants.find(x =>
+      !isArchived(x) &&
       !isChecked(x) &&
+      !isClientOrder(x) &&
+      getDayKey(x.cree_le) === todayKey &&
       (x.nom_produit || '').trim().toLowerCase() === n &&
       cleanDetail(x.detail).toLowerCase() === d
     );
-    if (pending) return `<span class="badge badge-info">Listé x${pending.quantite}</span>`;
-    const ordered = active.find(x =>
-      isChecked(x) &&
-      (x.nom_produit || '').trim().toLowerCase() === n
-    );
-    if (ordered) return `<span class="badge badge-warn">Coché x${ordered.quantite}</span>`;
-    return '';
   }
 
-  // Recherche STRICTEMENT filtrée par onglet (Médicaments vs Parapharm) + mot par mot
+  async function bumpExistingQty(id, addQty = 1) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const newQty = (item.quantite || 1) + addQty;
+    const { error } = await db.from('manquants').update({ quantite: newQty }).eq('id', id);
+    if (error) return toast('Erreur : ' + error.message);
+    toast(`${item.nom_produit} → x${newQty}`);
+    clearSearch(true);
+  }
+
+  function addQtyChip(key, delta) {
+    const el = document.getElementById('qty-' + key);
+    if (!el) return;
+    el.value = Math.max(1, (parseInt(el.value, 10) || 1) + delta);
+  }
+
   async function searchMedicaments() {
     const q = document.getElementById('searchInput').value.trim();
     if (q.length < 2) {
@@ -1111,35 +1590,14 @@
     }
     document.getElementById('recentsWrap').style.display = 'none';
 
-    let query = db.from('medicaments').select('*');
+    const { results, hasExact } = await smartSearchDB(q, searchTab);
+    lastResults = results;
+    renderSearchResults(lastResults, q, hasExact);
+  }
 
-    // Filtrage strict de la catégorie dans Supabase
-    if (searchTab === 'para') {
-      query = query.ilike('dci', 'PARAPHARMACIE%');
-    } else {
-      query = query.not('dci', 'ilike', 'PARAPHARMACIE%');
-    }
-
-    // Recherche mot par mot (ex: "doliprane 1000" trouve nom=DOLIPRANE et dosage=1000MG ou 1G)
-    const words = q.split(/\s+/).filter(Boolean);
-    for (const w of words) {
-      const wl = w.toLowerCase();
-      if (wl === '1000' || wl === '1000mg' || wl === '1g') {
-        query = query.or(`nom.ilike.%${w}%,dosage.ilike.%1000%,dosage.ilike.%1g%`);
-      } else {
-        query = query.or(`nom.ilike.%${w}%,dci.ilike.%${w}%,dosage.ilike.%${w}%,forme.ilike.%${w}%`);
-      }
-    }
-    query = query.limit(40);
-
-    const { data, error } = await query;
-
-    if (error) {
-      document.getElementById('resultsList').innerHTML = `<div class="empty" style="color:var(--danger);">Erreur Supabase : ${escapeHtml(error.message)}</div>`;
-      return;
-    }
-    lastResults = data || [];
-    renderSearchResults(lastResults, q);
+  function applySuggestion(name) {
+    document.getElementById('searchInput').value = name;
+    searchMedicaments();
   }
 
   function toggleSearchUrgent(key, btn) {
@@ -1166,9 +1624,8 @@
     if (telClient) parts.push(`Tél: ${telClient}`);
     const note = parts.join(' | ');
     const par = (localStorage.getItem('phr_staff') || '').trim();
-    const detail = (searchTab === 'para' || looksLikeParaText(produit))
-      ? `Commande spéciale client ${PARA_TAG}`
-      : 'Commande spéciale client';
+    const extraDetail = clientSelectedDetail ? ` ${clientSelectedDetail}` : (looksLikeParaText(produit) ? ` ${PARA_TAG}` : '');
+    const detail = `Commande spéciale client${extraDetail}`.trim();
 
     const { error } = await db.from('manquants').insert([{
       nom_produit: produit,
@@ -1187,14 +1644,27 @@
     document.getElementById('clientPhone').value = '';
     document.getElementById('clientProduct').value = '';
     document.getElementById('clientQty').value = 1;
+    document.getElementById('clientSuggestList').classList.remove('open');
+    clientSelectedDetail = '';
     clientUrgent = false;
     document.getElementById('clientUrgBtn').classList.remove('active');
+    toggleClientBox(false);
   }
 
-  function renderSearchResults(data, q) {
+  function renderSearchResults(data, q, hasExact) {
     const list = document.getElementById('resultsList');
     const isParaTab = searchTab === 'para';
     let html = '';
+
+    // Bandeau "Voulez-vous dire... ?" quand la recherche a corrigé une faute
+    if (data && data.length > 0 && !hasExact) {
+      const names = Array.from(new Set(data.slice(0, 4).map(m => m.nom || m.dci))).filter(Boolean);
+      html += `
+        <div class="suggest-banner">
+          <span>Voulez-vous dire :</span>
+          ${names.map(n => `<button class="suggest-chip" onclick='applySuggestion(${JSON.stringify(n)})'>${escapeHtml(n)}</button>`).join('')}
+        </div>`;
+    }
 
     if (data && data.length > 0) {
       html += data.map(m => {
@@ -1204,21 +1674,36 @@
         const catBadge = isParaTab ? '<span class="badge badge-para">PARA</span>' : '';
         const key = 'db-' + m.id;
         const isUrg = !!urgentFlags[key];
-        const statusBadge = getExistingStatusBadge(nom, detail);
         const subText = isParaTab
           ? (baseDetail || escapeHtml(m.labo || ''))
           : `${escapeHtml(m.dci)}${baseDetail ? ` · ${escapeHtml(baseDetail)}` : ''}`;
+        const existing = findTodayPending(nom, detail);
+        const alreadyBar = existing
+          ? `<div class="already-bar">
+              <span>⚠️ Déjà dans la liste aujourd'hui (x${existing.quantite})</span>
+              <button class="already-btn" onclick="bumpExistingQty(${existing.id}, 1)">Augmenter (+1)</button>
+            </div>`
+          : '';
         return `
-          <div class="row-item ${isParaTab ? 'para-row-item' : ''}">
-            <div class="row-main">
-              <div class="row-title">${catBadge}${escapeHtml(nom)}${statusBadge}</div>
-              <div class="row-sub">${subText}</div>
+          <div class="row-item search-card ${isParaTab ? 'para-row-item' : ''}">
+            <div class="search-card-top">
+              <div class="row-main">
+                <div class="row-title">${catBadge}${escapeHtml(nom)}</div>
+                <div class="row-sub">${subText}</div>
+              </div>
+              <div class="row-actions">
+                <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
+                <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Urgent">!</button>
+                <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>Ajouter</button>
+              </div>
             </div>
-            <div class="row-actions">
-              <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
-              <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Urgent">!</button>
-              <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>Ajouter</button>
+            <div class="quick-qty-bar">
+              <button class="q-chip" onclick="addQtyChip('${key}', 1)">+1</button>
+              <button class="q-chip" onclick="addQtyChip('${key}', 2)">+2</button>
+              <button class="q-chip" onclick="addQtyChip('${key}', 5)">+5</button>
+              <button class="q-chip" onclick="addQtyChip('${key}', 10)">+10</button>
             </div>
+            ${alreadyBar}
           </div>`;
       }).join('');
     } else {
@@ -1227,22 +1712,26 @@
         : 'Aucun médicament trouvé pour « ' + escapeHtml(q) + ' ».'}</div>`;
     }
 
-    // Option Hors liste taguée automatiquement selon l'onglet actif
+    // Option Hors liste avec case "Mémoriser dans la recherche"
     const mKey = 'manual';
     const mUrg = !!urgentFlags[mKey];
     const mDetail = isParaTab ? PARA_TAG : MED_OVERRIDE_TAG;
-    const mBadge = getExistingStatusBadge(q, mDetail);
     html += `
-      <div class="row-item ${isParaTab ? 'manual-para' : 'manual'}">
-        <div class="row-main">
-          <div class="row-title">${isParaTab ? '<span class="badge badge-para">PARA</span>' : ''}Ajouter « ${escapeHtml(q)} »${mBadge}</div>
-          <div class="row-sub">Hors liste (${isParaTab ? 'Parapharmacie' : 'Médicament'})</div>
+      <div class="row-item search-card ${isParaTab ? 'manual-para' : 'manual'}">
+        <div class="search-card-top">
+          <div class="row-main">
+            <div class="row-title">${isParaTab ? '<span class="badge badge-para">PARA</span>' : ''}Ajouter « ${escapeHtml(q)} »</div>
+            <div class="row-sub">Hors liste (${isParaTab ? 'Parapharmacie' : 'Médicament'})</div>
+          </div>
+          <div class="row-actions">
+            <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, '${mKey}')">
+            <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
+            <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, "${mKey}")'>Ajouter</button>
+          </div>
         </div>
-        <div class="row-actions">
-          <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, '${mKey}')">
-          <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
-          <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, "${mKey}")'>Ajouter</button>
-        </div>
+        <label class="memo-label">
+          <input type="checkbox" id="memoManual"> Mémoriser définitivement dans la recherche
+        </label>
       </div>`;
 
     list.innerHTML = html;
@@ -1288,6 +1777,22 @@
     const qtyEl = document.getElementById('qty-' + key);
     const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1, 10) || 1);
     const note = document.getElementById('quickNote').value.trim();
+
+    // Si hors liste et case "Mémoriser" cochée → enregistrer dans Supabase medicaments
+    if (key === 'manual') {
+      const memoEl = document.getElementById('memoManual');
+      if (memoEl && memoEl.checked) {
+        await db.from('medicaments').insert([{
+          nom: nom.toUpperCase(),
+          dci: searchTab === 'para' ? 'PARAPHARMACIE' : 'HORS LISTE',
+          dosage: '',
+          forme: '',
+          cond: '',
+          labo: 'AJOUT MANUEL'
+        }]);
+      }
+    }
+
     await insertOrMerge(nom, detail, qty, urgent, note);
     document.getElementById('quickNote').value = '';
     clearSearch(true);
@@ -1295,15 +1800,7 @@
 
   async function insertOrMerge(nom, detail, qty, urgent, note) {
     const par = (localStorage.getItem('phr_staff') || '').trim();
-    const todayKey = getDayKey(new Date().toISOString());
-    const existing = allManquants.find(x =>
-      !isArchived(x) &&
-      !isChecked(x) &&
-      !isClientOrder(x) &&
-      getDayKey(x.cree_le) === todayKey &&
-      (x.nom_produit || '').trim().toLowerCase() === nom.trim().toLowerCase() &&
-      cleanDetail(x.detail).toLowerCase() === cleanDetail(detail).toLowerCase()
-    );
+    const existing = findTodayPending(nom, detail);
 
     if (existing) {
       const newQty = (existing.quantite || 1) + qty;
@@ -1384,6 +1881,7 @@
   }
 
   function toggleUrgOnly() { urgentOnly = !urgentOnly; refreshUI(); }
+  function toggleUrgentFirst() { urgentFirst = !urgentFirst; refreshUI(); }
   function toggleClientOnly() { clientOnly = !clientOnly; refreshUI(); }
   function setCategoryFilter(cat) { categoryFilter = (categoryFilter === cat) ? 'all' : cat; refreshUI(); }
 
@@ -1417,6 +1915,7 @@
     html += `<button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Médicaments</button>`;
     html += `<button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Parapharm</button>`;
     html += `<button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
+    html += `<button class="pill ${urgentFirst ? 'active' : ''}" onclick="toggleUrgentFirst()">↑ Urgences en haut</button>`;
     html += `<button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients</button>`;
     container.innerHTML = html;
   }
@@ -1440,6 +1939,36 @@
           <div class="history-meta">${s.total} produit(s) · ${bought} acheté(s)${clientText}</div>
         </button>`;
     }).join('');
+  }
+
+  function exportHistoryCSV() {
+    const rows = allManquants;
+    if (!rows.length) return toast('Aucune donnée à exporter.');
+    const header = ['Date', 'Categorie', 'Produit', 'Detail', 'Quantite', 'Urgent', 'Statut', 'Note'];
+    const lines = [header.join(';')];
+    rows.forEach(r => {
+      const cat = isParapharm(r) ? 'Parapharmacie' : 'Medicament';
+      const det = cleanDetail(r.detail).replace(/;/g, ',');
+      const note = String(r.note || '').replace(/;/g, ',');
+      lines.push([
+        getDayKey(r.cree_le),
+        cat,
+        `"${String(r.nom_produit || '').replace(/"/g, '""')}"`,
+        `"${det.replace(/"/g, '""')}"`,
+        r.quantite || 1,
+        r.urgent ? 'OUI' : 'NON',
+        r.statut || '',
+        `"${note.replace(/"/g, '""')}"`
+      ].join(';'));
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pharmacy_hrw_historique_${getDayKey(new Date().toISOString())}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Historique exporté en CSV !');
   }
 
   function getSelectedRows() {
@@ -1486,9 +2015,9 @@
     const list = getToOrderForExport();
     const header = `
       <div class="print-header">
-        <img src="logo.jpeg" alt="Logo Pharmacy-H-R" onerror="this.style.display='none'">
+        <img src="logo.jpeg" alt="Logo Pharmacy HR.W" onerror="this.style.display='none'">
         <div>
-          <h2>Commande Pharmacy-H-R</h2>
+          <h2>Commande Pharmacy HR.W</h2>
           <p>${escapeHtml(getSelectedDaysSubtitle())}</p>
         </div>
       </div>`;
@@ -1501,7 +2030,7 @@
     const fmtLine = r => {
       const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
       const cli = isClientOrder(r) ? ' [CLIENT]' : '';
-      const det = cleanDetail(r.detail);
+      const det = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
       const detStr = det ? ` (${escapeHtml(det)})` : '';
       return `<div class="print-line">- ${escapeHtml(r.nom_produit)}${detStr} (x${r.quantite})${urg}${cli}</div>`;
     };
@@ -1522,12 +2051,12 @@
     const subtitle = (viewingHistoryDay || selectedDays.size > 0) ? ` — ${getSelectedDaysSubtitle()}` : '';
     const meds = list.filter(x => !isParapharm(x));
     const paras = list.filter(x => isParapharm(x));
-    const lines = [`*Commande Pharmacy-H-R${subtitle}*`];
+    const lines = [`*Commande Pharmacy HR.W${subtitle}*`];
 
     const fmt = r => {
       const u = r.urgent ? ' [URGENT]' : '';
       const c = isClientOrder(r) ? ' [CLIENT]' : '';
-      const det = cleanDetail(r.detail);
+      const det = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
       const d = det ? ` (${det})` : '';
       return `- ${r.nom_produit}${d} (x${r.quantite})${u}${c}`;
     };
@@ -1543,13 +2072,21 @@
     return lines.join('\n');
   }
 
-  function renderClientNoteHtml(note) {
+  function renderClientNoteHtml(note, prodName) {
     if (!note) return '';
+    let waLink = '';
+    const phoneMatch = note.match(/Tél:\s*([0-9+\s.-]{6,})/i);
+    if (phoneMatch) {
+      let digits = phoneMatch[1].replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '213' + digits.slice(1);
+      const msg = encodeURIComponent(`Bonjour, votre produit ${prodName} est disponible à la pharmacie HR.W.`);
+      waLink = `<a class="wa-client-btn" href="https://wa.me/${digits}?text=${msg}" target="_blank">💬 WhatsApp</a>`;
+    }
     const safe = escapeHtml(note).replace(/(Tél:\s*)([0-9+\s.-]{6,})/i, (m, p1, phone) => {
       const clean = phone.replace(/\s+/g, '');
       return `${p1}<a href="tel:${clean}">${phone}</a>`;
     });
-    return `<span class="client-pill">👤 ${safe}</span>`;
+    return `<span class="client-pill">👤 ${safe} ${waLink}</span>`;
   }
 
   function renderOrderRow(r) {
@@ -1567,12 +2104,10 @@
     const urgBadge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
     const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
     const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
-    const detailClean = cleanDetail(r.detail);
-    const detailHtml = (!isCli && detailClean)
-      ? `<div class="row-sub">${escapeHtml(detailClean)}</div>`
-      : '';
+    const detailClean = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
+    const detailHtml = detailClean ? `<div class="row-sub">${escapeHtml(detailClean)}</div>` : '';
     const noteHtml = isCli
-      ? renderClientNoteHtml(r.note)
+      ? renderClientNoteHtml(r.note, r.nom_produit)
       : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
 
     return `
@@ -1592,15 +2127,57 @@
           <button class="btn-cat ${isPara ? 'para' : ''}" onclick="toggleCategory(${r.id})" title="Basculer Médicament / Parapharmacie">${isPara ? 'Para' : 'Méd'}</button>
           <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
           <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
+          <button class="btn-edit" onclick="openEditModal(${r.id})" title="Modifier">✏️</button>
           <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
         </div>
       </div>`;
+  }
+
+  function openEditModal(id) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    document.getElementById('editId').value = item.id;
+    document.getElementById('editNom').value = item.nom_produit || '';
+    document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
+    document.getElementById('editNote').value = item.note || '';
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').classList.remove('open');
+  }
+
+  async function saveEditModal() {
+    const id = parseInt(document.getElementById('editId').value, 10);
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const newNom = document.getElementById('editNom').value.trim();
+    const newDetailBase = document.getElementById('editDetail').value.trim();
+    const newNote = document.getElementById('editNote').value.trim();
+    if (!newNom) return toast('Le nom ne peut pas être vide.');
+
+    const prefix = isClientOrder(item) ? 'Commande spéciale client ' : '';
+    const tag = isParapharm(item) ? ` ${PARA_TAG}` : (String(item.detail || '').includes(MED_OVERRIDE_TAG) ? ` ${MED_OVERRIDE_TAG}` : '');
+    const finalDetail = `${prefix}${newDetailBase}${tag}`.trim();
+
+    const { error } = await db.from('manquants').update({
+      nom_produit: newNom,
+      detail: finalDetail,
+      note: newNote
+    }).eq('id', id);
+
+    if (error) return toast('Erreur : ' + error.message);
+    closeEditModal();
+    toast('Ligne modifiée');
   }
 
   function sortItems(items) {
     return items.sort((a, b) => {
       if (isArchived(a) !== isArchived(b)) return isArchived(a) ? 1 : -1;
       if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
+      if (urgentFirst && (b.urgent === true) !== (a.urgent === true)) {
+        return (b.urgent === true) - (a.urgent === true);
+      }
       if (isClientOrder(a) !== isClientOrder(b)) return isClientOrder(a) ? -1 : 1;
       return (b.urgent === true) - (a.urgent === true);
     });
