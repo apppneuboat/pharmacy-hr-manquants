@@ -170,6 +170,13 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
+    .cache-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
 
     /* 2 ONGLETS DE RECHERCHE : MÉDICAMENTS / PARAPHARM */
     .search-tabs {
@@ -379,7 +386,7 @@
 
     /* BANDEAU "DÉJÀ DANS LA LISTE" */
     .already-bar {
-      margin-top: 6px;
+      margin-top: 4px;
       background: var(--amber-soft);
       border: 1px solid var(--amber-border);
       border-radius: 8px;
@@ -405,13 +412,7 @@
     .already-btn:hover { background: #fef3c7; }
 
     /* BOUTONS RAPIDES QUANTITÉ (+1, +2, +5, +10) */
-    .quick-qty-bar {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
+    .quick-qty-bar { display: flex; align-items: center; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
     .q-chip {
       border: 1px solid var(--border-strong);
       background: var(--bg);
@@ -431,7 +432,7 @@
       gap: 5px;
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 4px;
       cursor: pointer;
       user-select: none;
     }
@@ -449,10 +450,10 @@
 
     /* BOUTONS */
     .btn {
-      padding: 8px 13px;
+      padding: 7px 12px;
       border: 1px solid transparent;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -483,7 +484,6 @@
       font-size: 14px;
     }
     .btn-icon:hover { background: var(--bg); color: var(--text); }
-    /* BOUTON URGENCE (!) EN ROUGE */
     .btn-urg {
       width: 32px;
       height: 32px;
@@ -497,7 +497,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.12s;
     }
     .btn-urg:hover { background: #ffe4e6; border-color: var(--danger); }
     .btn-urg.active { background: var(--danger); border-color: var(--danger); color: #fff; }
@@ -513,11 +512,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-cat.para {
-      background: var(--para-soft);
-      border-color: var(--para-border);
-      color: var(--para);
-    }
+    .btn-cat.para { background: var(--para-soft); border-color: var(--para-border); color: var(--para); }
     .btn-edit {
       width: 28px;
       height: 28px;
@@ -574,10 +569,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: background 0.12s, border-color 0.12s;
     }
     .row-item:hover { border-color: var(--border-strong); }
-    .row-item.search-card { flex-direction: column; align-items: stretch; gap: 6px; }
+    .row-item.search-card { flex-direction: column; align-items: stretch; gap: 5px; }
     .search-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
     .row-item.manual-para { border-style: dashed; border-color: var(--para); background: var(--para-soft); }
@@ -589,7 +583,8 @@
     .row-item.archived { background: #f8fafc; border-style: dashed; opacity: 0.85; }
     .row-item.archived .row-title { color: #475569; }
 
-    /* MODE COMPACT */
+    /* MODE COMPACT (PAR DÉFAUT) */
+    .orders-list.compact { gap: 4px; }
     .orders-list.compact .row-item { padding: 5px 9px; gap: 6px; border-radius: 8px; }
     .orders-list.compact .row-title { font-size: 13px; }
     .orders-list.compact .row-sub { font-size: 10.5px; margin-top: 0; }
@@ -598,13 +593,12 @@
     .orders-list.compact .btn-cat { height: 24px; font-size: 10px; padding: 0 6px; }
     .orders-list.compact .btn-edit, .orders-list.compact .btn-del { width: 24px; height: 24px; }
 
-    .row-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+    .row-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
     .row-main { flex: 1; min-width: 0; }
     .row-title { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
     .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-
-    .order-check { width: 20px; height: 20px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
+    .order-check { width: 19px; height: 19px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
 
     .badge {
       display: inline-block;
@@ -621,11 +615,11 @@
     .badge-archived { background: #e2e8f0; color: #334155; }
     .note-pill {
       display: inline-block;
-      margin-top: 3px;
-      font-size: 11px;
+      margin-top: 2px;
+      font-size: 10.5px;
       color: var(--amber-text);
       background: var(--amber-soft);
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 6px;
     }
     .client-pill {
@@ -633,13 +627,13 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-top: 3px;
-      font-size: 11px;
+      margin-top: 2px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--client);
       background: var(--client-soft);
       border: 1px solid var(--client-border);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
     }
     .client-pill a { color: var(--client); text-decoration: underline; }
@@ -650,18 +644,17 @@
       background: #16a34a;
       color: #fff !important;
       text-decoration: none !important;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 6px;
     }
-    .wa-client-btn:hover { background: #15803d; }
 
-    /* BARRE COMMANDES */
-    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .day-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    /* BARRE COMMANDES ALLÉGÉE : 4 BOUTONS + MENU DÉROULANT "PLUS / FILTRES ▾" */
+    .toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .main-filters-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .pill {
-      padding: 5px 11px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border);
@@ -675,11 +668,12 @@
     .pill.client-filter.active { background: var(--client); color: #fff; border-color: var(--client); }
     .pill.para-filter.active { background: var(--para); color: #fff; border-color: var(--para); }
     .pill.med-filter.active { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
-    .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+    .order-filter-row { display: flex; gap: 8px; align-items: center; }
     .order-search {
       flex: 1;
-      min-width: 150px;
-      padding: 8px 12px;
+      min-width: 140px;
+      padding: 7px 12px;
       border: 1px solid var(--border);
       border-radius: 999px;
       font-size: 13px;
@@ -687,30 +681,66 @@
       outline: none;
     }
     .order-search:focus { border-color: var(--teal); background: #fff; }
-    .actions-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* MENU DÉROULANT "PLUS / FILTRES" */
+    .more-menu-wrap { position: relative; }
+    .more-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 260px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      box-shadow: 0 14px 34px rgba(24, 32, 38, 0.16);
+      padding: 10px;
+      z-index: 80;
+    }
+    .more-dropdown.open { display: block; }
+    .dd-section {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin: 6px 0 5px;
+    }
+    .dd-section:first-child { margin-top: 0; }
+    .dd-days { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .dd-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .dd-action {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .dd-action:hover { background: var(--bg); }
+    .dd-action.active { background: var(--teal-soft); color: var(--teal-dark); }
 
     /* SOUS-SECTIONS MÉDICAMENTS / PARAPHARMACIE */
     .cat-section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
       margin-bottom: 2px;
     }
-    .cat-section-header.med {
-      background: var(--teal-soft);
-      color: var(--teal-dark);
-      border: 1px solid var(--teal-border);
-    }
-    .cat-section-header.para {
-      background: var(--para-soft);
-      color: var(--para);
-      border: 1px solid var(--para-border);
-    }
+    .cat-section-header.med { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+    .cat-section-header.para { background: var(--para-soft); color: var(--para); border: 1px solid var(--para-border); }
 
     /* BANDEAU MODE HISTORIQUE */
     .history-banner {
@@ -722,7 +752,7 @@
       color: #0f172a;
       padding: 8px 12px;
       border-radius: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 12px;
       font-weight: 600;
     }
@@ -735,7 +765,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .history-panel.open { display: block; }
     .history-head {
@@ -764,12 +794,12 @@
     .history-meta { font-size: 11px; color: var(--muted); }
 
     .day-heading {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin: 14px 0 4px;
+      margin: 10px 0 3px;
       display: flex;
       justify-content: space-between;
     }
@@ -855,11 +885,7 @@
       body { padding-bottom: 78px; }
       header { padding: 10px 14px; }
       .brand span, .status-pill { display: none; }
-      .workspace {
-        grid-template-columns: 1fr;
-        padding: 12px 12px 24px;
-        gap: 12px;
-      }
+      .workspace { grid-template-columns: 1fr; padding: 12px 12px 24px; gap: 12px; }
       .panel-sticky { position: static; }
       .results-scroll { max-height: none; }
       .col-panel { display: none; }
@@ -891,11 +917,9 @@
       .m-tab.active { background: var(--teal); color: #fff; }
       .search-input, .note-input, .order-search, .qty-input, .client-input { font-size: 16px; }
       .client-grid { grid-template-columns: 1fr; }
-      .qty-input { width: 62px; height: 36px; }
+      .qty-input { width: 58px; height: 34px; }
       .row-item { flex-wrap: wrap; }
       .row-actions { margin-left: auto; }
-      .actions-group { width: 100%; }
-      .actions-group .btn { flex: 1; }
       .toast { bottom: 76px; }
     }
 
@@ -924,23 +948,10 @@
         padding-bottom: 10px;
         margin-bottom: 14px;
       }
-      .print-header img {
-        height: 54px;
-        width: auto;
-        object-fit: contain;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .print-header img { height: 54px; width: auto; object-fit: contain; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .print-header h2 { font-size: 18px; margin: 0; color: #000; }
       .print-header p { font-size: 12px; color: #333; margin: 2px 0 0; }
-      .print-section-title {
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        border-bottom: 1px solid #000;
-        margin: 14px 0 6px;
-        padding-bottom: 2px;
-      }
+      .print-section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #000; margin: 14px 0 6px; padding-bottom: 2px; }
       .print-line { white-space: pre-wrap; margin-bottom: 2px; }
       .print-urgent { font-weight: 700; }
     }
@@ -982,6 +993,7 @@
   <section class="card-panel panel-sticky col-panel mobile-active" id="panelSaisie">
     <div class="panel-title">
       <span>Ajouter un manquant</span>
+      <span class="cache-badge" id="cacheStatus">Catalogue…</span>
     </div>
 
     <div class="search-tabs">
@@ -1026,7 +1038,7 @@
     </div>
   </section>
 
-  <!-- COLONNE DROITE : COMMANDES & HISTORIQUE -->
+  <!-- COLONNE DROITE : 4 BOUTONS VISIBLES + MENU DÉROULANT "PLUS / FILTRES ▾" -->
   <section class="card-panel col-panel" id="panelCommandes">
     <div class="panel-title">
       <span id="ordersPanelHeading">Liste des commandes</span>
@@ -1034,15 +1046,26 @@
     </div>
 
     <div class="toolbar">
-      <div class="day-filters" id="dayFilters"></div>
-      <div class="toolbar-row">
+      <div class="main-filters-row" id="mainFilters"></div>
+      <div class="order-filter-row">
         <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, dosage, client, tél..." oninput="renderOrders()">
-        <div class="actions-group">
-          <button class="btn btn-outline" id="btnCompact" onclick="toggleCompact()">Vue compacte</button>
-          <button class="btn btn-outline" id="btnHistory" onclick="toggleHistory()">📅 Historique</button>
-          <button class="btn btn-outline" id="btnClearChecked" onclick="clearChecked()" style="display:none;">Archiver cochés</button>
-          <button class="btn btn-primary" onclick="copyWhatsApp()">WhatsApp</button>
-          <button class="btn btn-outline" onclick="printOrders()">Imprimer</button>
+        <div class="more-menu-wrap">
+          <button class="btn btn-outline" id="btnMoreMenu" onclick="toggleMoreMenu(event)">Plus / Filtres ▾</button>
+          <div class="more-dropdown" id="moreDropdown">
+            <div class="dd-section">Période / Dates</div>
+            <div class="dd-days" id="ddDays"></div>
+            <div class="dd-divider"></div>
+            <div class="dd-section">Options & Actions</div>
+            <button class="dd-action" id="ddUrgentFirst" onclick="toggleUrgentFirst()"><span>↑ Urgences en haut</span><span id="ddUrgentState">Oui</span></button>
+            <button class="dd-action" id="ddCompact" onclick="toggleCompact()"><span>Vue compacte</span><span id="ddCompactState">Oui</span></button>
+            <button class="dd-action" onclick="toggleHistory(); closeMoreMenu();"><span>📅 Historique</span></button>
+            <button class="dd-action" onclick="exportHistoryCSV(); closeMoreMenu();"><span>⬇ Exporter CSV</span></button>
+            <button class="dd-action" onclick="copyWhatsApp(); closeMoreMenu();"><span>💬 Copier WhatsApp</span></button>
+            <button class="dd-action" onclick="printOrders(); closeMoreMenu();"><span>🖨 Imprimer</span></button>
+            <button class="dd-action" id="ddClearChecked" onclick="clearChecked(); closeMoreMenu();" style="display:none;color:var(--teal-dark);"><span>📦 Archiver cochés</span></button>
+            <div class="dd-divider"></div>
+            <button class="dd-action" onclick="refreshCatalogCache(true); closeMoreMenu();"><span>↻ Actualiser le catalogue</span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -1063,7 +1086,7 @@
       <div class="history-grid" id="historyGrid"></div>
     </div>
 
-    <div class="orders-list" id="ordersList">
+    <div class="orders-list compact" id="ordersList">
       <div class="empty">Chargement...</div>
     </div>
   </section>
@@ -1123,7 +1146,8 @@
   let searchTab = 'med';      // 'med' | 'para'
   let historyOpen = false;
   let viewingHistoryDay = null;
-  let compactMode = localStorage.getItem('phr_compact') === '1';
+  // Vue compacte ACTIVÉE par défaut
+  let compactMode = localStorage.getItem('phr_compact') !== '0';
   let searchTimer = null;
   let clientSearchTimer = null;
   let lastResults = [];
@@ -1132,19 +1156,42 @@
   let clientSelectedDetail = '';
   let lastDeletedItem = null;
 
+  // Cache local du catalogue (IndexedDB) pour recherche instantanée même sur vieux téléphone
+  let catalogCache = [];
+  let catalogLoaded = false;
+
   const MED_OVERRIDE_TAG = '[MED]';
   const PARA_TAG = '[PARA]';
 
-  // Applique le mode compact sauvegardé
-  document.getElementById('ordersList').classList.toggle('compact', compactMode);
-  document.getElementById('btnCompact').classList.toggle('active', compactMode);
+  function applyCompactUI() {
+    document.getElementById('ordersList').classList.toggle('compact', compactMode);
+    document.getElementById('ddCompact').classList.toggle('active', compactMode);
+    document.getElementById('ddCompactState').textContent = compactMode ? 'Oui' : 'Non';
+    document.getElementById('ddUrgentFirst').classList.toggle('active', urgentFirst);
+    document.getElementById('ddUrgentState').textContent = urgentFirst ? 'Oui' : 'Non';
+  }
+  applyCompactUI();
 
   function toggleCompact() {
     compactMode = !compactMode;
     localStorage.setItem('phr_compact', compactMode ? '1' : '0');
-    document.getElementById('ordersList').classList.toggle('compact', compactMode);
-    document.getElementById('btnCompact').classList.toggle('active', compactMode);
+    applyCompactUI();
   }
+
+  function toggleMoreMenu(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('moreDropdown').classList.toggle('open');
+  }
+  function closeMoreMenu() {
+    document.getElementById('moreDropdown').classList.remove('open');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.more-menu-wrap')) closeMoreMenu();
+    if (!e.target.closest('.client-suggest-wrap')) {
+      const box = document.getElementById('clientSuggestList');
+      if (box) box.classList.remove('open');
+    }
+  });
 
   function toggleClientBox(forceState) {
     const box = document.getElementById('clientBox');
@@ -1155,7 +1202,7 @@
     if (open) setTimeout(() => document.getElementById('clientName').focus(), 80);
   }
 
-  // Normalise le texte (minuscules + sans accents)
+  // Normalisation + Phonétique française (légère et rapide)
   function normalizeText(str) {
     return String(str || '')
       .toLowerCase()
@@ -1166,147 +1213,261 @@
       .trim();
   }
 
-  // Dictionnaire de raccourcis / synonymes
+  function phoneticKey(str) {
+    return normalizeText(str)
+      .replace(/ph/g, 'f')
+      .replace(/qu/g, 'k')
+      .replace(/ck/g, 'k')
+      .replace(/c([eiy])/g, 's$1')
+      .replace(/c/g, 'k')
+      .replace(/z/g, 's')
+      .replace(/y/g, 'i')
+      .replace(/eau|au/g, 'o')
+      .replace(/ai|ei|er|ez/g, 'e')
+      .replace(/ou/g, 'u')
+      .replace(/([a-z])\1+/g, '$1');
+  }
+
+  // Dictionnaire de raccourcis / synonymes au comptoir
   const SYNONYMS = {
     'capote': 'preservatif',
     'capotes': 'preservatif',
+    'condom': 'preservatif',
     'preserv': 'preservatif',
     'presev': 'preservatif',
     'prezerv': 'preservatif',
+    'prezarv': 'preservatif',
     'durex': 'preservatif',
+    'manix': 'preservatif',
     'doli': 'doliprane',
     'dolipran': 'doliprane',
     'parac': 'paracetamol',
+    'dafal': 'dafalgan',
+    'effe': 'efferalgan',
+    'ibu': 'ibuprofene',
+    'advil': 'ibuprofene',
+    'spas': 'spasfon',
     'amox': 'amoxicilline',
+    'augm': 'augmentin',
+    'flag': 'flagyl',
+    'azithro': 'azithromycine',
+    'omep': 'omeprazole',
     'pampres': 'pampers',
+    'conbebe': 'canbebe',
     'cp': 'comprime',
+    'gel': 'gelule',
     'supp': 'suppositoire',
     'suppo': 'suppositoire',
-    'sirop': 'solution buvable'
+    'sirop': 'suspension buvable',
+    'inj': 'injectable',
+    'pom': 'pommade',
+    'crem': 'creme',
+    '1g': '1000mg',
+    '1000': '1000mg'
   };
 
   function levenshtein(a, b) {
     const m = a.length, n = b.length;
     if (m === 0) return n;
     if (n === 0) return m;
-    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-    for (let i = 0; i <= m; i++) dp[i][0] = i;
-    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    if (Math.abs(m - n) > 3) return 4;
+    const prev = new Array(n + 1);
+    const curr = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
     for (let i = 1; i <= m; i++) {
+      curr[0] = i;
       for (let j = 1; j <= n; j++) {
         const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      }
+      for (let j = 0; j <= n; j++) prev[j] = curr[j];
+    }
+    return prev[n];
+  }
+
+  // IndexedDB ultra-léger (sauvegarde du catalogue en local)
+  function openCatalogDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('pharmacy_hrw_cache', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('store');
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function idbGet(key) {
+    try {
+      const idb = await openCatalogDB();
+      return new Promise(res => {
+        const tx = idb.transaction('store', 'readonly').objectStore('store').get(key);
+        tx.onsuccess = () => res(tx.result || null);
+        tx.onerror = () => res(null);
+      });
+    } catch { return null; }
+  }
+  async function idbSet(key, val) {
+    try {
+      const idb = await openCatalogDB();
+      const tx = idb.transaction('store', 'readwrite');
+      tx.objectStore('store').put(val, key);
+    } catch {}
+  }
+
+  function indexRows(rawRows) {
+    return rawRows.map(r => {
+      const isPara = String(r.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
+      const fullText = `${r.nom || ''} ${r.dci || ''} ${r.dosage || ''} ${r.forme || ''}`;
+      const norm = normalizeText(fullText);
+      const nomNorm = normalizeText(r.nom || r.dci || '');
+      const phon = phoneticKey(fullText);
+      return {
+        id: r.id,
+        nom: r.nom || '',
+        dci: r.dci || '',
+        dosage: r.dosage || '',
+        forme: r.forme || '',
+        cond: r.cond || '',
+        labo: r.labo || '',
+        _para: isPara,
+        _nom: nomNorm,
+        _norm: norm,
+        _phon: phon,
+        _tokens: phon.split(' ').filter(Boolean)
+      };
+    });
+  }
+
+  async function refreshCatalogCache(force = false) {
+    const statusEl = document.getElementById('cacheStatus');
+    if (!force) {
+      const cached = await idbGet('catalog_v1');
+      if (cached && Array.isArray(cached) && cached.length > 0) {
+        catalogCache = indexRows(cached);
+        catalogLoaded = true;
+        statusEl.textContent = `${catalogCache.length} réf. (local)`;
+        return;
       }
     }
-    return dp[m][n];
+    statusEl.textContent = 'Téléchargement…';
+    const all = [];
+    let from = 0;
+    const step = 1000;
+    while (true) {
+      const { data, error } = await db
+        .from('medicaments')
+        .select('id,nom,dci,dosage,forme,cond,labo')
+        .range(from, from + step - 1);
+      if (error || !data || data.length === 0) break;
+      all.push(...data);
+      if (data.length < step) break;
+      from += step;
+    }
+    if (all.length > 0) {
+      await idbSet('catalog_v1', all);
+      catalogCache = indexRows(all);
+      catalogLoaded = true;
+      statusEl.textContent = `${catalogCache.length} réf. (local)`;
+      if (force) toast(`Catalogue mis à jour (${catalogCache.length} réf.)`);
+    } else {
+      statusEl.textContent = 'En ligne';
+    }
   }
 
-  function buildFuzzyTerms(word) {
-    const w = normalizeText(word);
-    if (!w) return [];
-    const terms = new Set([w]);
-    if (SYNONYMS[w]) terms.add(SYNONYMS[w]);
-    if (w === '1000' || w === '1000mg' || w === '1g') {
-      terms.add('1000');
-      terms.add('1g');
-    }
-    if (w.length >= 5) {
-      terms.add(w.slice(0, 4));
-      terms.add(w.slice(0, 3) + '%' + w.slice(-3));
-    } else if (w.length >= 4) {
-      terms.add(w.slice(0, 3));
-    }
-    return Array.from(terms);
-  }
-
-  function scoreRow(row, queryWords) {
-    const nom = normalizeText(row.nom);
-    const dci = normalizeText(row.dci);
-    const dosage = normalizeText(row.dosage);
-    const forme = normalizeText(row.forme);
-    const full = `${nom} ${dci} ${dosage} ${forme}`;
-    const tokens = full.split(' ').filter(Boolean);
-
-    let score = 0;
-    let exactMatch = true;
-    for (const rawW of queryWords) {
-      const w = SYNONYMS[rawW] || rawW;
-      if (nom.startsWith(w)) score += 100;
-      else if (nom.includes(w)) score += 65;
-      else if (dosage.includes(w) || (w === '1000' && dosage.includes('1g')) || (w === '1g' && dosage.includes('1000'))) score += 55;
-      else if (dci.includes(w) || forme.includes(w)) score += 35;
-      else {
-        exactMatch = false;
-        let bestDist = 99;
-        for (const t of tokens) {
-          if (Math.abs(t.length - w.length) <= 3) {
-            const d = levenshtein(w, t);
-            if (d < bestDist) bestDist = d;
-          }
-        }
-        const maxAllowed = w.length >= 7 ? 3 : (w.length >= 5 ? 2 : 1);
-        if (bestDist <= maxAllowed) {
-          score += Math.max(5, 30 - bestDist * 8);
-        }
-      }
-    }
-    return { score, exactMatch };
-  }
-
-  async function smartSearchDB(rawQuery, filterTab) {
+  // Moteur de recherche instantané 100% en mémoire (phonétique + fautes + synonymes)
+  function searchLocalCatalog(rawQuery, filterTab) {
     const norm = normalizeText(rawQuery);
-    const words = norm.split(' ').filter(Boolean);
-    if (words.length === 0) return { results: [], hasExact: false };
+    const rawWords = norm.split(' ').filter(Boolean);
+    if (rawWords.length === 0) return { results: [], hasExact: false };
 
-    const firstWord = words[0];
-    const fuzzyTerms = buildFuzzyTerms(firstWord);
-    const orClauses = [];
-    fuzzyTerms.forEach(t => {
-      orClauses.push(`nom.ilike.%${t}%`);
-      orClauses.push(`dci.ilike.%${t}%`);
-      orClauses.push(`dosage.ilike.%${t}%`);
-      orClauses.push(`forme.ilike.%${t}%`);
+    const expanded = rawWords.map(w => {
+      const syn = SYNONYMS[w] || w;
+      return {
+        orig: w,
+        syn,
+        phon: phoneticKey(syn),
+        altDosage: (w === '1g' || w === '1000' || w === '1000mg') ? ['1g', '1000'] : null
+      };
     });
 
-    let query = db.from('medicaments').select('*');
-    if (filterTab === 'para') {
-      query = query.ilike('dci', 'PARAPHARMACIE%');
-    } else if (filterTab === 'med') {
-      query = query.not('dci', 'ilike', 'PARAPHARMACIE%');
+    const scored = [];
+    for (let i = 0; i < catalogCache.length; i++) {
+      const item = catalogCache[i];
+      if (filterTab === 'para' && !item._para) continue;
+      if (filterTab === 'med' && item._para) continue;
+
+      let totalScore = 0;
+      let matchedAll = true;
+      let exact = true;
+
+      for (let j = 0; j < expanded.length; j++) {
+        const ew = expanded[j];
+        let wScore = 0;
+
+        if (ew.altDosage && (item._norm.includes('1000') || item._norm.includes('1g'))) {
+          wScore = 70;
+        } else if (item._nom.startsWith(ew.syn) || item._nom.startsWith(ew.orig)) {
+          wScore = 100;
+        } else if (item._norm.includes(ew.syn) || item._norm.includes(ew.orig)) {
+          wScore = 65;
+        } else if (item._phon.includes(ew.phon)) {
+          wScore = 50;
+          exact = false;
+        } else if (ew.phon.length >= 4) {
+          // Tolérance aux fautes de frappe (Levenshtein sur les mots du produit)
+          let best = 4;
+          for (let t = 0; t < item._tokens.length; t++) {
+            const tok = item._tokens[t];
+            if (Math.abs(tok.length - ew.phon.length) <= 3) {
+              const d = levenshtein(ew.phon, tok);
+              if (d < best) best = d;
+              if (best === 1) break;
+            }
+          }
+          const maxDist = ew.phon.length >= 7 ? 3 : (ew.phon.length >= 5 ? 2 : 1);
+          if (best <= maxDist) {
+            wScore = 30 - best * 7;
+            exact = false;
+          }
+        }
+
+        if (wScore === 0) { matchedAll = false; break; }
+        totalScore += wScore;
+      }
+
+      if (matchedAll) {
+        scored.push({ row: item, score: totalScore, exact });
+      }
     }
-    query = query.or(orClauses.join(',')).limit(150);
-
-    const { data, error } = await query;
-    if (error || !data) return { results: [], hasExact: false };
-
-    const scored = data
-      .map(row => {
-        const res = scoreRow(row, words);
-        return { row, score: res.score, exactMatch: res.exactMatch };
-      })
-      .filter(x => x.score > 0);
 
     scored.sort((a, b) => b.score - a.score);
-    const hasExact = scored.some(x => x.exactMatch);
+    const hasExact = scored.some(x => x.exact);
     return {
-      results: scored.slice(0, 40).map(x => x.row),
+      results: scored.slice(0, 35).map(x => x.row),
       hasExact
     };
   }
 
+  async function smartSearch(rawQuery, filterTab) {
+    if (catalogLoaded) {
+      return searchLocalCatalog(rawQuery, filterTab);
+    }
+    // Secours rapide si le cache est encore en cours de téléchargement
+    const q = rawQuery.trim();
+    let query = db.from('medicaments').select('id,nom,dci,dosage,forme,cond,labo');
+    if (filterTab === 'para') query = query.ilike('dci', 'PARAPHARMACIE%');
+    else if (filterTab === 'med') query = query.not('dci', 'ilike', 'PARAPHARMACIE%');
+    const syn = SYNONYMS[normalizeText(q)] || q;
+    query = query.or(`nom.ilike.%${syn}%,dci.ilike.%${syn}%,dosage.ilike.%${syn}%`).limit(35);
+    const { data } = await query;
+    return { results: data || [], hasExact: true };
+  }
+
   const PARA_KEYWORDS = [
-    'parapharm', 'cosmet', 'cosmét', 'hygiene', 'hygiène', 'dermo',
-    'couche', 'conbebe', 'conbébé', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe', 'bb cool',
-    'biberon', 'tétine', 'tetine', 'sucette', 'liniment', 'lingette',
-    'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomic', 'biomil', 'celia', 'nutrilon', 'modilac', 'nan optipro',
-    'shampoing', 'shampoo', 'apres-shampoing', 'savon', 'gel douche', 'pain dermatologique', 'gel lavant', 'mousse nettoyante',
-    'dentifrice', 'brosse à dents', 'brosse a dents', 'bain de bouche', 'fil dentaire',
-    'deodorant', 'déodorant', 'anti-transpirant', 'parfum', 'eau de toilette',
-    'ecran', 'écran', 'solaire', 'spf', 'brume', 'baume levres', 'baume lèvres', 'stick levres',
-    'creme', 'crème', 'lait corporel', 'lotion', 'serum', 'sérum', 'micellaire', 'demaquillant', 'démaquillant', 'gommage', 'masque visage',
-    'preservatif', 'préservatif', 'durex', 'manix', 'lubrifiant', 'serviette hygienique', 'serviette hygiénique', 'tampon', 'protege-slip', 'protège-slip', 'coton',
-    'mustela', 'bioderma', 'avene', 'avène', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'filorga', 'eucerin', 'topicrem', 'mixa', 'nivea', 'bepanthen', 'venus', 'vénus', 'flux', 'calliderm', 'evoluderm',
-    'complement', 'complément', 'multivit', 'gummies', 'omega 3', 'oméga 3', 'proteine', 'protéine', 'collagene', 'collagène', 'biotine', 'test de grossesse', 'thermometre', 'thermomètre', 'tensiometre', 'tensiomètre'
+    'parapharm', 'cosmet', 'hygiene', 'dermo', 'couche', 'conbebe', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe',
+    'biberon', 'tetine', 'sucette', 'liniment', 'lingette', 'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomil', 'celia',
+    'shampoing', 'shampoo', 'savon', 'gel douche', 'gel lavant', 'dentifrice', 'brosse a dents', 'bain de bouche',
+    'deodorant', 'parfum', 'ecran', 'solaire', 'spf', 'creme', 'lotion', 'serum', 'micellaire', 'demaquillant',
+    'preservatif', 'durex', 'manix', 'lubrifiant', 'serviette hygienique', 'tampon', 'protege-slip', 'coton',
+    'mustela', 'bioderma', 'avene', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'eucerin', 'topicrem', 'nivea', 'bepanthen', 'venus'
   ];
 
   function looksLikeParaText(str) {
@@ -1422,14 +1583,12 @@
   function toggleHistory() {
     historyOpen = !historyOpen;
     document.getElementById('historyPanel').classList.toggle('open', historyOpen);
-    document.getElementById('btnHistory').classList.toggle('active', historyOpen || !!viewingHistoryDay);
     if (historyOpen) renderHistoryPanel();
   }
 
   function exitHistoryView() {
     viewingHistoryDay = null;
     selectedDays.clear();
-    document.getElementById('btnHistory').classList.toggle('active', historyOpen);
     refreshUI();
   }
 
@@ -1466,10 +1625,9 @@
     const q = document.getElementById('searchInput').value;
     document.getElementById('clearSearchBtn').style.display = q ? 'flex' : 'none';
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(searchMedicaments, 180);
+    searchTimer = setTimeout(searchMedicaments, 80);
   }
 
-  // Ajout rapide avec la touche Entrée dans la barre de recherche
   function onSearchKeydown(e) {
     if (e.key !== 'Enter') return;
     e.preventDefault();
@@ -1503,22 +1661,14 @@
     clientSelectedDetail = '';
     const q = document.getElementById('clientProduct').value.trim();
     const box = document.getElementById('clientSuggestList');
-    if (q.length < 2) {
-      box.classList.remove('open');
-      box.innerHTML = '';
-      return;
-    }
+    if (q.length < 2) { box.classList.remove('open'); box.innerHTML = ''; return; }
     clearTimeout(clientSearchTimer);
     clientSearchTimer = setTimeout(async () => {
-      const { results } = await smartSearchDB(q, 'all');
-      if (results.length === 0) {
-        box.classList.remove('open');
-        box.innerHTML = '';
-        return;
-      }
+      const { results } = await smartSearch(q, 'all');
+      if (results.length === 0) { box.classList.remove('open'); box.innerHTML = ''; return; }
       box.innerHTML = results.slice(0, 12).map(m => {
         const nom = m.nom || m.dci;
-        const isPara = String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
+        const isPara = m._para || String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
         const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
         const tag = isPara ? ` ${PARA_TAG}` : '';
         const badge = isPara ? '<span class="badge badge-para">PARA</span>' : '';
@@ -1529,7 +1679,7 @@
           </div>`;
       }).join('');
       box.classList.add('open');
-    }, 180);
+    }, 80);
   }
 
   function selectClientSuggestion(nom, detail) {
@@ -1541,21 +1691,12 @@
     document.getElementById('clientQty').focus();
   }
 
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.client-suggest-wrap')) {
-      const box = document.getElementById('clientSuggestList');
-      if (box) box.classList.remove('open');
-    }
-  });
-
   function findTodayPending(nom, detail) {
     const n = (nom || '').trim().toLowerCase();
     const d = cleanDetail(detail).toLowerCase();
     const todayKey = getDayKey(new Date().toISOString());
     return allManquants.find(x =>
-      !isArchived(x) &&
-      !isChecked(x) &&
-      !isClientOrder(x) &&
+      !isArchived(x) && !isChecked(x) && !isClientOrder(x) &&
       getDayKey(x.cree_le) === todayKey &&
       (x.nom_produit || '').trim().toLowerCase() === n &&
       cleanDetail(x.detail).toLowerCase() === d
@@ -1589,8 +1730,7 @@
       return;
     }
     document.getElementById('recentsWrap').style.display = 'none';
-
-    const { results, hasExact } = await smartSearchDB(q, searchTab);
+    const { results, hasExact } = await smartSearch(q, searchTab);
     lastResults = results;
     renderSearchResults(lastResults, q, hasExact);
   }
@@ -1628,14 +1768,8 @@
     const detail = `Commande spéciale client${extraDetail}`.trim();
 
     const { error } = await db.from('manquants').insert([{
-      nom_produit: produit,
-      detail,
-      quantite: qty,
-      urgent: clientUrgent,
-      grossiste: '',
-      note,
-      statut: 'a_commander',
-      ajoute_par: par
+      nom_produit: produit, detail, quantite: qty, urgent: clientUrgent,
+      grossiste: '', note, statut: 'a_commander', ajoute_par: par
     }]);
 
     if (error) return toast('Erreur : ' + error.message);
@@ -1656,7 +1790,6 @@
     const isParaTab = searchTab === 'para';
     let html = '';
 
-    // Bandeau "Voulez-vous dire... ?" quand la recherche a corrigé une faute
     if (data && data.length > 0 && !hasExact) {
       const names = Array.from(new Set(data.slice(0, 4).map(m => m.nom || m.dci))).filter(Boolean);
       html += `
@@ -1712,7 +1845,6 @@
         : 'Aucun médicament trouvé pour « ' + escapeHtml(q) + ' ».'}</div>`;
     }
 
-    // Option Hors liste avec case "Mémoriser dans la recherche"
     const mKey = 'manual';
     const mUrg = !!urgentFlags[mKey];
     const mDetail = isParaTab ? PARA_TAG : MED_OVERRIDE_TAG;
@@ -1778,18 +1910,18 @@
     const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1, 10) || 1);
     const note = document.getElementById('quickNote').value.trim();
 
-    // Si hors liste et case "Mémoriser" cochée → enregistrer dans Supabase medicaments
     if (key === 'manual') {
       const memoEl = document.getElementById('memoManual');
       if (memoEl && memoEl.checked) {
-        await db.from('medicaments').insert([{
+        const newRow = {
           nom: nom.toUpperCase(),
           dci: searchTab === 'para' ? 'PARAPHARMACIE' : 'HORS LISTE',
-          dosage: '',
-          forme: '',
-          cond: '',
-          labo: 'AJOUT MANUEL'
-        }]);
+          dosage: '', forme: '', cond: '', labo: 'AJOUT MANUEL'
+        };
+        const { data } = await db.from('medicaments').insert([newRow]).select();
+        if (data && data[0]) {
+          catalogCache.unshift(...indexRows([data[0]]));
+        }
       }
     }
 
@@ -1860,7 +1992,7 @@
       heading.textContent = 'Liste des commandes';
     }
 
-    renderDayFilters();
+    renderFilters();
     if (historyOpen) renderHistoryPanel();
     renderOrders();
     renderRecents();
@@ -1881,7 +2013,7 @@
   }
 
   function toggleUrgOnly() { urgentOnly = !urgentOnly; refreshUI(); }
-  function toggleUrgentFirst() { urgentFirst = !urgentFirst; refreshUI(); }
+  function toggleUrgentFirst() { urgentFirst = !urgentFirst; applyCompactUI(); refreshUI(); }
   function toggleClientOnly() { clientOnly = !clientOnly; refreshUI(); }
   function setCategoryFilter(cat) { categoryFilter = (categoryFilter === cat) ? 'all' : cat; refreshUI(); }
 
@@ -1900,24 +2032,27 @@
     return stats;
   }
 
-  function renderDayFilters() {
-    const container = document.getElementById('dayFilters');
+  // Seulement 4 boutons visibles : Médicaments, Parapharm, ! Urgents, Clients. Dates dans "Plus / Filtres ▾".
+  function renderFilters() {
+    const main = document.getElementById('mainFilters');
+    main.innerHTML = `
+      <button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Médicaments</button>
+      <button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Parapharm</button>
+      <button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>
+      <button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients</button>
+    `;
+
     const activeItems = allManquants.filter(x => !isArchived(x));
     const stats = getDayStats(false);
     const todayKey = getDayKey(new Date().toISOString());
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
     const visibleDays = days.filter((d, idx) => idx < 3 || selectedDays.has(d) || d === todayKey);
 
-    let html = `<button class="pill ${!viewingHistoryDay && selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${activeItems.length})</button>`;
+    let ddHtml = `<button class="pill ${!viewingHistoryDay && selectedDays.size === 0 ? 'active' : ''}" onclick="toggleDay('__all__')">Tous (${activeItems.length})</button>`;
     visibleDays.forEach(d => {
-      html += `<button class="pill ${!viewingHistoryDay && selectedDays.has(d) ? 'active' : ''}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
+      ddHtml += `<button class="pill ${!viewingHistoryDay && selectedDays.has(d) ? 'active' : ''}" onclick="toggleDay('${d}')">${escapeHtml(formatDayLabel(d))} (${stats[d].total})</button>`;
     });
-    html += `<button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Médicaments</button>`;
-    html += `<button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Parapharm</button>`;
-    html += `<button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>`;
-    html += `<button class="pill ${urgentFirst ? 'active' : ''}" onclick="toggleUrgentFirst()">↑ Urgences en haut</button>`;
-    html += `<button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients</button>`;
-    container.innerHTML = html;
+    document.getElementById('ddDays').innerHTML = ddHtml;
   }
 
   function renderHistoryPanel() {
@@ -1951,13 +2086,10 @@
       const det = cleanDetail(r.detail).replace(/;/g, ',');
       const note = String(r.note || '').replace(/;/g, ',');
       lines.push([
-        getDayKey(r.cree_le),
-        cat,
+        getDayKey(r.cree_le), cat,
         `"${String(r.nom_produit || '').replace(/"/g, '""')}"`,
         `"${det.replace(/"/g, '""')}"`,
-        r.quantite || 1,
-        r.urgent ? 'OUI' : 'NON',
-        r.statut || '',
+        r.quantite || 1, r.urgent ? 'OUI' : 'NON', r.statut || '',
         `"${note.replace(/"/g, '""')}"`
       ].join(';'));
     });
@@ -2161,9 +2293,7 @@
     const finalDetail = `${prefix}${newDetailBase}${tag}`.trim();
 
     const { error } = await db.from('manquants').update({
-      nom_produit: newNom,
-      detail: finalDetail,
-      note: newNote
+      nom_produit: newNom, detail: finalDetail, note: newNote
     }).eq('id', id);
 
     if (error) return toast('Erreur : ' + error.message);
@@ -2175,9 +2305,7 @@
     return items.sort((a, b) => {
       if (isArchived(a) !== isArchived(b)) return isArchived(a) ? 1 : -1;
       if (isChecked(a) !== isChecked(b)) return isChecked(a) ? 1 : -1;
-      if (urgentFirst && (b.urgent === true) !== (a.urgent === true)) {
-        return (b.urgent === true) - (a.urgent === true);
-      }
+      if (urgentFirst && (b.urgent === true) !== (a.urgent === true)) return (b.urgent === true) - (a.urgent === true);
       if (isClientOrder(a) !== isClientOrder(b)) return isClientOrder(a) ? -1 : 1;
       return (b.urgent === true) - (a.urgent === true);
     });
@@ -2188,7 +2316,7 @@
     const rows = getSelectedRows();
 
     const hasChecked = !viewingHistoryDay && rows.some(isChecked);
-    document.getElementById('btnClearChecked').style.display = hasChecked ? 'inline-flex' : 'none';
+    document.getElementById('ddClearChecked').style.display = hasChecked ? 'flex' : 'none';
     document.getElementById('printArea').innerHTML = buildPrintHtml();
 
     if (rows.length === 0) {
@@ -2234,18 +2362,12 @@
     if (!item) return;
     const currentlyPara = isParapharm(item);
     const base = cleanDetail(item.detail);
-    const newDetail = currentlyPara
-      ? `${base} ${MED_OVERRIDE_TAG}`.trim()
-      : `${base} ${PARA_TAG}`.trim();
+    const newDetail = currentlyPara ? `${base} ${MED_OVERRIDE_TAG}`.trim() : `${base} ${PARA_TAG}`.trim();
     item.detail = newDetail;
     refreshUI();
     const { error } = await db.from('manquants').update({ detail: newDetail }).eq('id', id);
-    if (error) {
-      toast('Erreur : ' + error.message);
-      loadOrders();
-    } else {
-      toast(`${item.nom_produit} → ${currentlyPara ? 'Médicament' : 'Parapharmacie'}`);
-    }
+    if (error) { toast('Erreur : ' + error.message); loadOrders(); }
+    else toast(`${item.nom_produit} → ${currentlyPara ? 'Médicament' : 'Parapharmacie'}`);
   }
 
   async function toggleOrdered(id, checked) {
@@ -2276,18 +2398,12 @@
   async function deleteItem(id) {
     const item = allManquants.find(x => x.id === id);
     if (!item) return;
-
     lastDeletedItem = { ...item };
     allManquants = allManquants.filter(x => x.id !== id);
     refreshUI();
     toast(`${item.nom_produit} supprimé`, true, 4500);
-
     const { error } = await db.from('manquants').delete().eq('id', id);
-    if (error) {
-      allManquants.unshift(lastDeletedItem);
-      refreshUI();
-      toast('Erreur : ' + error.message);
-    }
+    if (error) { allManquants.unshift(lastDeletedItem); refreshUI(); toast('Erreur : ' + error.message); }
   }
 
   async function undoLastDelete() {
@@ -2307,10 +2423,7 @@
     refreshUI();
     toast(`${ids.length} produit(s) archivés dans l'historique`);
     const { error } = await db.from('manquants').update({ statut: 'archive' }).in('id', ids);
-    if (error) {
-      toast('Erreur : ' + error.message);
-      loadOrders();
-    }
+    if (error) { toast('Erreur : ' + error.message); loadOrders(); }
   }
 
   async function askMarkExportedChecked(list) {
@@ -2343,6 +2456,7 @@
     .subscribe();
 
   loadOrders();
+  refreshCatalogCache(false);
 </script>
 </body>
 </html>
