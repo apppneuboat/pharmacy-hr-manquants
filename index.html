@@ -1121,9 +1121,9 @@
     }
 
     // Recherche dans nom, dci, dosage et forme
-    query = query
-      .or(`nom.ilike.%${q}%,dci.ilike.%${q}%,dosage.ilike.%${q}%,forme.ilike.%${q}%`)
-      .limit(40);
+ query = query
+   .or(`nom.ilike.%${q}%,dci.ilike.%${q}%,dosage.ilike.%${q}%,forme.ilike.%${q}%`)
+   .limit(40);
 
     const { data, error } = await query;
 
