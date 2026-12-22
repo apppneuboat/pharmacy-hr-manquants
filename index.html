@@ -324,21 +324,24 @@
       font-size: 14px;
     }
     .btn-icon:hover { background: var(--bg); color: var(--text); }
+    /* BOUTON URGENCE (!) EN ROUGE */
     .btn-urg {
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: #94a3b8;
-      font-weight: 800;
-      font-size: 14px;
+      border: 1.5px solid var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 900;
+      font-size: 15px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.12s;
     }
-    .btn-urg.active { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn-urg:hover { background: #ffe4e6; border-color: var(--danger); }
+    .btn-urg.active { background: var(--danger); border-color: var(--danger); color: #fff; }
     .btn-cat {
       height: 28px;
       padding: 0 8px;
@@ -1163,7 +1166,8 @@
     const recents = [];
     for (const item of allManquants) {
       if (isClientOrder(item)) continue;
-      const k = (item.nom_produit || '').trim().toLowerCase();
+      const dClean = cleanDetail(item.detail);
+      const k = `${(item.nom_produit || '').trim().toLowerCase()}|${dClean.toLowerCase()}`;
       if (!k || seen.has(k)) continue;
       seen.add(k);
       recents.push(item);
@@ -1172,11 +1176,14 @@
 
     if (recents.length === 0) { wrap.style.display = 'none'; return; }
     wrap.style.display = 'block';
-    list.innerHTML = recents.map(r => `
-      <button class="chip-btn" onclick='insertOrMerge(${JSON.stringify(r.nom_produit)}, ${JSON.stringify(r.detail || "")}, 1, false, "")'>
-        + ${escapeHtml(r.nom_produit)}
-      </button>
-    `).join('');
+    list.innerHTML = recents.map(r => {
+      const shortDosage = cleanDetail(r.detail).split('·')[0].trim();
+      const label = shortDosage ? `${r.nom_produit} (${shortDosage})` : r.nom_produit;
+      return `
+        <button class="chip-btn" onclick='insertOrMerge(${JSON.stringify(r.nom_produit)}, ${JSON.stringify(r.detail || "")}, 1, false, "")'>
+          + ${escapeHtml(label)}
+        </button>`;
+    }).join('');
   }
 
   async function quickAdd(nom, detail, key) {
@@ -1362,7 +1369,7 @@
       if (categoryFilter === 'med' && isParapharm(x)) return false;
       if (urgentOnly && !x.urgent) return false;
       if (clientOnly && !isClientOrder(x)) return false;
-      if (qFilter && !`${x.nom_produit || ''} ${x.note || ''}`.toLowerCase().includes(qFilter)) return false;
+      if (qFilter && !`${x.nom_produit || ''} ${x.detail || ''} ${x.note || ''}`.toLowerCase().includes(qFilter)) return false;
       return true;
     });
   }
@@ -1405,21 +1412,21 @@
     const paras = list.filter(x => isParapharm(x));
     let body = '';
 
+    const fmtLine = r => {
+      const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+      const cli = isClientOrder(r) ? ' [CLIENT]' : '';
+      const det = cleanDetail(r.detail);
+      const detStr = det ? ` (${escapeHtml(det)})` : '';
+      return `<div class="print-line">- ${escapeHtml(r.nom_produit)}${detStr} (x${r.quantite})${urg}${cli}</div>`;
+    };
+
     if (meds.length > 0) {
       body += `<div class="print-section-title">Médicaments (${meds.length})</div>`;
-      body += meds.map(r => {
-        const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
-        const cli = isClientOrder(r) ? ' [CLIENT]' : '';
-        return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}${cli}</div>`;
-      }).join('');
+      body += meds.map(fmtLine).join('');
     }
     if (paras.length > 0) {
       body += `<div class="print-section-title">Parapharmacie (${paras.length})</div>`;
-      body += paras.map(r => {
-        const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
-        const cli = isClientOrder(r) ? ' [CLIENT]' : '';
-        return `<div class="print-line">- ${escapeHtml(r.nom_produit)} (x${r.quantite})${urg}${cli}</div>`;
-      }).join('');
+      body += paras.map(fmtLine).join('');
     }
     return header + body;
   }
@@ -1434,7 +1441,9 @@
     const fmt = r => {
       const u = r.urgent ? ' [URGENT]' : '';
       const c = isClientOrder(r) ? ' [CLIENT]' : '';
-      return `- ${r.nom_produit} (x${r.quantite})${u}${c}`;
+      const det = cleanDetail(r.detail);
+      const d = det ? ` (${det})` : '';
+      return `- ${r.nom_produit}${d} (x${r.quantite})${u}${c}`;
     };
 
     if (meds.length > 0) {
@@ -1472,6 +1481,10 @@
     const urgBadge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
     const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
     const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
+    const detailClean = cleanDetail(r.detail);
+    const detailHtml = (!isCli && detailClean)
+      ? `<div class="row-sub">${escapeHtml(detailClean)}</div>`
+      : '';
     const noteHtml = isCli
       ? renderClientNoteHtml(r.note)
       : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
@@ -1485,6 +1498,7 @@
           }
           <div class="row-main">
             <div class="row-title">${archBadge}${cliBadge}${urgBadge}${escapeHtml(r.nom_produit)}</div>
+            ${detailHtml}
             ${noteHtml}
           </div>
         </div>
