@@ -1098,7 +1098,7 @@
     return '';
   }
 
-  // Recherche STRICTEMENT filtrée par onglet (Médicaments vs Parapharm) + nom/dci/dosage/forme
+  // Recherche STRICTEMENT filtrée par onglet (Médicaments vs Parapharm) + mot par mot
   async function searchMedicaments() {
     const q = document.getElementById('searchInput').value.trim();
     if (q.length < 2) {
@@ -1121,16 +1121,16 @@
     }
 
     // Recherche mot par mot (ex: "doliprane 1000" trouve nom=DOLIPRANE et dosage=1000MG ou 1G)
- const words = q.split(/\s+/).filter(Boolean);
- for (const w of words) {
-   const wl = w.toLowerCase();
-   if (wl === '1000' || wl === '1000mg' || wl === '1g') {
-     query = query.or(`nom.ilike.%${w}%,dosage.ilike.%1000%,dosage.ilike.%1g%`);
-   } else {
-     query = query.or(`nom.ilike.%${w}%,dci.ilike.%${w}%,dosage.ilike.%${w}%,forme.ilike.%${w}%`);
-   }
- }
- query = query.limit(40);
+    const words = q.split(/\s+/).filter(Boolean);
+    for (const w of words) {
+      const wl = w.toLowerCase();
+      if (wl === '1000' || wl === '1000mg' || wl === '1g') {
+        query = query.or(`nom.ilike.%${w}%,dosage.ilike.%1000%,dosage.ilike.%1g%`);
+      } else {
+        query = query.or(`nom.ilike.%${w}%,dci.ilike.%${w}%,dosage.ilike.%${w}%,forme.ilike.%${w}%`);
+      }
+    }
+    query = query.limit(40);
 
     const { data, error } = await query;
 
