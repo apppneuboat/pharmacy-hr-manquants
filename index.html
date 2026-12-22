@@ -2,53 +2,88 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Gestion rapide des manquants et commandes spéciales clients — Pharmacy HR.W">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Pharmacy HR.W">
   <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" href="logo.jpeg">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <title>Pharmacy HR.W — Manquants</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --border: #e6eaee;
-      --border-strong: #cfd6de;
-      --text: #182026;
-      --muted: #667580;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+
       --teal: #0d9488;
       --teal-dark: #0f766e;
       --teal-soft: #f0fdfa;
       --teal-border: #99f6e4;
+
       --para: #0284c7;
+      --para-dark: #0369a1;
       --para-soft: #f0f9ff;
       --para-border: #bae6fd;
+
       --danger: #e11d48;
       --danger-soft: #fff1f2;
       --danger-border: #fecdd3;
+
       --amber-soft: #fffbeb;
       --amber-border: #fde68a;
       --amber-text: #b45309;
+
       --client: #6d28d9;
+      --client-dark: #5b21b6;
       --client-soft: #f5f3ff;
       --client-border: #ddd6fe;
+
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(24, 32, 38, 0.04);
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
-      line-height: 1.4;
-      min-height: 100vh;
+      line-height: 1.38;
+      min-height: 100dvh;
+      overflow-x: hidden;
     }
 
-    /* ÉCRAN CODE PIN */
+    button, input {
+      font-family: inherit;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* ========== ÉCRAN CODE PIN ========== */
     #pinScreen {
       position: fixed;
       inset: 0;
@@ -59,19 +94,39 @@
       z-index: 999;
       padding: 16px;
     }
+
     .pin-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 26px;
+      border-radius: 22px;
+      padding: 28px 24px;
       width: 100%;
-      max-width: 350px;
+      max-width: 340px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(24, 32, 38, 0.08);
+      box-shadow: var(--shadow-lg);
     }
-    .pin-card img { width: 92px; height: auto; margin-bottom: 14px; border-radius: 12px; }
-    .pin-card h2 { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
-    .pin-card p { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+
+    .pin-card img {
+      width: 82px;
+      height: auto;
+      margin-bottom: 12px;
+      border-radius: 14px;
+    }
+
+    .pin-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      letter-spacing: -0.2px;
+    }
+
+    .pin-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
     .pin-input {
       width: 100%;
       padding: 12px;
@@ -81,31 +136,81 @@
       border: 1.5px solid var(--border-strong);
       border-radius: 12px;
       margin-bottom: 12px;
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--text);
       outline: none;
     }
-    .pin-input:focus { border-color: var(--teal); background: #fff; }
-    .pin-err { color: var(--danger); font-size: 12px; min-height: 18px; margin-top: 8px; }
 
-    /* BARRE SUPÉRIEURE ÉPURÉE */
+    .pin-input:focus {
+      border-color: var(--teal);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .pin-err {
+      color: var(--danger);
+      font-size: 12px;
+      min-height: 18px;
+      margin-top: 8px;
+    }
+
+    /* ========== EN-TÊTE ========== */
     header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 50;
+      min-height: 54px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand img { height: 36px; width: auto; object-fit: contain; border-radius: 8px; }
-    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
-    .brand span { font-size: 11px; color: var(--muted); display: block; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -115,30 +220,38 @@
       color: var(--teal-dark);
       background: var(--teal-soft);
       border: 1px solid var(--teal-border);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
+      cursor: pointer;
     }
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--teal);
+      flex-shrink: 0;
     }
-    .status-pill.err { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
-    .status-pill.err::before { background: var(--danger); }
 
-    /* NAVIGATION MOBILE */
-    .mobile-tabs { display: none; }
+    .status-pill.err {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
 
-    /* GRILLE PRINCIPALE : 2 COLONNES SUR PC/IPAD */
+    .status-pill.err .status-dot {
+      background: var(--danger);
+    }
+
+    /* ========== GRILLE PRINCIPALE (PC / IPAD) ========== */
     .workspace {
-      max-width: 1280px;
+      width: 100%;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 18px 20px 30px;
+      padding: 14px 18px 28px;
       display: grid;
-      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(350px, 440px) minmax(0, 1fr);
+      gap: 16px;
       align-items: start;
     }
 
@@ -146,101 +259,134 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px;
+      min-width: 0;
+      max-width: 100%;
     }
-    .panel-sticky { position: sticky; top: 74px; }
+
+    .panel-sticky {
+      position: sticky;
+      top: 66px;
+    }
+
     .panel-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.45px;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
+
     .count-chip {
       background: var(--teal-soft);
       color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
       font-size: 11px;
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 999px;
+      text-transform: none;
+      letter-spacing: 0;
     }
+
     .cache-badge {
-      font-size: 10.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 500;
       color: var(--muted);
       text-transform: none;
       letter-spacing: 0;
     }
 
-    /* 2 ONGLETS DE RECHERCHE : MÉDICAMENTS / PARAPHARM */
+    /* ========== ONGLETS RECHERCHE (MÉDICAMENTS / PARAPHARM) ========== */
     .search-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 4px;
       background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
+      padding: 3px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
+
     .s-tab {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 9px;
+      padding: 7px 8px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s, color 0.15s;
     }
+
     .s-tab.active-med {
       background: var(--teal);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.22);
     }
+
     .s-tab.active-para {
       background: var(--para);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.22);
     }
 
-    /* RECHERCHE */
-    .search-row { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
+    /* ========== CHAMP RECHERCHE COMPACT ========== */
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
     .search-input {
       width: 100%;
-      padding: 12px 38px 12px 14px;
+      padding: 10px 36px 10px 34px;
       border: 1.5px solid var(--border-strong);
       border-radius: 11px;
       font-size: 14px;
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--text);
       outline: none;
-      transition: all 0.15s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
+
     .search-input:focus {
       border-color: var(--teal);
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
     }
+
     .search-input.para-focus:focus {
       border-color: var(--para);
-      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
     }
+
     .clear-btn {
       position: absolute;
-      right: 10px;
+      right: 8px;
       border: none;
       background: #e2e8f0;
       color: #475569;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       font-size: 15px;
       line-height: 1;
@@ -249,210 +395,382 @@
       align-items: center;
       justify-content: center;
     }
-    .note-input {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px dashed var(--border-strong);
-      border-radius: 9px;
-      font-size: 13px;
-      background: #fff;
-      color: var(--text);
-      outline: none;
-      margin-bottom: 10px;
-    }
-    .note-input:focus { border-color: var(--teal); border-style: solid; }
 
-    /* BOUTON DÉROULANT COMMANDE SPÉCIALE CLIENT */
-    .client-toggle-btn {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--client-border);
-      background: var(--client-soft);
-      color: var(--client);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: all 0.15s;
-    }
-    .client-toggle-btn:hover { background: #ede9fe; }
-    .client-box {
-      display: none;
-      background: var(--client-soft);
-      border: 1px solid var(--client-border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 12px;
-      position: relative;
-    }
-    .client-box.open { display: block; }
-    .client-grid {
+    /* BARRE RAPIDE NOTE + COMMANDE CLIENT (2 PETITS BOUTONS CÔTE À CÔTE) */
+    .quick-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 7px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
-    .client-input {
+
+    .quick-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      position: relative;
+    }
+
+    .quick-pill-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg);
+    }
+
+    .quick-pill-btn.has-note {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .quick-pill-btn.client-btn {
+      border-color: var(--client-border);
+      background: var(--client-soft);
+      color: var(--client);
+    }
+
+    .quick-pill-btn.client-btn:hover {
+      background: #ede9fe;
+    }
+
+    .note-collapse {
+      display: none;
+      margin-bottom: 8px;
+    }
+
+    .note-collapse.open {
+      display: block;
+    }
+
+    .note-input {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--client-border);
+      padding: 8px 11px;
+      border: 1px solid var(--amber-border);
       border-radius: 9px;
       font-size: 13px;
-      background: #fff;
+      background: var(--amber-soft);
       color: var(--text);
       outline: none;
     }
-    .client-input:focus { border-color: var(--client); }
-    .client-row {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-    .client-suggest-wrap { position: relative; flex: 1; min-width: 0; }
-    .client-suggest-list {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      background: #fff;
-      border: 1px solid var(--client-border);
-      border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(24, 32, 38, 0.14);
-      max-height: 220px;
-      overflow-y: auto;
-      z-index: 40;
-    }
-    .client-suggest-list.open { display: block; }
-    .client-suggest-item {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .client-suggest-item:last-child { border-bottom: none; }
-    .client-suggest-item:hover { background: var(--client-soft); }
-    .client-suggest-title { font-size: 13px; font-weight: 600; color: var(--text); }
-    .client-suggest-sub { font-size: 11px; color: var(--muted); }
-    .btn-client { background: var(--client); color: #fff; }
-    .btn-client:hover { background: #5b21b6; }
 
-    /* RACCOURCIS RÉCENTS */
-    .recents-wrap { margin-bottom: 12px; }
-    .recents-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    .recents-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .note-input:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    /* ========== RACCOURCIS RÉCENTS ========== */
+    .recents-wrap {
+      margin-bottom: 8px;
+    }
+
+    .recents-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .recents-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
     .chip-btn {
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 5px 10px;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .chip-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
 
-    /* SUGGESTIONS "VOULEZ-VOUS DIRE... ?" */
+    .chip-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+    }
+
+    /* ========== RÉSULTATS RECHERCHE : LISTE FINE & CLEAN ========== */
+    .results-scroll {
+      max-height: calc(100dvh - 295px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .results-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .suggest-banner {
       background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 6px 10px;
+      font-size: 11.5px;
       color: var(--amber-text);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
+
     .suggest-chip {
       border: 1px solid var(--amber-border);
       background: #fff;
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .suggest-chip:hover { background: #fef3c7; }
 
-    /* BANDEAU "DÉJÀ DANS LA LISTE" */
-    .already-bar {
-      margin-top: 4px;
-      background: var(--amber-soft);
+    .suggest-chip:hover {
+      background: #fef3c7;
+    }
+
+    /* LIGNE DE RÉSULTAT ULTRA-COMPACTE (1 LIGNE FLEX, JAMAIS DE DÉBORDEMENT) */
+    .sr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      transition: background 0.1s;
+    }
+
+    .sr-row:last-child {
+      border-bottom: none;
+    }
+
+    .sr-row:hover,
+    .sr-row.kb-active {
+      background: var(--teal-soft);
+    }
+
+    .sr-row.para-row:hover,
+    .sr-row.para-row.kb-active {
+      background: var(--para-soft);
+    }
+
+    .sr-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sr-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .sr-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .sr-meta {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .sr-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .already-chip {
+      flex-shrink: 0;
       border: 1px solid var(--amber-border);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 11.5px;
+      background: var(--amber-soft);
       color: var(--amber-text);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .already-chip:hover {
+      background: #fef3c7;
+    }
+
+    .sr-qty {
+      width: 38px;
+      height: 28px;
+      padding: 0 2px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .sr-qty::-webkit-outer-spin-button,
+    .sr-qty::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .sr-qty:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    .sr-urg {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sr-urg.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .sr-add {
+      width: 32px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sr-add:hover {
+      background: var(--teal-dark);
+    }
+
+    .sr-add.para {
+      background: var(--para);
+    }
+
+    .sr-add.para:hover {
+      background: var(--para-dark);
+    }
+
+    .sr-more-btn {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sr-more-btn:hover {
+      background: var(--teal-soft);
+    }
+
+    .sr-manual-row {
+      background: var(--teal-soft);
+      border-top: 1px dashed var(--teal-border);
+      padding: 7px 9px;
+    }
+
+    .sr-manual-row.para {
+      background: var(--para-soft);
+      border-top-color: var(--para-border);
+    }
+
+    .sr-manual-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .already-btn {
-      border: 1px solid var(--amber-border);
-      background: #fff;
-      color: var(--amber-text);
-      font-weight: 700;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .already-btn:hover { background: #fef3c7; }
 
-    /* BOUTONS RAPIDES QUANTITÉ (+1, +2, +5, +10) */
-    .quick-qty-bar { display: flex; align-items: center; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
-    .q-chip {
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .q-chip:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
-
-    /* CASE MÉMORISER HORS LISTE */
     .memo-label {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 4px;
       cursor: pointer;
       user-select: none;
     }
 
-    /* RÉSULTATS RECHERCHE */
-    .results-scroll {
-      max-height: calc(100vh - 380px);
-      min-height: 120px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-right: 2px;
-    }
-
-    /* BOUTONS */
+    /* ========== BOUTONS GÉNÉRAUX ========== */
     .btn {
       padding: 7px 12px;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
@@ -463,241 +781,123 @@
       gap: 5px;
       transition: all 0.12s;
     }
+
     .btn-primary { background: var(--teal); color: #fff; }
     .btn-primary:hover { background: var(--teal-dark); }
-    .btn-para { background: var(--para); color: #fff; }
-    .btn-para:hover { background: #0369a1; }
-    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: #334155; }
-    .btn-outline:hover { background: var(--bg); }
-    .btn-outline.active { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-dark); }
+    .btn-client { background: var(--client); color: #fff; }
+    .btn-client:hover { background: var(--client-dark); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text-secondary); }
+    .btn-outline:hover { background: var(--surface-soft); }
+
     .btn-icon {
       width: 34px;
       height: 34px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
+      color: var(--text-secondary);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
     }
-    .btn-icon:hover { background: var(--bg); color: var(--text); }
-    .btn-urg {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1.5px solid var(--danger-border);
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-weight: 900;
-      font-size: 15px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-urg:hover { background: #ffe4e6; border-color: var(--danger); }
-    .btn-urg.active { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .btn-cat {
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--teal-dark);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-cat.para { background: var(--para-soft); border-color: var(--para-border); color: var(--para); }
-    .btn-edit {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-edit:hover { background: var(--bg); color: var(--text); }
-    .btn-del {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-del:hover { background: var(--danger-soft); color: var(--danger); }
 
-    /* SAISIE DIRECTE QUANTITÉ */
-    .qty-input {
-      width: 54px;
-      height: 32px;
-      padding: 4px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
+    .btn-icon:hover {
       background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      outline: none;
+      color: var(--text);
     }
-    .qty-input:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
 
-    /* LIGNES */
-    .row-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
+    /* ========== LISTE DES COMMANDES ========== */
+    .toolbar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .row-item:hover { border-color: var(--border-strong); }
-    .row-item.search-card { flex-direction: column; align-items: stretch; gap: 5px; }
-    .search-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .row-item.manual { border-style: dashed; border-color: var(--teal); background: var(--teal-soft); }
-    .row-item.manual-para { border-style: dashed; border-color: var(--para); background: var(--para-soft); }
-    .row-item.urgent { border-left: 4px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
-    .row-item.client-row-item { border-left: 4px solid var(--client); background: #faf9ff; border-color: var(--client-border); }
-    .row-item.para-row-item { border-left: 4px solid var(--para); }
-    .row-item.checked { background: #f8fafc; opacity: 0.62; }
-    .row-item.checked .row-title { text-decoration: line-through; color: var(--muted); }
-    .row-item.archived { background: #f8fafc; border-style: dashed; opacity: 0.85; }
-    .row-item.archived .row-title { color: #475569; }
 
-    /* MODE COMPACT (PAR DÉFAUT) */
-    .orders-list.compact { gap: 4px; }
-    .orders-list.compact .row-item { padding: 5px 9px; gap: 6px; border-radius: 8px; }
-    .orders-list.compact .row-title { font-size: 13px; }
-    .orders-list.compact .row-sub { font-size: 10.5px; margin-top: 0; }
-    .orders-list.compact .qty-input { width: 46px; height: 26px; font-size: 13px; }
-    .orders-list.compact .btn-urg { width: 26px; height: 26px; font-size: 13px; }
-    .orders-list.compact .btn-cat { height: 24px; font-size: 10px; padding: 0 6px; }
-    .orders-list.compact .btn-edit, .orders-list.compact .btn-del { width: 24px; height: 24px; }
-
-    .row-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-    .row-main { flex: 1; min-width: 0; }
-    .row-title { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
-    .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .order-check { width: 19px; height: 19px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
-
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-      vertical-align: middle;
-      margin-right: 5px;
-    }
-    .badge-urgent { background: var(--danger); color: #fff; }
-    .badge-client { background: var(--client); color: #fff; }
-    .badge-para { background: var(--para-soft); color: var(--para); border: 1px solid var(--para-border); }
-    .badge-archived { background: #e2e8f0; color: #334155; }
-    .note-pill {
-      display: inline-block;
-      margin-top: 2px;
-      font-size: 10.5px;
-      color: var(--amber-text);
-      background: var(--amber-soft);
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
-    .client-pill {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
+    .main-filters-row {
+      display: flex;
       gap: 6px;
-      margin-top: 2px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--client);
-      background: var(--client-soft);
-      border: 1px solid var(--client-border);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .client-pill a { color: var(--client); text-decoration: underline; }
-    .wa-client-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      background: #16a34a;
-      color: #fff !important;
-      text-decoration: none !important;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 1px;
     }
 
-    /* BARRE COMMANDES ALLÉGÉE : 4 BOUTONS + MENU DÉROULANT "PLUS / FILTRES ▾" */
-    .toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .main-filters-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .main-filters-row::-webkit-scrollbar {
+      display: none;
+    }
+
     .pill {
       padding: 6px 11px;
       font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--muted);
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+
     .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
     .pill.urg-filter.active { background: var(--danger); color: #fff; border-color: var(--danger); }
     .pill.client-filter.active { background: var(--client); color: #fff; border-color: var(--client); }
     .pill.para-filter.active { background: var(--para); color: #fff; border-color: var(--para); }
     .pill.med-filter.active { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
 
-    .order-filter-row { display: flex; gap: 8px; align-items: center; }
+    .order-filter-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
     .order-search {
       flex: 1;
-      min-width: 140px;
+      min-width: 120px;
       padding: 7px 12px;
       border: 1px solid var(--border);
       border-radius: 999px;
       font-size: 13px;
-      background: var(--bg);
+      background: var(--surface-soft);
+      color: var(--text);
       outline: none;
     }
-    .order-search:focus { border-color: var(--teal); background: #fff; }
 
-    /* MENU DÉROULANT "PLUS / FILTRES" */
-    .more-menu-wrap { position: relative; }
+    .order-search:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    /* MENU DROPDOWN SUR DESKTOP */
+    .more-menu-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
     .more-dropdown {
       display: none;
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      width: 260px;
+      width: 265px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 13px;
-      box-shadow: 0 14px 34px rgba(24, 32, 38, 0.16);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
       padding: 10px;
       z-index: 80;
     }
-    .more-dropdown.open { display: block; }
+
+    .more-dropdown.open {
+      display: block;
+    }
+
     .dd-section {
       font-size: 10.5px;
       font-weight: 700;
@@ -706,93 +906,47 @@
       color: var(--muted);
       margin: 6px 0 5px;
     }
+
     .dd-section:first-child { margin-top: 0; }
     .dd-days { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
     .dd-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
     .dd-action {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 9px;
+      padding: 8px 10px;
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       background: transparent;
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
     }
+
     .dd-action:hover { background: var(--bg); }
     .dd-action.active { background: var(--teal-soft); color: var(--teal-dark); }
 
-    /* SOUS-SECTIONS MÉDICAMENTS / PARAPHARMACIE */
+    /* SECTIONS MÉDICAMENTS / PARAPHARM */
     .cat-section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 8px;
       margin-top: 6px;
       margin-bottom: 2px;
     }
+
     .cat-section-header.med { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); }
     .cat-section-header.para { background: var(--para-soft); color: var(--para); border: 1px solid var(--para-border); }
 
-    /* BANDEAU MODE HISTORIQUE */
-    .history-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #e2e8f0;
-      color: #0f172a;
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .history-banner.show { display: flex; }
-
-    /* HISTORIQUE */
-    .history-panel {
-      display: none;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .history-panel.open { display: block; }
-    .history-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 7px; }
-    .history-card {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 8px 10px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .history-card:hover { border-color: var(--teal); }
-    .history-card.active { border-color: var(--teal); background: var(--teal-soft); }
-    .history-date { font-size: 13px; font-weight: 700; color: var(--text); }
-    .history-meta { font-size: 11px; color: var(--muted); }
-
+    /* LIGNES DE COMMANDES */
     .day-heading {
       font-size: 10.5px;
       font-weight: 700;
@@ -803,124 +957,760 @@
       display: flex;
       justify-content: space-between;
     }
+
     .day-heading:first-child { margin-top: 2px; }
-    .orders-list { display: flex; flex-direction: column; gap: 7px; }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .orders-list.compact {
+      gap: 4px;
+    }
+
+    .row-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .orders-list.compact .row-item {
+      padding: 6px 9px;
+      border-radius: 9px;
+    }
+
+    .row-item:hover { border-color: var(--border-strong); }
+    .row-item.urgent { border-left: 3.5px solid var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+    .row-item.client-row-item { border-left: 3.5px solid var(--client); background: #faf9ff; border-color: var(--client-border); }
+    .row-item.para-row-item { border-left: 3.5px solid var(--para); }
+    .row-item.checked { background: var(--surface-soft); opacity: 0.62; }
+    .row-item.checked .row-title { text-decoration: line-through; color: var(--muted); }
+    .row-item.archived { background: var(--surface-soft); border-style: dashed; opacity: 0.85; }
+    .row-item.archived .row-title { color: #475569; }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .row-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .order-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .qty-input {
+      width: 44px;
+      height: 28px;
+      padding: 2px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .qty-input:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    .btn-urg {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-urg.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-cat {
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--teal-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cat.para {
+      background: var(--para-soft);
+      border-color: var(--para-border);
+      color: var(--para);
+    }
+
+    .btn-edit, .btn-dots {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-dots {
+      display: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-del {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .badge-urgent { background: var(--danger); color: #fff; }
+    .badge-client { background: var(--client); color: #fff; }
+    .badge-para { background: var(--para-soft); color: var(--para); border: 1px solid var(--para-border); }
+    .badge-archived { background: #e2e8f0; color: #334155; }
+
+    .note-pill {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--amber-text);
+      background: var(--amber-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .client-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--client);
+      background: var(--client-soft);
+      border: 1px solid var(--client-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .client-pill a { color: var(--client); text-decoration: underline; }
+
+    .wa-client-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #16a34a;
+      color: #fff !important;
+      text-decoration: none !important;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* BANDEAU & PANNEAU HISTORIQUE */
+    .history-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .history-banner.show { display: flex; }
+
+    .history-panel {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .history-panel.open { display: block; }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+    }
+
+    .history-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .history-card.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .history-date { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .history-meta { font-size: 11px; color: var(--muted); }
+
     .empty {
       border: 1px dashed var(--border-strong);
       border-radius: 11px;
-      padding: 18px 14px;
+      padding: 16px 12px;
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
-    /* MODALE ÉDITION RAPIDE */
-    .modal-bg {
+    /* ========== MODALES / BOTTOM SHEETS ========== */
+    .sheet-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 900;
     }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 390px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+    .sheet-bg.open {
+      display: flex;
     }
-    .modal-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
-    .modal-field { margin-bottom: 10px; }
-    .modal-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+    .sheet-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 410px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .sheet-handle {
+      display: none;
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: -6px auto 12px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-header h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sheet-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-field {
+      margin-bottom: 10px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
     .modal-field input {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid var(--border-strong);
       border-radius: 9px;
       font-size: 14px;
+      color: var(--text);
+      background: var(--surface-soft);
       outline: none;
     }
-    .modal-field input:focus { border-color: var(--teal); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
-    /* TOAST AVEC BOUTON ANNULER */
+    .modal-field input:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    .sheet-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .client-suggest-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .client-suggest-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--client-border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      max-height: 190px;
+      overflow-y: auto;
+      z-index: 40;
+    }
+
+    .client-suggest-list.open { display: block; }
+
+    .client-suggest-item {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .client-suggest-item:last-child { border-bottom: none; }
+    .client-suggest-item:hover { background: var(--client-soft); }
+    .client-suggest-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .client-suggest-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .client-bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* ========== TOAST ========== */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #182026;
+      background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       display: none;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       z-index: 1000;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      white-space: nowrap;
+      box-shadow: var(--shadow-lg);
+      max-width: calc(100vw - 24px);
+      white-space: normal;
+      word-break: break-word;
     }
+
     .toast-undo {
       border: none;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       color: #5eead4;
       font-weight: 700;
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    #printArea { display: none; }
+    /* ========== BARRE NAVIGATION MOBILE ========== */
+    .mobile-tabs {
+      display: none;
+    }
 
-    /* ========== MOBILE (<= 820px) ========== */
+    #printArea {
+      display: none;
+    }
+
+    /* ========== MOBILE-FIRST EXPERIENCE (<= 820px) ========== */
     @media (max-width: 820px) {
-      body { padding-bottom: 78px; }
-      header { padding: 10px 14px; }
-      .brand span, .status-pill { display: none; }
-      .workspace { grid-template-columns: 1fr; padding: 12px 12px 24px; gap: 12px; }
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+        background: var(--bg);
+      }
+
+      header {
+        padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+        min-height: 48px;
+      }
+
+      .brand img { height: 28px; }
+      .brand h1 { font-size: 14.5px; }
+      .brand span { display: none; }
+
+      .status-pill {
+        padding: 4px 7px;
+      }
+      .status-text {
+        display: none;
+      }
+
+      .btn-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+
+      .workspace {
+        display: block;
+        width: 100%;
+        padding: 8px 10px 16px;
+      }
+
+      .card-panel {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 10px;
+        border-radius: 13px;
+      }
+
       .panel-sticky { position: static; }
-      .results-scroll { max-height: none; }
+
+      /* Cache le gros titre redondant "Ajouter un manquant" sur mobile */
+      #panelSaisie .panel-title {
+        display: none;
+      }
+
       .col-panel { display: none; }
       .col-panel.mobile-active { display: block; }
+
+      /* Font-size 16px sur les inputs texte pour éviter le zoom iOS Safari */
+      .search-input,
+      .note-input,
+      .order-search,
+      .modal-field input {
+        font-size: 16px;
+      }
+
+      .search-input {
+        padding: 9px 34px 9px 32px;
+      }
+
+      .sr-qty,
+      .qty-input {
+        font-size: 16px;
+        width: 42px;
+        height: 30px;
+      }
+
+      .sr-urg,
+      .btn-urg,
+      .btn-dots {
+        width: 30px;
+        height: 30px;
+      }
+
+      .sr-add {
+        width: 34px;
+        height: 30px;
+      }
+
+      /* Résultats contenus et propres même clavier ouvert */
+      .results-scroll {
+        max-height: 54dvh;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .results-box,
+      .sr-row,
+      .orders-list,
+      .row-item {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      .sr-row {
+        padding: 7px 8px;
+      }
+
+      .sr-name {
+        font-size: 13px;
+      }
+
+      .sr-meta {
+        font-size: 11px;
+      }
+
+      /* Ligne de commande mobile : propre, sans retour à la ligne anarchique, sans suppression accidentelle */
+      .desktop-only-action {
+        display: none !important;
+      }
+
+      .btn-dots {
+        display: inline-flex;
+      }
+
+      .row-item {
+        flex-wrap: nowrap;
+        padding: 7px 8px;
+      }
+
+      /* Dropdown Plus/Filtres devient un bottom sheet sur mobile */
+      .more-dropdown.open {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+        padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+        max-height: 80dvh;
+        overflow-y: auto;
+        z-index: 920;
+        animation: sheetUp 0.18s ease-out;
+      }
+
+      /* Modales deviennent de vrais bottom sheets sur mobile */
+      .sheet-bg {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .sheet-card {
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+        padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+        animation: sheetUp 0.18s ease-out;
+      }
+
+      .sheet-handle {
+        display: block;
+      }
+
+      .client-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Barre inférieure façon appli native */
       .mobile-tabs {
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
-        background: var(--surface);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-top: 1px solid var(--border);
-        display: flex;
-        gap: 6px;
-        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
         z-index: 60;
-        box-shadow: 0 -2px 12px rgba(24, 32, 38, 0.06);
+        box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
       }
+
       .m-tab {
-        flex: 1;
-        padding: 10px;
+        padding: 8px 10px;
         border: none;
-        border-radius: 10px;
-        background: var(--bg);
+        border-radius: 11px;
+        background: transparent;
         color: var(--muted);
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background 0.14s, color 0.14s;
       }
-      .m-tab.active { background: var(--teal); color: #fff; }
-      .search-input, .note-input, .order-search, .qty-input, .client-input { font-size: 16px; }
-      .client-grid { grid-template-columns: 1fr; }
-      .qty-input { width: 58px; height: 34px; }
-      .row-item { flex-wrap: wrap; }
-      .row-actions { margin-left: auto; }
-      .toast { bottom: 76px; }
+
+      .m-tab.active {
+        background: var(--teal-soft);
+        color: var(--teal-dark);
+      }
+
+      .m-badge {
+        background: var(--teal);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 999px;
+        min-width: 22px;
+        text-align: center;
+      }
+
+      .toast {
+        bottom: calc(68px + env(safe-area-inset-bottom));
+      }
+    }
+
+    .mobile-menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 910;
+    }
+
+    .mobile-menu-backdrop.open {
+      display: block;
+    }
+
+    @media (min-width: 821px) {
+      .mobile-menu-backdrop.open {
+        display: none;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     /* ========== IMPRESSION TEXTE SIMPLE + LOGO ========== */
@@ -963,8 +1753,8 @@
 <div id="pinScreen">
   <div class="pin-card">
     <img src="logo.jpeg" alt="Logo Pharmacy HR.W" onerror="this.style.display='none'">
-    <h2>Pharmacy HR.W — Manquants</h2>
-    <p>by Dr. Hamza Reguig Wassila</p>
+    <h2>Pharmacy HR.W</h2>
+    <p>Gestion des manquants · Dr. Hamza Reguig Wassila</p>
     <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()">
     <button class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;" onclick="checkPin()">Entrer</button>
     <div class="pin-err" id="pinErr"></div>
@@ -975,13 +1765,16 @@
 <header>
   <div class="brand">
     <img src="logo.jpeg" alt="Logo" onerror="this.style.display='none'">
-    <div>
-      <h1>Pharmacy HR.W — Manquants</h1>
-      <span>by Dr. Hamza Reguig Wassila</span>
+    <div class="brand-text">
+      <h1>Pharmacy HR.W</h1>
+      <span>Manquants · Dr. Hamza Reguig Wassila</span>
     </div>
   </div>
   <div class="header-right">
-    <div class="status-pill" id="connStatus">Connexion...</div>
+    <button class="status-pill" id="connStatus" onclick="manualSync()" title="Cliquer pour synchroniser">
+      <span class="status-dot"></span>
+      <span class="status-text" id="connStatusText">Connexion...</span>
+    </button>
     <button class="btn-icon" onclick="setInitials()" id="staffBtn" title="Initiales">👤</button>
     <button class="btn-icon" onclick="lockApp()" title="Verrouiller">🔒</button>
   </div>
@@ -989,43 +1782,33 @@
 
 <!-- ESPACE DE TRAVAIL -->
 <main class="workspace">
-  <!-- COLONNE GAUCHE : 2 ONGLETS DE RECHERCHE + BOUTON DÉROULANT CLIENT -->
+  <!-- COLONNE GAUCHE / ONGLET 1 MOBILE : SAISIE -->
   <section class="card-panel panel-sticky col-panel mobile-active" id="panelSaisie">
     <div class="panel-title">
       <span>Ajouter un manquant</span>
       <span class="cache-badge" id="cacheStatus">Catalogue…</span>
     </div>
 
-    <div class="search-tabs">
+    <div class="search-tabs" role="tablist">
       <button class="s-tab active-med" id="sTabMed" onclick="setSearchTab('med')">💊 Médicaments</button>
       <button class="s-tab" id="sTabPara" onclick="setSearchTab('para')">🧴 Parapharm</button>
     </div>
 
     <div class="search-row">
-      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI ou dosage... (Entrée = ajout)" oninput="onSearchInput()" onkeydown="onSearchKeydown(event)" autocomplete="off">
-      <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer">×</button>
+      <span class="search-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Médicament, DCI ou dosage..." oninput="onSearchInput()" onkeydown="onSearchKeydown(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer" aria-label="Effacer">×</button>
     </div>
-    <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: client 17h)">
 
-    <!-- BOUTON DÉROULANT COMMANDE SPÉCIALE CLIENT -->
-    <button class="client-toggle-btn" onclick="toggleClientBox()">
-      <span>👤 Commande spéciale client</span>
-      <span id="clientChevron">▼</span>
-    </button>
-    <div class="client-box" id="clientBox">
-      <div class="client-grid">
-        <input type="text" id="clientName" class="client-input" placeholder="Nom du client">
-        <input type="tel" id="clientPhone" class="client-input" placeholder="Téléphone">
-      </div>
-      <div class="client-row">
-        <div class="client-suggest-wrap">
-          <input type="text" id="clientProduct" class="client-input" placeholder="Produit demandé..." oninput="onClientProductInput()" autocomplete="off" onkeydown="if(event.key==='Enter') addClientOrder()">
-          <div class="client-suggest-list" id="clientSuggestList"></div>
-        </div>
-        <input type="number" inputmode="numeric" min="1" value="1" id="clientQty" class="qty-input" title="Quantité">
-        <button class="btn-urg" id="clientUrgBtn" onclick="toggleClientUrgent()" title="Urgent">!</button>
-        <button class="btn btn-client" onclick="addClientOrder()">Ajouter</button>
-      </div>
+    <div class="quick-bar">
+      <button class="quick-pill-btn" id="btnToggleNote" onclick="toggleQuickNote()">📝 + Note</button>
+      <button class="quick-pill-btn client-btn" onclick="openClientSheet()">👤 Commande client</button>
+    </div>
+
+    <div class="note-collapse" id="noteCollapse">
+      <input type="text" id="quickNote" class="note-input" placeholder="Note optionnelle (ex: client passe à 17h)" oninput="updateNotePillState()">
     </div>
 
     <div class="recents-wrap" id="recentsWrap" style="display:none;">
@@ -1038,7 +1821,7 @@
     </div>
   </section>
 
-  <!-- COLONNE DROITE : 4 BOUTONS VISIBLES + MENU DÉROULANT "PLUS / FILTRES ▾" -->
+  <!-- COLONNE DROITE / ONGLET 2 MOBILE : LISTE DES COMMANDES -->
   <section class="card-panel col-panel" id="panelCommandes">
     <div class="panel-title">
       <span id="ordersPanelHeading">Liste des commandes</span>
@@ -1048,23 +1831,24 @@
     <div class="toolbar">
       <div class="main-filters-row" id="mainFilters"></div>
       <div class="order-filter-row">
-        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, dosage, client, tél..." oninput="renderOrders()">
+        <input type="text" id="orderSearch" class="order-search" placeholder="Filtrer produit, dosage, client..." oninput="renderOrders()">
         <div class="more-menu-wrap">
-          <button class="btn btn-outline" id="btnMoreMenu" onclick="toggleMoreMenu(event)">Plus / Filtres ▾</button>
+          <button class="btn btn-outline" id="btnMoreMenu" onclick="toggleMoreMenu(event)">Filtres / Actions ▾</button>
           <div class="more-dropdown" id="moreDropdown">
+            <div class="sheet-handle"></div>
             <div class="dd-section">Période / Dates</div>
             <div class="dd-days" id="ddDays"></div>
             <div class="dd-divider"></div>
-            <div class="dd-section">Options & Actions</div>
-            <button class="dd-action" id="ddUrgentFirst" onclick="toggleUrgentFirst()"><span>↑ Urgences en haut</span><span id="ddUrgentState">Oui</span></button>
-            <button class="dd-action" id="ddCompact" onclick="toggleCompact()"><span>Vue compacte</span><span id="ddCompactState">Oui</span></button>
-            <button class="dd-action" onclick="toggleHistory(); closeMoreMenu();"><span>📅 Historique</span></button>
-            <button class="dd-action" onclick="exportHistoryCSV(); closeMoreMenu();"><span>⬇ Exporter CSV</span></button>
+            <div class="dd-section">Actions & Options</div>
             <button class="dd-action" onclick="copyWhatsApp(); closeMoreMenu();"><span>💬 Copier WhatsApp</span></button>
             <button class="dd-action" onclick="printOrders(); closeMoreMenu();"><span>🖨 Imprimer</span></button>
             <button class="dd-action" id="ddClearChecked" onclick="clearChecked(); closeMoreMenu();" style="display:none;color:var(--teal-dark);"><span>📦 Archiver cochés</span></button>
+            <button class="dd-action" onclick="toggleHistory(); closeMoreMenu();"><span>📅 Historique</span></button>
+            <button class="dd-action" onclick="exportHistoryCSV(); closeMoreMenu();"><span>⬇ Exporter CSV</span></button>
             <div class="dd-divider"></div>
-            <button class="dd-action" onclick="refreshCatalogCache(true); closeMoreMenu();"><span>↻ Actualiser le catalogue</span></button>
+            <button class="dd-action" id="ddUrgentFirst" onclick="toggleUrgentFirst()"><span>↑ Urgences en haut</span><span id="ddUrgentState">Oui</span></button>
+            <button class="dd-action" id="ddCompact" onclick="toggleCompact()"><span>Vue compacte</span><span id="ddCompactState">Oui</span></button>
+            <button class="dd-action" onclick="refreshCatalogCache(true); closeMoreMenu();"><span>↻ Actualiser le catalogue</span><span id="ddCatalogCount" style="font-size:11px;color:var(--muted);"></span></button>
           </div>
         </div>
       </div>
@@ -1072,14 +1856,14 @@
 
     <div class="history-banner" id="historyBanner">
       <span id="historyBannerText">Historique affiché</span>
-      <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exitHistoryView()">Retour à la liste active</button>
+      <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exitHistoryView()">Retour</button>
     </div>
 
     <div class="history-panel" id="historyPanel">
       <div class="history-head">
-        <span>Historique complet des achats (cliquer sur un jour)</span>
+        <span>Historique (cliquer sur un jour)</span>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exportHistoryCSV()">⬇ Exporter CSV</button>
+          <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exportHistoryCSV()">⬇ CSV</button>
           <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="toggleHistory()">Fermer</button>
         </div>
       </div>
@@ -1092,22 +1876,65 @@
   </section>
 </main>
 
-<!-- MODALE D'ÉDITION RAPIDE D'UNE LIGNE -->
-<div class="modal-bg" id="editModal">
-  <div class="modal-card">
-    <h3>Modifier la ligne</h3>
+<!-- BACKDROP MOBILE POUR LE MENU FILTRES -->
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMoreMenu()"></div>
+
+<!-- BOTTOM SHEET / MODALE : COMMANDE SPÉCIALE CLIENT -->
+<div class="sheet-bg" id="clientSheet" onclick="if(event.target===this) closeClientSheet()">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>👤 Commande spéciale client</h3>
+      <button class="sheet-close" onclick="closeClientSheet()" aria-label="Fermer">×</button>
+    </div>
+    <div class="client-grid">
+      <div class="modal-field" style="margin-bottom:0;">
+        <label>Nom du client</label>
+        <input type="text" id="clientName" placeholder="Ex: M. Benali">
+      </div>
+      <div class="modal-field" style="margin-bottom:0;">
+        <label>Téléphone</label>
+        <input type="tel" id="clientPhone" placeholder="05 / 06 / 07...">
+      </div>
+    </div>
+    <div class="modal-field client-suggest-wrap" style="margin-top:8px;">
+      <label>Produit demandé</label>
+      <input type="text" id="clientProduct" placeholder="Chercher ou écrire un produit..." oninput="onClientProductInput()" autocomplete="off" onkeydown="if(event.key==='Enter') addClientOrder()">
+      <div class="client-suggest-list" id="clientSuggestList"></div>
+    </div>
+    <div class="client-bottom-row">
+      <label style="font-size:12px;font-weight:600;color:var(--muted);">Qté</label>
+      <input type="number" inputmode="numeric" min="1" value="1" id="clientQty" class="qty-input" title="Quantité">
+      <button class="btn-urg" id="clientUrgBtn" onclick="toggleClientUrgent()" title="Urgent">!</button>
+      <button class="btn btn-client" style="flex:1;height:36px;" onclick="addClientOrder()">Ajouter la commande</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET / MODALE : MODIFIER / ACTIONS SUR UNE LIGNE -->
+<div class="sheet-bg" id="editModal" onclick="if(event.target===this) closeEditModal()">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>Modifier le produit</h3>
+      <button class="sheet-close" onclick="closeEditModal()" aria-label="Fermer">×</button>
+    </div>
     <input type="hidden" id="editId">
     <div class="modal-field">
       <label>Nom du produit</label>
-      <input type="text" id="editNom">
+      <input type="text" id="editNom" onkeydown="if(event.key==='Enter') saveEditModal()">
     </div>
     <div class="modal-field">
       <label>Grammage / Forme / Détail</label>
-      <input type="text" id="editDetail" placeholder="ex: 1000MG · COMPRIME · B/8">
+      <input type="text" id="editDetail" placeholder="ex: 1000MG · COMPRIME · B/8" onkeydown="if(event.key==='Enter') saveEditModal()">
     </div>
     <div class="modal-field">
       <label>Note / Info client</label>
-      <input type="text" id="editNote">
+      <input type="text" id="editNote" onkeydown="if(event.key==='Enter') saveEditModal()">
+    </div>
+    <div class="sheet-quick-actions">
+      <button class="btn btn-outline" id="editCatToggleBtn" onclick="toggleCategoryFromModal()">Basculer catégorie</button>
+      <button class="btn btn-danger-soft" onclick="deleteFromModal()">🗑 Supprimer</button>
     </div>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeEditModal()">Annuler</button>
@@ -1118,8 +1945,15 @@
 
 <!-- ONGLETS MOBILE -->
 <nav class="mobile-tabs">
-  <button class="m-tab active" id="mTabSaisie" onclick="showMobilePanel('saisie')">1. Saisie</button>
-  <button class="m-tab" id="mTabCommandes" onclick="showMobilePanel('commandes')">2. Liste (<span id="mCountBadge">0</span>)</button>
+  <button class="m-tab active" id="mTabSaisie" onclick="showMobilePanel('saisie')">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Saisie</span>
+  </button>
+  <button class="m-tab" id="mTabCommandes" onclick="showMobilePanel('commandes')">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+    <span>Liste</span>
+    <span class="m-badge" id="mCountBadge">0</span>
+  </button>
 </nav>
 
 <div id="printArea"></div>
@@ -1146,22 +1980,37 @@
   let searchTab = 'med';      // 'med' | 'para'
   let historyOpen = false;
   let viewingHistoryDay = null;
-  // Vue compacte ACTIVÉE par défaut
   let compactMode = localStorage.getItem('phr_compact') !== '0';
+
   let searchTimer = null;
   let clientSearchTimer = null;
+  let searchSeq = 0;
+  let clientSearchSeq = 0;
+
   let lastResults = [];
+  let lastTotalMatches = 0;
+  let visibleResultLimit = 8;
+  let lastSearchQuery = '';
+  let lastHasExact = true;
+  let activeResultIndex = -1;
+  let currentSuggestions = [];
+  let currentClientSuggestions = [];
+  let currentRecents = [];
+
   let urgentFlags = {};
   let clientUrgent = false;
   let clientSelectedDetail = '';
   let lastDeletedItem = null;
 
-  // Cache local du catalogue (IndexedDB) pour recherche instantanée même sur vieux téléphone
+  // Cache local du catalogue (IndexedDB)
+  let rawCatalogRows = [];
   let catalogCache = [];
   let catalogLoaded = false;
 
   const MED_OVERRIDE_TAG = '[MED]';
   const PARA_TAG = '[PARA]';
+  const INITIAL_VISIBLE_RESULTS = 8;
+  const MORE_RESULTS_STEP = 15;
 
   function applyCompactUI() {
     document.getElementById('ordersList').classList.toggle('compact', compactMode);
@@ -1180,11 +2029,15 @@
 
   function toggleMoreMenu(e) {
     if (e) e.stopPropagation();
-    document.getElementById('moreDropdown').classList.toggle('open');
+    const open = document.getElementById('moreDropdown').classList.toggle('open');
+    document.getElementById('mobileMenuBackdrop').classList.toggle('open', open);
   }
+
   function closeMoreMenu() {
     document.getElementById('moreDropdown').classList.remove('open');
+    document.getElementById('mobileMenuBackdrop').classList.remove('open');
   }
+
   document.addEventListener('click', e => {
     if (!e.target.closest('.more-menu-wrap')) closeMoreMenu();
     if (!e.target.closest('.client-suggest-wrap')) {
@@ -1193,16 +2046,40 @@
     }
   });
 
-  function toggleClientBox(forceState) {
-    const box = document.getElementById('clientBox');
-    const chev = document.getElementById('clientChevron');
-    const open = (typeof forceState === 'boolean') ? forceState : !box.classList.contains('open');
-    box.classList.toggle('open', open);
-    chev.textContent = open ? '▲' : '▼';
-    if (open) setTimeout(() => document.getElementById('clientName').focus(), 80);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeMoreMenu();
+      closeEditModal();
+      closeClientSheet();
+    }
+  });
+
+  /* ========== NOTE RAPIDE & COMMANDE CLIENT ========== */
+  function toggleQuickNote(forceOpen) {
+    const el = document.getElementById('noteCollapse');
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !el.classList.contains('open');
+    el.classList.toggle('open', open);
+    if (open) setTimeout(() => document.getElementById('quickNote').focus(), 60);
   }
 
-  // Normalisation + Phonétique française (légère et rapide)
+  function updateNotePillState() {
+    const val = document.getElementById('quickNote').value.trim();
+    const btn = document.getElementById('btnToggleNote');
+    btn.classList.toggle('has-note', val.length > 0);
+    btn.textContent = val.length > 0 ? '📝 Note active' : '📝 + Note';
+  }
+
+  function openClientSheet() {
+    document.getElementById('clientSheet').classList.add('open');
+    setTimeout(() => document.getElementById('clientName').focus(), 100);
+  }
+
+  function closeClientSheet() {
+    document.getElementById('clientSheet').classList.remove('open');
+    document.getElementById('clientSuggestList').classList.remove('open');
+  }
+
+  /* ========== NORMALISATION & MOTEUR DE RECHERCHE ========== */
   function normalizeText(str) {
     return String(str || '')
       .toLowerCase()
@@ -1228,7 +2105,6 @@
       .replace(/([a-z])\1+/g, '$1');
   }
 
-  // Dictionnaire de raccourcis / synonymes au comptoir
   const SYNONYMS = {
     'capote': 'preservatif',
     'capotes': 'preservatif',
@@ -1263,14 +2139,25 @@
     'pom': 'pommade',
     'crem': 'creme',
     '1g': '1000mg',
-    '1000': '1000mg'
+    '1000': '1000mg',
+    '500': '500mg',
+    '250': '250mg',
+    '2g': '2000mg'
   };
+
+  function getDosageAlts(word) {
+    if (word === '1g' || word === '1000' || word === '1000mg') return ['1g', '1000'];
+    if (word === '2g' || word === '2000' || word === '2000mg') return ['2g', '2000'];
+    if (/^\d{2,4}$/.test(word)) return [word, word + 'mg'];
+    if (/^\d{2,4}mg$/.test(word)) return [word, word.slice(0, -2)];
+    return null;
+  }
 
   function levenshtein(a, b) {
     const m = a.length, n = b.length;
     if (m === 0) return n;
     if (n === 0) return m;
-    if (Math.abs(m - n) > 3) return 4;
+    if (Math.abs(m - n) > 2) return 3;
     const prev = new Array(n + 1);
     const curr = new Array(n + 1);
     for (let j = 0; j <= n; j++) prev[j] = j;
@@ -1285,7 +2172,7 @@
     return prev[n];
   }
 
-  // IndexedDB ultra-léger (sauvegarde du catalogue en local)
+  /* ========== INDEXEDDB CACHE ========== */
   function openCatalogDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open('pharmacy_hrw_cache', 1);
@@ -1294,6 +2181,7 @@
       req.onerror = () => reject(req.error);
     });
   }
+
   async function idbGet(key) {
     try {
       const idb = await openCatalogDB();
@@ -1304,12 +2192,17 @@
       });
     } catch { return null; }
   }
+
   async function idbSet(key, val) {
     try {
       const idb = await openCatalogDB();
-      const tx = idb.transaction('store', 'readwrite');
-      tx.objectStore('store').put(val, key);
-    } catch {}
+      return new Promise(res => {
+        const tx = idb.transaction('store', 'readwrite');
+        tx.objectStore('store').put(val, key);
+        tx.oncomplete = () => res(true);
+        tx.onerror = () => res(false);
+      });
+    } catch { return false; }
   }
 
   function indexRows(rawRows) {
@@ -1318,6 +2211,8 @@
       const fullText = `${r.nom || ''} ${r.dci || ''} ${r.dosage || ''} ${r.forme || ''}`;
       const norm = normalizeText(fullText);
       const nomNorm = normalizeText(r.nom || r.dci || '');
+      const nomWords = nomNorm.split(' ').filter(Boolean);
+      const dciNorm = normalizeText(r.dci || '');
       const phon = phoneticKey(fullText);
       return {
         id: r.id,
@@ -1329,6 +2224,8 @@
         labo: r.labo || '',
         _para: isPara,
         _nom: nomNorm,
+        _nomWords: nomWords,
+        _dci: dciNorm,
         _norm: norm,
         _phon: phon,
         _tokens: phon.split(' ').filter(Boolean)
@@ -1336,18 +2233,25 @@
     });
   }
 
+  function updateCatalogStatusUI(text) {
+    const el = document.getElementById('cacheStatus');
+    if (el) el.textContent = text;
+    const ddEl = document.getElementById('ddCatalogCount');
+    if (ddEl) ddEl.textContent = catalogLoaded ? `${catalogCache.length} réf.` : '';
+  }
+
   async function refreshCatalogCache(force = false) {
-    const statusEl = document.getElementById('cacheStatus');
     if (!force) {
       const cached = await idbGet('catalog_v1');
       if (cached && Array.isArray(cached) && cached.length > 0) {
+        rawCatalogRows = cached;
         catalogCache = indexRows(cached);
         catalogLoaded = true;
-        statusEl.textContent = `${catalogCache.length} réf. (local)`;
+        updateCatalogStatusUI(`${catalogCache.length} réf.`);
         return;
       }
     }
-    statusEl.textContent = 'Téléchargement…';
+    updateCatalogStatusUI('Téléchargement…');
     const all = [];
     let from = 0;
     const step = 1000;
@@ -1362,21 +2266,22 @@
       from += step;
     }
     if (all.length > 0) {
+      rawCatalogRows = all;
       await idbSet('catalog_v1', all);
       catalogCache = indexRows(all);
       catalogLoaded = true;
-      statusEl.textContent = `${catalogCache.length} réf. (local)`;
+      updateCatalogStatusUI(`${catalogCache.length} réf.`);
       if (force) toast(`Catalogue mis à jour (${catalogCache.length} réf.)`);
     } else {
-      statusEl.textContent = 'En ligne';
+      updateCatalogStatusUI('En ligne');
     }
   }
 
-  // Moteur de recherche instantané 100% en mémoire (phonétique + fautes + synonymes)
+  // Moteur local ultra-rapide et sans bruit : priorité stricte aux résultats exacts
   function searchLocalCatalog(rawQuery, filterTab) {
     const norm = normalizeText(rawQuery);
     const rawWords = norm.split(' ').filter(Boolean);
-    if (rawWords.length === 0) return { results: [], hasExact: false };
+    if (rawWords.length === 0) return { results: [], hasExact: false, total: 0 };
 
     const expanded = rawWords.map(w => {
       const syn = SYNONYMS[w] || w;
@@ -1384,11 +2289,13 @@
         orig: w,
         syn,
         phon: phoneticKey(syn),
-        altDosage: (w === '1g' || w === '1000' || w === '1000mg') ? ['1g', '1000'] : null
+        alts: getDosageAlts(w)
       };
     });
 
-    const scored = [];
+    const exactMatches = [];
+    const fuzzyMatches = [];
+
     for (let i = 0; i < catalogCache.length; i++) {
       const item = catalogCache[i];
       if (filterTab === 'para' && !item._para) continue;
@@ -1396,36 +2303,43 @@
 
       let totalScore = 0;
       let matchedAll = true;
-      let exact = true;
+      let isExact = true;
 
       for (let j = 0; j < expanded.length; j++) {
         const ew = expanded[j];
         let wScore = 0;
 
-        if (ew.altDosage && (item._norm.includes('1000') || item._norm.includes('1g'))) {
-          wScore = 70;
+        if (ew.alts && ew.alts.some(a => item._norm.includes(a))) {
+          wScore = 75;
+        } else if (item._nom === ew.syn || item._nom === ew.orig) {
+          wScore = 140;
         } else if (item._nom.startsWith(ew.syn) || item._nom.startsWith(ew.orig)) {
-          wScore = 100;
+          wScore = 115;
+        } else if (item._nomWords.some(nw => nw.startsWith(ew.syn) || nw.startsWith(ew.orig))) {
+          wScore = 95;
+        } else if (item._nom.includes(ew.syn) || item._nom.includes(ew.orig)) {
+          wScore = 78;
+        } else if (item._dci.startsWith(ew.syn) || item._dci.startsWith(ew.orig)) {
+          wScore = 70;
         } else if (item._norm.includes(ew.syn) || item._norm.includes(ew.orig)) {
-          wScore = 65;
-        } else if (item._phon.includes(ew.phon)) {
-          wScore = 50;
-          exact = false;
+          wScore = 58;
+        } else if (ew.phon.length >= 3 && item._phon.includes(ew.phon)) {
+          wScore = 40;
+          isExact = false;
         } else if (ew.phon.length >= 4) {
-          // Tolérance aux fautes de frappe (Levenshtein sur les mots du produit)
-          let best = 4;
+          let best = 3;
           for (let t = 0; t < item._tokens.length; t++) {
             const tok = item._tokens[t];
-            if (Math.abs(tok.length - ew.phon.length) <= 3) {
+            if (Math.abs(tok.length - ew.phon.length) <= 2) {
               const d = levenshtein(ew.phon, tok);
               if (d < best) best = d;
               if (best === 1) break;
             }
           }
-          const maxDist = ew.phon.length >= 7 ? 3 : (ew.phon.length >= 5 ? 2 : 1);
+          const maxDist = ew.phon.length >= 6 ? 2 : 1;
           if (best <= maxDist) {
-            wScore = 30 - best * 7;
-            exact = false;
+            wScore = 26 - best * 8;
+            isExact = false;
           }
         }
 
@@ -1434,15 +2348,29 @@
       }
 
       if (matchedAll) {
-        scored.push({ row: item, score: totalScore, exact });
+        // Bonus léger pour les noms courts (ex: DOLIPRANE avant DOLIPRANE CODEINE)
+        totalScore -= Math.min(12, item._nom.length * 0.2);
+        if (isExact) exactMatches.push({ row: item, score: totalScore });
+        else fuzzyMatches.push({ row: item, score: totalScore });
       }
     }
 
-    scored.sort((a, b) => b.score - a.score);
-    const hasExact = scored.some(x => x.exact);
+    exactMatches.sort((a, b) => b.score - a.score || a.row._nom.localeCompare(b.row._nom));
+
+    // Si on a déjà des correspondances exactes, on évite de polluer avec les résultats approximatifs
+    let finalList;
+    const hasExact = exactMatches.length > 0;
+    if (exactMatches.length >= 3) {
+      finalList = exactMatches;
+    } else {
+      fuzzyMatches.sort((a, b) => b.score - a.score || a.row._nom.localeCompare(b.row._nom));
+      finalList = exactMatches.concat(fuzzyMatches);
+    }
+
     return {
-      results: scored.slice(0, 35).map(x => x.row),
-      hasExact
+      results: finalList.slice(0, 60).map(x => x.row),
+      hasExact,
+      total: finalList.length
     };
   }
 
@@ -1450,17 +2378,34 @@
     if (catalogLoaded) {
       return searchLocalCatalog(rawQuery, filterTab);
     }
-    // Secours rapide si le cache est encore en cours de téléchargement
-    const q = rawQuery.trim();
+    // Secours en ligne (sécurisé pour les caractères spéciaux et multi-mots)
+    const words = normalizeText(rawQuery).split(' ').filter(Boolean);
+    if (words.length === 0) return { results: [], hasExact: false, total: 0 };
+
+    const firstWord = (SYNONYMS[words[0]] || words[0]).replace(/[^a-z0-9\s]/g, '');
+    if (!firstWord) return { results: [], hasExact: false, total: 0 };
+
     let query = db.from('medicaments').select('id,nom,dci,dosage,forme,cond,labo');
     if (filterTab === 'para') query = query.ilike('dci', 'PARAPHARMACIE%');
     else if (filterTab === 'med') query = query.not('dci', 'ilike', 'PARAPHARMACIE%');
-    const syn = SYNONYMS[normalizeText(q)] || q;
-    query = query.or(`nom.ilike.%${syn}%,dci.ilike.%${syn}%,dosage.ilike.%${syn}%`).limit(35);
+    query = query.or(`nom.ilike.%${firstWord}%,dci.ilike.%${firstWord}%,dosage.ilike.%${firstWord}%`).limit(80);
     const { data } = await query;
-    return { results: data || [], hasExact: true };
+    let rows = data || [];
+
+    if (words.length > 1) {
+      const restWords = words.slice(1).map(w => SYNONYMS[w] || w);
+      rows = rows.filter(r => {
+        const hay = normalizeText(`${r.nom || ''} ${r.dci || ''} ${r.dosage || ''} ${r.forme || ''}`);
+        return restWords.every(w => {
+          const alts = getDosageAlts(w);
+          return alts ? alts.some(a => hay.includes(a)) : hay.includes(w);
+        });
+      });
+    }
+    return { results: rows.slice(0, 40), hasExact: true, total: rows.length };
   }
 
+  /* ========== CATÉGORISATION MÉD / PARA ========== */
   const PARA_KEYWORDS = [
     'parapharm', 'cosmet', 'hygiene', 'dermo', 'couche', 'conbebe', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe',
     'biberon', 'tetine', 'sucette', 'liniment', 'lingette', 'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomil', 'celia',
@@ -1500,21 +2445,24 @@
     const input = document.getElementById('searchInput');
     input.classList.toggle('para-focus', isPara);
     input.placeholder = isPara
-      ? 'Rechercher parapharm, couche, solaire... (Entrée = ajout)'
-      : 'Rechercher médicament, DCI ou dosage... (Entrée = ajout)';
+      ? 'Parapharm, couche, solaire...'
+      : 'Médicament, DCI ou dosage...';
 
     urgentFlags = {};
+    visibleResultLimit = INITIAL_VISIBLE_RESULTS;
+    activeResultIndex = -1;
     if (input.value.trim().length >= 2) {
       searchMedicaments();
     } else {
       document.getElementById('resultsList').innerHTML = isPara
-        ? '<div class="empty">Tapez au moins 2 lettres pour chercher un produit de parapharmacie.</div>'
+        ? '<div class="empty">Tapez au moins 2 lettres pour chercher en parapharmacie.</div>'
         : '<div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>';
       renderRecents();
     }
     input.focus();
   }
 
+  /* ========== PIN / STAFF / UI UTILITAIRES ========== */
   if (localStorage.getItem('phr_unlocked') === '1') {
     document.getElementById('pinScreen').style.display = 'none';
   }
@@ -1530,7 +2478,7 @@
       btn.title = `Initiales : ${staff}`;
     } else {
       btn.textContent = '👤';
-      btn.style.fontSize = '14px';
+      btn.style.fontSize = '13px';
       btn.title = 'Définir mes initiales';
     }
   }
@@ -1621,128 +2569,298 @@
   function isChecked(item) { return item.statut === 'commande' || item.statut === 'recu'; }
   function isClientOrder(item) { return String(item.detail || '').startsWith('Commande spéciale client'); }
 
+  function buildCatalogItemData(m, isParaTab) {
+    const nom = m.nom || m.dci || '';
+    const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+    const detail = isParaTab ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
+    return { nom, baseDetail, detail, key: 'db-' + m.id };
+  }
+
+  /* ========== RECHERCHE PRINCIPALE + CLAVIER ========== */
   function onSearchInput() {
     const q = document.getElementById('searchInput').value;
     document.getElementById('clearSearchBtn').style.display = q ? 'flex' : 'none';
+    visibleResultLimit = INITIAL_VISIBLE_RESULTS;
+    activeResultIndex = -1;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(searchMedicaments, 80);
+    if (catalogLoaded) {
+      // Instantané en mémoire : petit délai de 40ms pour fluidité
+      searchTimer = setTimeout(searchMedicaments, 40);
+    } else {
+      searchTimer = setTimeout(searchMedicaments, 120);
+    }
   }
 
-  function onSearchKeydown(e) {
+  async function onSearchKeydown(e) {
+    if (e.key === 'Escape') {
+      clearSearch(true);
+      return;
+    }
+
+    const visibleCount = Math.min(lastResults.length, visibleResultLimit);
+    if (e.key === 'ArrowDown' && visibleCount > 0) {
+      e.preventDefault();
+      activeResultIndex = (activeResultIndex + 1) % visibleCount;
+      highlightActiveSearchRow();
+      return;
+    }
+    if (e.key === 'ArrowUp' && visibleCount > 0) {
+      e.preventDefault();
+      activeResultIndex = activeResultIndex <= 0 ? visibleCount - 1 : activeResultIndex - 1;
+      highlightActiveSearchRow();
+      return;
+    }
+
     if (e.key !== 'Enter') return;
     e.preventDefault();
     const q = document.getElementById('searchInput').value.trim();
     if (q.length < 2) return;
-    if (lastResults && lastResults.length > 0) {
-      const m = lastResults[0];
-      const nom = m.nom || m.dci;
-      const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
-      const detail = searchTab === 'para' ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
-      quickAdd(nom, detail, 'db-' + m.id);
+
+    // Évite d'ajouter un résultat obsolète si l'utilisateur appuie sur Entrée très vite
+    clearTimeout(searchTimer);
+    if (q !== lastSearchQuery) {
+      await searchMedicaments();
+    }
+
+    if (lastResults.length > 0) {
+      const idx = activeResultIndex >= 0 && activeResultIndex < lastResults.length ? activeResultIndex : 0;
+      addSearchResultByIndex(idx);
     } else {
-      const mDetail = searchTab === 'para' ? PARA_TAG : MED_OVERRIDE_TAG;
-      quickAdd(q, mDetail, 'manual');
+      addManualResult();
     }
   }
 
+  function highlightActiveSearchRow() {
+    const rows = document.querySelectorAll('#resultsList .sr-row[data-idx]');
+    rows.forEach(r => {
+      const isMatch = Number(r.dataset.idx) === activeResultIndex;
+      r.classList.toggle('kb-active', isMatch);
+      if (isMatch) r.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
   function clearSearch(focus = true) {
+    clearTimeout(searchTimer);
     document.getElementById('searchInput').value = '';
     document.getElementById('clearSearchBtn').style.display = 'none';
     lastResults = [];
+    lastTotalMatches = 0;
+    lastSearchQuery = '';
+    activeResultIndex = -1;
+    visibleResultLimit = INITIAL_VISIBLE_RESULTS;
     urgentFlags = {};
     document.getElementById('resultsList').innerHTML = searchTab === 'para'
-      ? '<div class="empty">Tapez au moins 2 lettres pour chercher un produit de parapharmacie.</div>'
+      ? '<div class="empty">Tapez au moins 2 lettres pour chercher en parapharmacie.</div>'
       : '<div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>';
     renderRecents();
     if (focus) document.getElementById('searchInput').focus();
   }
 
-  function onClientProductInput() {
-    clientSelectedDetail = '';
-    const q = document.getElementById('clientProduct').value.trim();
-    const box = document.getElementById('clientSuggestList');
-    if (q.length < 2) { box.classList.remove('open'); box.innerHTML = ''; return; }
-    clearTimeout(clientSearchTimer);
-    clientSearchTimer = setTimeout(async () => {
-      const { results } = await smartSearch(q, 'all');
-      if (results.length === 0) { box.classList.remove('open'); box.innerHTML = ''; return; }
-      box.innerHTML = results.slice(0, 12).map(m => {
-        const nom = m.nom || m.dci;
-        const isPara = m._para || String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
-        const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
-        const tag = isPara ? ` ${PARA_TAG}` : '';
-        const badge = isPara ? '<span class="badge badge-para">PARA</span>' : '';
-        return `
-          <div class="client-suggest-item" onclick='selectClientSuggestion(${JSON.stringify(nom)}, ${JSON.stringify((baseDetail + tag).trim())})'>
-            <div class="client-suggest-title">${badge}${escapeHtml(nom)}</div>
-            <div class="client-suggest-sub">${escapeHtml(baseDetail || m.labo || '')}</div>
-          </div>`;
-      }).join('');
-      box.classList.add('open');
-    }, 80);
-  }
-
-  function selectClientSuggestion(nom, detail) {
-    document.getElementById('clientProduct').value = nom;
-    clientSelectedDetail = detail;
-    const box = document.getElementById('clientSuggestList');
-    box.classList.remove('open');
-    box.innerHTML = '';
-    document.getElementById('clientQty').focus();
-  }
-
-  function findTodayPending(nom, detail) {
-    const n = (nom || '').trim().toLowerCase();
-    const d = cleanDetail(detail).toLowerCase();
-    const todayKey = getDayKey(new Date().toISOString());
-    return allManquants.find(x =>
-      !isArchived(x) && !isChecked(x) && !isClientOrder(x) &&
-      getDayKey(x.cree_le) === todayKey &&
-      (x.nom_produit || '').trim().toLowerCase() === n &&
-      cleanDetail(x.detail).toLowerCase() === d
-    );
-  }
-
-  async function bumpExistingQty(id, addQty = 1) {
-    const item = allManquants.find(x => x.id === id);
-    if (!item) return;
-    const newQty = (item.quantite || 1) + addQty;
-    const { error } = await db.from('manquants').update({ quantite: newQty }).eq('id', id);
-    if (error) return toast('Erreur : ' + error.message);
-    toast(`${item.nom_produit} → x${newQty}`);
-    clearSearch(true);
-  }
-
-  function addQtyChip(key, delta) {
-    const el = document.getElementById('qty-' + key);
-    if (!el) return;
-    el.value = Math.max(1, (parseInt(el.value, 10) || 1) + delta);
-  }
-
   async function searchMedicaments() {
     const q = document.getElementById('searchInput').value.trim();
+    const seq = ++searchSeq;
     if (q.length < 2) {
       lastResults = [];
+      lastTotalMatches = 0;
+      lastSearchQuery = '';
       document.getElementById('resultsList').innerHTML = searchTab === 'para'
-        ? '<div class="empty">Tapez au moins 2 lettres pour chercher un produit de parapharmacie.</div>'
+        ? '<div class="empty">Tapez au moins 2 lettres pour chercher en parapharmacie.</div>'
         : '<div class="empty">Tapez au moins 2 lettres pour chercher un médicament.</div>';
       renderRecents();
       return;
     }
+
     document.getElementById('recentsWrap').style.display = 'none';
-    const { results, hasExact } = await smartSearch(q, searchTab);
+    const { results, hasExact, total } = await smartSearch(q, searchTab);
+    if (seq !== searchSeq) return; // Ignore les réponses arrivées en retard
+
     lastResults = results;
-    renderSearchResults(lastResults, q, hasExact);
+    lastTotalMatches = total || results.length;
+    lastSearchQuery = q;
+    lastHasExact = hasExact;
+    activeResultIndex = -1;
+    renderSearchResults();
   }
 
-  function applySuggestion(name) {
+  function showMoreSearchResults() {
+    visibleResultLimit += MORE_RESULTS_STEP;
+    renderSearchResults();
+  }
+
+  function applySuggestionByIdx(idx) {
+    const name = currentSuggestions[idx];
+    if (!name) return;
     document.getElementById('searchInput').value = name;
+    document.getElementById('clearSearchBtn').style.display = 'flex';
+    visibleResultLimit = INITIAL_VISIBLE_RESULTS;
     searchMedicaments();
   }
 
   function toggleSearchUrgent(key, btn) {
     urgentFlags[key] = !urgentFlags[key];
     btn.classList.toggle('active', urgentFlags[key]);
+  }
+
+  function addSearchResultByIndex(idx) {
+    const m = lastResults[idx];
+    if (!m) return;
+    const { nom, detail, key } = buildCatalogItemData(m, searchTab === 'para');
+    quickAdd(nom, detail, key);
+  }
+
+  function addManualResult() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (!q) return;
+    const mDetail = searchTab === 'para' ? PARA_TAG : MED_OVERRIDE_TAG;
+    quickAdd(q, mDetail, 'manual');
+  }
+
+  function renderSearchResults() {
+    const list = document.getElementById('resultsList');
+    const q = lastSearchQuery;
+    const isParaTab = searchTab === 'para';
+    const slice = lastResults.slice(0, visibleResultLimit);
+    let html = '<div class="results-box">';
+
+    if (lastResults.length > 0) {
+      const remaining = lastResults.length - slice.length;
+      const countText = lastTotalMatches > lastResults.length
+        ? `${slice.length} affichés sur ${lastTotalMatches}+`
+        : `${slice.length} / ${lastResults.length} résultat${lastResults.length > 1 ? 's' : ''}`;
+      html += `<div class="results-meta"><span>${countText}</span><span>${isParaTab ? 'Parapharmacie' : 'Médicaments'}</span></div>`;
+
+      if (!lastHasExact) {
+        currentSuggestions = Array.from(new Set(lastResults.slice(0, 4).map(m => m.nom || m.dci))).filter(Boolean);
+        if (currentSuggestions.length > 0) {
+          html += `
+            <div class="suggest-banner">
+              <span>Proches :</span>
+              ${currentSuggestions.map((n, i) => `<button class="suggest-chip" onclick="applySuggestionByIdx(${i})">${escapeHtml(n)}</button>`).join('')}
+            </div>`;
+        }
+      } else {
+        currentSuggestions = [];
+      }
+
+      html += slice.map((m, idx) => {
+        const { nom, baseDetail, detail, key } = buildCatalogItemData(m, isParaTab);
+        const isUrg = !!urgentFlags[key];
+        const existing = findTodayPending(nom, detail);
+
+        // Sous-ligne courte et sans doublon (affiche la DCI seulement si différente du nom)
+        let metaText = '';
+        if (isParaTab) {
+          metaText = baseDetail || m.labo || '';
+        } else {
+          const sameDci = normalizeText(m.dci) === normalizeText(nom);
+          const parts = [];
+          if (baseDetail) parts.push(baseDetail);
+          if (m.dci && !sameDci) parts.push(m.dci);
+          metaText = parts.join(' · ');
+        }
+
+        const alreadyChip = existing
+          ? `<button class="already-chip" onclick="bumpExistingQty(${existing.id}, 1)" title="Déjà dans la liste — cliquer pour +1">Déjà ×${existing.quantite} +1</button>`
+          : '';
+
+        return `
+          <div class="sr-row ${isParaTab ? 'para-row' : ''} ${idx === activeResultIndex ? 'kb-active' : ''}" data-idx="${idx}">
+            <div class="sr-info">
+              <div class="sr-top">
+                <span class="sr-name" title="${escapeHtml(nom)}">${escapeHtml(nom)}</span>
+                ${alreadyChip}
+              </div>
+              ${metaText ? `<div class="sr-meta" title="${escapeHtml(metaText)}">${escapeHtml(metaText)}</div>` : ''}
+            </div>
+            <div class="sr-controls">
+              <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="sr-qty" aria-label="Quantité" onkeydown="if(event.key==='Enter'){event.preventDefault();addSearchResultByIndex(${idx});}">
+              <button class="sr-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Urgent" aria-label="Urgent">!</button>
+              <button class="sr-add ${isParaTab ? 'para' : ''}" onclick="addSearchResultByIndex(${idx})" title="Ajouter" aria-label="Ajouter">+</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (remaining > 0) {
+        html += `<button class="sr-more-btn" onclick="showMoreSearchResults()">Voir plus (${remaining} autre${remaining > 1 ? 's' : ''})</button>`;
+      }
+    } else {
+      html += `<div class="empty" style="border:none;">Aucun résultat pour « ${escapeHtml(q)} ».</div>`;
+    }
+
+    // Ligne compacte "Hors liste"
+    const mKey = 'manual';
+    const mUrg = !!urgentFlags[mKey];
+    html += `
+      <div class="sr-manual-row ${isParaTab ? 'para' : ''}">
+        <div class="sr-manual-top">
+          <div class="sr-info">
+            <div class="sr-name">+ Hors liste : « ${escapeHtml(q)} »</div>
+            <label class="memo-label">
+              <input type="checkbox" id="memoManual"> Mémoriser dans la recherche
+            </label>
+          </div>
+          <div class="sr-controls">
+            <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="sr-qty" aria-label="Quantité" onkeydown="if(event.key==='Enter'){event.preventDefault();addManualResult();}">
+            <button class="sr-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
+            <button class="sr-add ${isParaTab ? 'para' : ''}" onclick="addManualResult()" title="Ajouter hors liste">+</button>
+          </div>
+        </div>
+      </div>`;
+
+    html += '</div>';
+    list.innerHTML = html;
+  }
+
+  /* ========== SUGGESTIONS COMMANDE CLIENT ========== */
+  function onClientProductInput() {
+    clientSelectedDetail = '';
+    const q = document.getElementById('clientProduct').value.trim();
+    const box = document.getElementById('clientSuggestList');
+    if (q.length < 2) {
+      box.classList.remove('open');
+      box.innerHTML = '';
+      currentClientSuggestions = [];
+      return;
+    }
+    clearTimeout(clientSearchTimer);
+    clientSearchTimer = setTimeout(async () => {
+      const seq = ++clientSearchSeq;
+      const { results } = await smartSearch(q, 'all');
+      if (seq !== clientSearchSeq) return;
+      if (results.length === 0) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+        currentClientSuggestions = [];
+        return;
+      }
+      currentClientSuggestions = results.slice(0, 10).map(m => {
+        const nom = m.nom || m.dci || '';
+        const isPara = m._para || String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
+        const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+        const detail = (isPara ? `${baseDetail} ${PARA_TAG}` : baseDetail).trim();
+        return { nom, baseDetail, detail, isPara, labo: m.labo || '' };
+      });
+      box.innerHTML = currentClientSuggestions.map((item, idx) => {
+        const badge = item.isPara ? '<span class="badge badge-para">PARA</span>' : '';
+        return `
+          <div class="client-suggest-item" onclick="selectClientSuggestion(${idx})">
+            <div class="client-suggest-title">${badge}${escapeHtml(item.nom)}</div>
+            <div class="client-suggest-sub">${escapeHtml(item.baseDetail || item.labo)}</div>
+          </div>`;
+      }).join('');
+      box.classList.add('open');
+    }, 60);
+  }
+
+  function selectClientSuggestion(idx) {
+    const item = currentClientSuggestions[idx];
+    if (!item) return;
+    document.getElementById('clientProduct').value = item.nom;
+    clientSelectedDetail = item.detail;
+    const box = document.getElementById('clientSuggestList');
+    box.classList.remove('open');
+    box.innerHTML = '';
+    document.getElementById('clientQty').focus();
   }
 
   function toggleClientUrgent() {
@@ -1767,106 +2885,62 @@
     const extraDetail = clientSelectedDetail ? ` ${clientSelectedDetail}` : (looksLikeParaText(produit) ? ` ${PARA_TAG}` : '');
     const detail = `Commande spéciale client${extraDetail}`.trim();
 
-    const { error } = await db.from('manquants').insert([{
+    const { data, error } = await db.from('manquants').insert([{
       nom_produit: produit, detail, quantite: qty, urgent: clientUrgent,
       grossiste: '', note, statut: 'a_commander', ajoute_par: par
-    }]);
+    }]).select();
 
     if (error) return toast('Erreur : ' + error.message);
+    if (data && data[0]) {
+      upsertLocalItem(data[0]);
+    } else {
+      loadOrders();
+    }
     toast(`Commande client ajoutée (${nomClient || telClient})`);
     document.getElementById('clientName').value = '';
     document.getElementById('clientPhone').value = '';
     document.getElementById('clientProduct').value = '';
     document.getElementById('clientQty').value = 1;
-    document.getElementById('clientSuggestList').classList.remove('open');
     clientSelectedDetail = '';
     clientUrgent = false;
     document.getElementById('clientUrgBtn').classList.remove('active');
-    toggleClientBox(false);
+    closeClientSheet();
   }
 
-  function renderSearchResults(data, q, hasExact) {
-    const list = document.getElementById('resultsList');
-    const isParaTab = searchTab === 'para';
-    let html = '';
+  /* ========== RÉCENTS & AJOUTS ========== */
+  function findTodayPending(nom, detail) {
+    const n = (nom || '').trim().toLowerCase();
+    const d = cleanDetail(detail).toLowerCase();
+    const todayKey = getDayKey(new Date().toISOString());
+    return allManquants.find(x =>
+      !isArchived(x) && !isChecked(x) && !isClientOrder(x) &&
+      getDayKey(x.cree_le) === todayKey &&
+      (x.nom_produit || '').trim().toLowerCase() === n &&
+      cleanDetail(x.detail).toLowerCase() === d
+    );
+  }
 
-    if (data && data.length > 0 && !hasExact) {
-      const names = Array.from(new Set(data.slice(0, 4).map(m => m.nom || m.dci))).filter(Boolean);
-      html += `
-        <div class="suggest-banner">
-          <span>Voulez-vous dire :</span>
-          ${names.map(n => `<button class="suggest-chip" onclick='applySuggestion(${JSON.stringify(n)})'>${escapeHtml(n)}</button>`).join('')}
-        </div>`;
+  function upsertLocalItem(row) {
+    if (!row || row.id == null) return;
+    const idx = allManquants.findIndex(x => x.id === row.id);
+    if (idx >= 0) allManquants[idx] = row;
+    else allManquants.unshift(row);
+    refreshUI();
+  }
+
+  async function bumpExistingQty(id, addQty = 1) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const newQty = (item.quantite || 1) + addQty;
+    item.quantite = newQty;
+    refreshUI();
+    const { error } = await db.from('manquants').update({ quantite: newQty }).eq('id', id);
+    if (error) {
+      loadOrders();
+      return toast('Erreur : ' + error.message);
     }
-
-    if (data && data.length > 0) {
-      html += data.map(m => {
-        const nom = m.nom || m.dci;
-        const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
-        const detail = isParaTab ? `${baseDetail} ${PARA_TAG}`.trim() : baseDetail;
-        const catBadge = isParaTab ? '<span class="badge badge-para">PARA</span>' : '';
-        const key = 'db-' + m.id;
-        const isUrg = !!urgentFlags[key];
-        const subText = isParaTab
-          ? (baseDetail || escapeHtml(m.labo || ''))
-          : `${escapeHtml(m.dci)}${baseDetail ? ` · ${escapeHtml(baseDetail)}` : ''}`;
-        const existing = findTodayPending(nom, detail);
-        const alreadyBar = existing
-          ? `<div class="already-bar">
-              <span>⚠️ Déjà dans la liste aujourd'hui (x${existing.quantite})</span>
-              <button class="already-btn" onclick="bumpExistingQty(${existing.id}, 1)">Augmenter (+1)</button>
-            </div>`
-          : '';
-        return `
-          <div class="row-item search-card ${isParaTab ? 'para-row-item' : ''}">
-            <div class="search-card-top">
-              <div class="row-main">
-                <div class="row-title">${catBadge}${escapeHtml(nom)}</div>
-                <div class="row-sub">${subText}</div>
-              </div>
-              <div class="row-actions">
-                <input type="number" inputmode="numeric" min="1" value="1" id="qty-${key}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, '${key}')">
-                <button class="btn-urg ${isUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${key}', this)" title="Urgent">!</button>
-                <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(nom)}, ${JSON.stringify(detail)}, "${key}")'>Ajouter</button>
-              </div>
-            </div>
-            <div class="quick-qty-bar">
-              <button class="q-chip" onclick="addQtyChip('${key}', 1)">+1</button>
-              <button class="q-chip" onclick="addQtyChip('${key}', 2)">+2</button>
-              <button class="q-chip" onclick="addQtyChip('${key}', 5)">+5</button>
-              <button class="q-chip" onclick="addQtyChip('${key}', 10)">+10</button>
-            </div>
-            ${alreadyBar}
-          </div>`;
-      }).join('');
-    } else {
-      html += `<div class="empty">${isParaTab
-        ? 'Aucun article de parapharmacie trouvé pour « ' + escapeHtml(q) + ' ».'
-        : 'Aucun médicament trouvé pour « ' + escapeHtml(q) + ' ».'}</div>`;
-    }
-
-    const mKey = 'manual';
-    const mUrg = !!urgentFlags[mKey];
-    const mDetail = isParaTab ? PARA_TAG : MED_OVERRIDE_TAG;
-    html += `
-      <div class="row-item search-card ${isParaTab ? 'manual-para' : 'manual'}">
-        <div class="search-card-top">
-          <div class="row-main">
-            <div class="row-title">${isParaTab ? '<span class="badge badge-para">PARA</span>' : ''}Ajouter « ${escapeHtml(q)} »</div>
-            <div class="row-sub">Hors liste (${isParaTab ? 'Parapharmacie' : 'Médicament'})</div>
-          </div>
-          <div class="row-actions">
-            <input type="number" inputmode="numeric" min="1" value="1" id="qty-${mKey}" class="qty-input" title="Quantité" onkeydown="if(event.key==='Enter') quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, '${mKey}')">
-            <button class="btn-urg ${mUrg ? 'active' : ''}" onclick="toggleSearchUrgent('${mKey}', this)" title="Urgent">!</button>
-            <button class="btn ${isParaTab ? 'btn-para' : 'btn-primary'}" onclick='quickAdd(${JSON.stringify(q)}, ${JSON.stringify(mDetail)}, "${mKey}")'>Ajouter</button>
-          </div>
-        </div>
-        <label class="memo-label">
-          <input type="checkbox" id="memoManual"> Mémoriser définitivement dans la recherche
-        </label>
-      </div>`;
-
-    list.innerHTML = html;
+    toast(`${item.nom_produit} → ×${newQty}`);
+    clearSearch(true);
   }
 
   function renderRecents() {
@@ -1877,10 +2951,10 @@
     if (q.length >= 2) { wrap.style.display = 'none'; return; }
 
     const isParaTab = searchTab === 'para';
-    labelEl.textContent = isParaTab ? 'Récents Parapharm (ajout rapide)' : 'Récents Médicaments (ajout rapide)';
+    labelEl.textContent = isParaTab ? 'Récents Parapharm' : 'Récents Médicaments';
 
     const seen = new Set();
-    const recents = [];
+    currentRecents = [];
     for (const item of allManquants) {
       if (isClientOrder(item)) continue;
       if (isParapharm(item) !== isParaTab) continue;
@@ -1888,20 +2962,23 @@
       const k = `${(item.nom_produit || '').trim().toLowerCase()}|${dClean.toLowerCase()}`;
       if (!k || seen.has(k)) continue;
       seen.add(k);
-      recents.push(item);
-      if (recents.length >= 8) break;
+      currentRecents.push(item);
+      if (currentRecents.length >= 8) break;
     }
 
-    if (recents.length === 0) { wrap.style.display = 'none'; return; }
+    if (currentRecents.length === 0) { wrap.style.display = 'none'; return; }
     wrap.style.display = 'block';
-    list.innerHTML = recents.map(r => {
+    list.innerHTML = currentRecents.map((r, idx) => {
       const shortDosage = cleanDetail(r.detail).split('·')[0].trim();
       const label = shortDosage ? `${r.nom_produit} (${shortDosage})` : r.nom_produit;
-      return `
-        <button class="chip-btn" onclick='insertOrMerge(${JSON.stringify(r.nom_produit)}, ${JSON.stringify(r.detail || "")}, 1, false, "")'>
-          + ${escapeHtml(label)}
-        </button>`;
+      return `<button class="chip-btn" onclick="addRecentByIdx(${idx})">+ ${escapeHtml(label)}</button>`;
     }).join('');
+  }
+
+  function addRecentByIdx(idx) {
+    const r = currentRecents[idx];
+    if (!r) return;
+    insertOrMerge(r.nom_produit, r.detail || '', 1, false, '');
   }
 
   async function quickAdd(nom, detail, key) {
@@ -1920,13 +2997,18 @@
         };
         const { data } = await db.from('medicaments').insert([newRow]).select();
         if (data && data[0]) {
+          rawCatalogRows.unshift(data[0]);
           catalogCache.unshift(...indexRows([data[0]]));
+          idbSet('catalog_v1', rawCatalogRows);
+          updateCatalogStatusUI(`${catalogCache.length} réf.`);
         }
       }
     }
 
     await insertOrMerge(nom, detail, qty, urgent, note);
     document.getElementById('quickNote').value = '';
+    updateNotePillState();
+    toggleQuickNote(false);
     clearSearch(true);
   }
 
@@ -1938,22 +3020,36 @@
       const newQty = (existing.quantite || 1) + qty;
       const newUrgent = existing.urgent || urgent;
       const newNote = note ? (existing.note ? `${existing.note} / ${note}` : note) : (existing.note || '');
+      existing.quantite = newQty;
+      existing.urgent = newUrgent;
+      existing.note = newNote;
+      refreshUI();
+
       const { error } = await db.from('manquants').update({
         quantite: newQty, urgent: newUrgent, note: newNote
       }).eq('id', existing.id);
-      if (error) return toast('Erreur : ' + error.message);
-      toast(`${nom} → x${newQty}`);
+      if (error) {
+        loadOrders();
+        return toast('Erreur : ' + error.message);
+      }
+      toast(`${nom} → ×${newQty}`);
     } else {
-      const { error } = await db.from('manquants').insert([{
+      const { data, error } = await db.from('manquants').insert([{
         nom_produit: nom, detail, quantite: qty, urgent,
         grossiste: '', note: note || '',
         statut: 'a_commander', ajoute_par: par
-      }]);
+      }]).select();
       if (error) return toast('Erreur : ' + error.message);
-      toast(`${nom} (x${qty}) ajouté`);
+      if (data && data[0]) {
+        upsertLocalItem(data[0]);
+      } else {
+        loadOrders();
+      }
+      toast(`${nom} (×${qty}) ajouté`);
     }
   }
 
+  /* ========== CHARGEMENT & SYNCHRONISATION ========== */
   async function loadOrders() {
     const { data, error } = await db
       .from('manquants')
@@ -1961,15 +3057,21 @@
       .order('cree_le', { ascending: false });
 
     const statusEl = document.getElementById('connStatus');
+    const statusText = document.getElementById('connStatusText');
     if (error) {
-      statusEl.textContent = 'Hors ligne';
+      statusText.textContent = 'Hors ligne';
       statusEl.classList.add('err');
       return;
     }
-    statusEl.textContent = 'En ligne';
+    statusText.textContent = 'En ligne';
     statusEl.classList.remove('err');
     allManquants = data || [];
     refreshUI();
+  }
+
+  async function manualSync() {
+    toast('Synchronisation...');
+    await loadOrders();
   }
 
   function refreshUI() {
@@ -1985,7 +3087,7 @@
     const heading = document.getElementById('ordersPanelHeading');
     if (viewingHistoryDay) {
       banner.classList.add('show');
-      document.getElementById('historyBannerText').textContent = `Historique du ${formatDayLabel(viewingHistoryDay)} (achats archivés inclus)`;
+      document.getElementById('historyBannerText').textContent = `Historique du ${formatDayLabel(viewingHistoryDay)}`;
       heading.textContent = 'Historique des achats';
     } else {
       banner.classList.remove('show');
@@ -1996,8 +3098,10 @@
     if (historyOpen) renderHistoryPanel();
     renderOrders();
     renderRecents();
+    if (lastSearchQuery.length >= 2) renderSearchResults();
   }
 
+  /* ========== FILTRES & HISTORIQUE ========== */
   function toggleDay(dayKey) {
     viewingHistoryDay = null;
     if (dayKey === '__all__') selectedDays.clear();
@@ -2032,17 +3136,21 @@
     return stats;
   }
 
-  // Seulement 4 boutons visibles : Médicaments, Parapharm, ! Urgents, Clients. Dates dans "Plus / Filtres ▾".
   function renderFilters() {
+    const activeItems = allManquants.filter(x => !isArchived(x));
+    const medCount = activeItems.filter(x => !isParapharm(x) && !isChecked(x)).length;
+    const paraCount = activeItems.filter(x => isParapharm(x) && !isChecked(x)).length;
+    const urgCount = activeItems.filter(x => x.urgent && !isChecked(x)).length;
+    const cliCount = activeItems.filter(x => isClientOrder(x) && !isChecked(x)).length;
+
     const main = document.getElementById('mainFilters');
     main.innerHTML = `
-      <button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Médicaments</button>
-      <button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Parapharm</button>
-      <button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents</button>
-      <button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients</button>
+      <button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Méd${medCount ? ` (${medCount})` : ''}</button>
+      <button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Para${paraCount ? ` (${paraCount})` : ''}</button>
+      <button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents${urgCount ? ` (${urgCount})` : ''}</button>
+      <button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients${cliCount ? ` (${cliCount})` : ''}</button>
     `;
 
-    const activeItems = allManquants.filter(x => !isArchived(x));
     const stats = getDayStats(false);
     const todayKey = getDayKey(new Date().toISOString());
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
@@ -2076,6 +3184,7 @@
     }).join('');
   }
 
+  /* ========== EXPORT CSV / WHATSAPP / IMPRESSION ========== */
   function exportHistoryCSV() {
     const rows = allManquants;
     if (!rows.length) return toast('Aucune donnée à exporter.');
@@ -2204,6 +3313,31 @@
     return lines.join('\n');
   }
 
+  async function copyTextSafely(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  /* ========== AFFICHAGE DES COMMANDES ========== */
   function renderClientNoteHtml(note, prodName) {
     if (!note) return '';
     let waLink = '';
@@ -2212,11 +3346,11 @@
       let digits = phoneMatch[1].replace(/\D/g, '');
       if (digits.startsWith('0')) digits = '213' + digits.slice(1);
       const msg = encodeURIComponent(`Bonjour, votre produit ${prodName} est disponible à la pharmacie HR.W.`);
-      waLink = `<a class="wa-client-btn" href="https://wa.me/${digits}?text=${msg}" target="_blank">💬 WhatsApp</a>`;
+      waLink = `<a class="wa-client-btn" href="https://wa.me/${digits}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 WhatsApp</a>`;
     }
     const safe = escapeHtml(note).replace(/(Tél:\s*)([0-9+\s.-]{6,})/i, (m, p1, phone) => {
       const clean = phone.replace(/\s+/g, '');
-      return `${p1}<a href="tel:${clean}">${phone}</a>`;
+      return `${p1}<a href="tel:${clean}" onclick="event.stopPropagation()">${phone}</a>`;
     });
     return `<span class="client-pill">👤 ${safe} ${waLink}</span>`;
   }
@@ -2237,7 +3371,7 @@
     const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
     const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
     const detailClean = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
-    const detailHtml = detailClean ? `<div class="row-sub">${escapeHtml(detailClean)}</div>` : '';
+    const detailHtml = detailClean ? `<div class="row-sub" title="${escapeHtml(detailClean)}">${escapeHtml(detailClean)}</div>` : '';
     const noteHtml = isCli
       ? renderClientNoteHtml(r.note, r.nom_produit)
       : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
@@ -2246,59 +3380,24 @@
       <div class="row-item ${cls}">
         <div class="row-left">
           ${archived
-            ? `<input type="checkbox" class="order-check" checked onchange="toggleArchived(${r.id}, this.checked)" title="Décocher pour remettre dans la liste active">`
+            ? `<input type="checkbox" class="order-check" checked onchange="toggleArchived(${r.id}, this.checked)" title="Remettre dans la liste active">`
             : `<input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">`
           }
-          <div class="row-main">
+          <div class="row-main" onclick="openEditModal(${r.id})">
             <div class="row-title">${archBadge}${cliBadge}${urgBadge}${escapeHtml(r.nom_produit)}</div>
             ${detailHtml}
             ${noteHtml}
           </div>
         </div>
         <div class="row-actions">
-          <button class="btn-cat ${isPara ? 'para' : ''}" onclick="toggleCategory(${r.id})" title="Basculer Médicament / Parapharmacie">${isPara ? 'Para' : 'Méd'}</button>
+          <button class="btn-cat desktop-only-action ${isPara ? 'para' : ''}" onclick="toggleCategory(${r.id})" title="Basculer Médicament / Parapharmacie">${isPara ? 'Para' : 'Méd'}</button>
           <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
           <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
-          <button class="btn-edit" onclick="openEditModal(${r.id})" title="Modifier">✏️</button>
-          <button class="btn-del" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
+          <button class="btn-edit desktop-only-action" onclick="openEditModal(${r.id})" title="Modifier">✏️</button>
+          <button class="btn-del desktop-only-action" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
+          <button class="btn-dots" onclick="openEditModal(${r.id})" title="Plus d'options" aria-label="Options">⋯</button>
         </div>
       </div>`;
-  }
-
-  function openEditModal(id) {
-    const item = allManquants.find(x => x.id === id);
-    if (!item) return;
-    document.getElementById('editId').value = item.id;
-    document.getElementById('editNom').value = item.nom_produit || '';
-    document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
-    document.getElementById('editNote').value = item.note || '';
-    document.getElementById('editModal').classList.add('open');
-  }
-
-  function closeEditModal() {
-    document.getElementById('editModal').classList.remove('open');
-  }
-
-  async function saveEditModal() {
-    const id = parseInt(document.getElementById('editId').value, 10);
-    const item = allManquants.find(x => x.id === id);
-    if (!item) return;
-    const newNom = document.getElementById('editNom').value.trim();
-    const newDetailBase = document.getElementById('editDetail').value.trim();
-    const newNote = document.getElementById('editNote').value.trim();
-    if (!newNom) return toast('Le nom ne peut pas être vide.');
-
-    const prefix = isClientOrder(item) ? 'Commande spéciale client ' : '';
-    const tag = isParapharm(item) ? ` ${PARA_TAG}` : (String(item.detail || '').includes(MED_OVERRIDE_TAG) ? ` ${MED_OVERRIDE_TAG}` : '');
-    const finalDetail = `${prefix}${newDetailBase}${tag}`.trim();
-
-    const { error } = await db.from('manquants').update({
-      nom_produit: newNom, detail: finalDetail, note: newNote
-    }).eq('id', id);
-
-    if (error) return toast('Erreur : ' + error.message);
-    closeEditModal();
-    toast('Ligne modifiée');
   }
 
   function sortItems(items) {
@@ -2317,10 +3416,9 @@
 
     const hasChecked = !viewingHistoryDay && rows.some(isChecked);
     document.getElementById('ddClearChecked').style.display = hasChecked ? 'flex' : 'none';
-    document.getElementById('printArea').innerHTML = buildPrintHtml();
 
     if (rows.length === 0) {
-      listEl.innerHTML = `<div class="empty">Aucun produit dans cette liste.</div>`;
+      listEl.innerHTML = '<div class="empty">Aucun produit dans cette liste.</div>';
       return;
     }
 
@@ -2357,6 +3455,70 @@
     listEl.innerHTML = html;
   }
 
+  /* ========== ÉDITION / SUPPRESSION / ACTIONS ========== */
+  function openEditModal(id) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    document.getElementById('editId').value = item.id;
+    document.getElementById('editNom').value = item.nom_produit || '';
+    document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
+    document.getElementById('editNote').value = item.note || '';
+    const isPara = isParapharm(item);
+    document.getElementById('editCatToggleBtn').textContent = isPara ? '💊 Passer en Médicament' : '🧴 Passer en Parapharm';
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').classList.remove('open');
+  }
+
+  async function toggleCategoryFromModal() {
+    const id = parseInt(document.getElementById('editId').value, 10);
+    await toggleCategory(id);
+    const item = allManquants.find(x => x.id === id);
+    if (item) {
+      document.getElementById('editCatToggleBtn').textContent = isParapharm(item)
+        ? '💊 Passer en Médicament'
+        : '🧴 Passer en Parapharm';
+    }
+  }
+
+  async function deleteFromModal() {
+    const id = parseInt(document.getElementById('editId').value, 10);
+    closeEditModal();
+    await deleteItem(id);
+  }
+
+  async function saveEditModal() {
+    const id = parseInt(document.getElementById('editId').value, 10);
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const newNom = document.getElementById('editNom').value.trim();
+    const newDetailBase = document.getElementById('editDetail').value.trim();
+    const newNote = document.getElementById('editNote').value.trim();
+    if (!newNom) return toast('Le nom ne peut pas être vide.');
+
+    const prefix = isClientOrder(item) ? 'Commande spéciale client ' : '';
+    const tag = isParapharm(item) ? ` ${PARA_TAG}` : (String(item.detail || '').includes(MED_OVERRIDE_TAG) ? ` ${MED_OVERRIDE_TAG}` : '');
+    const finalDetail = `${prefix}${newDetailBase}${tag}`.trim();
+
+    item.nom_produit = newNom;
+    item.detail = finalDetail;
+    item.note = newNote;
+    closeEditModal();
+    refreshUI();
+
+    const { error } = await db.from('manquants').update({
+      nom_produit: newNom, detail: finalDetail, note: newNote
+    }).eq('id', id);
+
+    if (error) {
+      loadOrders();
+      return toast('Erreur : ' + error.message);
+    }
+    toast('Ligne modifiée');
+  }
+
   async function toggleCategory(id) {
     const item = allManquants.find(x => x.id === id);
     if (!item) return;
@@ -2384,15 +3546,28 @@
   async function changeQty(id, rawVal, inputEl) {
     const newQty = Math.max(1, parseInt(rawVal, 10) || 1);
     if (inputEl) inputEl.value = newQty;
+    const item = allManquants.find(x => x.id === id);
+    if (item) item.quantite = newQty;
     const { error } = await db.from('manquants').update({ quantite: newQty }).eq('id', id);
-    if (error) toast('Erreur : ' + error.message);
+    if (error) {
+      loadOrders();
+      toast('Erreur : ' + error.message);
+    }
   }
 
   async function updateField(id, field, value) {
+    const item = allManquants.find(x => x.id === id);
+    if (item) {
+      item[field] = value;
+      refreshUI();
+    }
     const payload = {};
     payload[field] = value;
     const { error } = await db.from('manquants').update(payload).eq('id', id);
-    if (error) toast('Erreur : ' + error.message);
+    if (error) {
+      loadOrders();
+      toast('Erreur : ' + error.message);
+    }
   }
 
   async function deleteItem(id) {
@@ -2403,7 +3578,11 @@
     refreshUI();
     toast(`${item.nom_produit} supprimé`, true, 4500);
     const { error } = await db.from('manquants').delete().eq('id', id);
-    if (error) { allManquants.unshift(lastDeletedItem); refreshUI(); toast('Erreur : ' + error.message); }
+    if (error) {
+      allManquants.unshift(lastDeletedItem);
+      refreshUI();
+      toast('Erreur : ' + error.message);
+    }
   }
 
   async function undoLastDelete() {
@@ -2411,8 +3590,10 @@
     const restore = { ...lastDeletedItem };
     lastDeletedItem = null;
     const { id, ...fields } = restore;
-    const { error } = await db.from('manquants').insert([fields]);
+    const { data, error } = await db.from('manquants').insert([fields]).select();
     if (error) return toast('Impossible d’annuler : ' + error.message);
+    if (data && data[0]) upsertLocalItem(data[0]);
+    else loadOrders();
     toast(`${restore.nom_produit} restauré`);
   }
 
@@ -2430,15 +3611,21 @@
     if (viewingHistoryDay) return;
     const ids = list.map(x => x.id);
     if (!confirm(`Cocher ces ${ids.length} produit(s) comme déjà commandés ?`)) return;
+    allManquants.forEach(x => { if (ids.includes(x.id)) x.statut = 'commande'; });
+    refreshUI();
     const { error } = await db.from('manquants').update({ statut: 'commande' }).in('id', ids);
-    if (error) return toast('Erreur : ' + error.message);
+    if (error) {
+      loadOrders();
+      return toast('Erreur : ' + error.message);
+    }
     toast(`${ids.length} produit(s) cochés`);
   }
 
   async function copyWhatsApp() {
     const list = getToOrderForExport();
     if (list.length === 0) return toast('Rien à commander.');
-    await navigator.clipboard.writeText(buildWhatsAppText());
+    const ok = await copyTextSafely(buildWhatsAppText());
+    if (!ok) return toast('Impossible de copier automatiquement.');
     toast('Copié pour WhatsApp !');
     setTimeout(() => askMarkExportedChecked(list), 300);
   }
@@ -2451,9 +3638,24 @@
     setTimeout(() => askMarkExportedChecked(list), 400);
   }
 
+  /* ========== TEMPS RÉEL + RE-SYNCHRO AUTOMATIQUE AU RÉVEIL MOBILE ========== */
   db.channel('manquants-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'manquants' }, () => loadOrders())
     .subscribe();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') loadOrders();
+  });
+
+  window.addEventListener('online', () => {
+    loadOrders();
+    toast('Connexion rétablie');
+  });
+
+  window.addEventListener('offline', () => {
+    document.getElementById('connStatusText').textContent = 'Hors ligne';
+    document.getElementById('connStatus').classList.add('err');
+  });
 
   loadOrders();
   refreshCatalogCache(false);
