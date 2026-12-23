@@ -2511,7 +2511,7 @@
   <div class="sheet-card">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3>🔑 Clé API Gemini (Photo)</h3>
+      <h3>🔑 Clé API Gemini (Photo & Voix)</h3>
       <button class="sheet-close" onclick="closeApiKeySheet()" aria-label="Fermer">×</button>
     </div>
     <div class="api-steps">
@@ -4475,15 +4475,30 @@
     setTimeout(() => askMarkExportedChecked(list), 400);
   }
 
-  /* ========== RECHERCHE VOCALE (MICROPHONE TÉLÉPHONE — FIX iOS SAFARI MULTI-USAGE) ========== */
+  /* ========== RECHERCHE VOCALE (GEMINI AUDIO SUR iPHONE + WEB SPEECH FALLBACK) ========== */
   let voiceRecognition = null;
   let isVoiceListening = false;
   let voiceStartWatchdog = null;
   let voiceMaxTimer = null;
 
+  // État pour l'enregistrement audio MediaRecorder (100% fiable sur iOS Safari & PWA)
+  let mediaRecorder = null;
+  let mediaStream = null;
+  let audioChunks = [];
+  let silenceAudioCtx = null;
+  let silenceRaf = null;
+  let isMediaRecording = false;
+  let cancelMediaTranscription = false;
+
+  function isIOSDevice() {
+    return /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
   function cleanSpokenPharmacyText(text) {
     return String(text || '')
       .trim()
+      .replace(/^["'«»\s]+|["'«»\s]+$/g, '')
       .replace(/\b(\d+)\s*grammes?\b/gi, '$1g')
       .replace(/\b(\d+)\s*milligrammes?\b/gi, '$1mg')
       .replace(/\b(\d+)\s*microgrammes?\b/gi, '$1mcg')
@@ -4491,22 +4506,69 @@
       .trim();
   }
 
-  function cleanupVoiceInstance(doAbort = false) {
+  function applyVoiceSearchResult(rawText) {
+    const cleaned = cleanSpokenPharmacyText(rawText);
+    if (!cleaned) {
+      toast('Aucune voix comprise, réessayez.');
+      return;
+    }
+    const inp = document.getElementById('searchInput');
+    inp.value = cleaned;
+    document.getElementById('clearSearchBtn').style.display = 'flex';
+    if (cleaned.length >= 2) {
+      if (window.innerWidth <= 820) enterMobileSearchMode();
+      searchMedicaments();
+    }
+  }
+
+  function setVoiceButtonActive(active) {
+    const btn = document.getElementById('voiceBtn');
+    if (btn) btn.classList.toggle('listening', !!active);
+  }
+
+  function releaseMediaResources() {
+    clearTimeout(voiceMaxTimer);
+    voiceMaxTimer = null;
+    if (silenceRaf) {
+      cancelAnimationFrame(silenceRaf);
+      silenceRaf = null;
+    }
+    if (silenceAudioCtx) {
+      try { silenceAudioCtx.close(); } catch {}
+      silenceAudioCtx = null;
+    }
+    if (mediaStream) {
+      try { mediaStream.getTracks().forEach(t => t.stop()); } catch {}
+      mediaStream = null;
+    }
+    mediaRecorder = null;
+    isMediaRecording = false;
+    isVoiceListening = false;
+    setVoiceButtonActive(false);
+  }
+
+  function stopMediaRecording(cancel = false) {
+    cancelMediaTranscription = cancel;
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      try { mediaRecorder.stop(); } catch { releaseMediaResources(); }
+    } else {
+      releaseMediaResources();
+    }
+  }
+
+  function cleanupWebSpeech(doAbort = false) {
     clearTimeout(voiceStartWatchdog);
     clearTimeout(voiceMaxTimer);
     voiceStartWatchdog = null;
     voiceMaxTimer = null;
     isVoiceListening = false;
-    const btn = document.getElementById('voiceBtn');
-    if (btn) btn.classList.remove('listening');
+    setVoiceButtonActive(false);
 
     if (voiceRecognition) {
       const rec = voiceRecognition;
       voiceRecognition = null;
       rec.onstart = null;
       rec.onresult = null;
-      rec.onspeechend = null;
-      rec.onaudioend = null;
       rec.onerror = null;
       rec.onend = null;
       try {
@@ -4517,58 +4579,204 @@
   }
 
   function stopVoiceSearch() {
-    cleanupVoiceInstance(true);
+    if (isMediaRecording || mediaRecorder) stopMediaRecording(true);
+    if (voiceRecognition || isVoiceListening) cleanupWebSpeech(true);
   }
 
-  function startVoiceSession(retryAttempt = 0) {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      toast('Dictée vocale non supportée par ce navigateur.');
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Lecture audio impossible.'));
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        resolve(res.split(',')[1] || '');
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function callGeminiAudioTranscription(base64Audio, mimeType, apiKey) {
+    const cleanMime = (mimeType || 'audio/mp4').split(';')[0].trim();
+    const prompt = [
+      'Tu es un assistant pharmacien en Algérie.',
+      'Transcris uniquement le nom du médicament ou produit de parapharmacie et son dosage prononcé dans cet audio (français ou algérien).',
+      'Exemples de sorties attendues : "Doliprane 1000mg", "Amoclan 1g", "Exforge 10 160", "Athyrozol 5mg", "Pampers".',
+      'Réponds UNIQUEMENT par le nom et dosage, sans aucune phrase ni ponctuation.',
+      'Si aucun mot n est audible, réponds une chaîne vide.'
+    ].join(' ');
+
+    const body = {
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: cleanMime, data: base64Audio } }
+        ]
+      }],
+      generationConfig: { temperature: 0 }
+    };
+
+    let lastErr = 'Erreur Gemini audio.';
+    for (const model of GEMINI_MODELS) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (res.status === 404 || res.status === 429) {
+        try { lastErr = (await res.json())?.error?.message || `HTTP ${res.status}`; } catch {}
+        continue;
+      }
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try { msg = (await res.json())?.error?.message || msg; } catch {}
+        throw new Error(msg);
+      }
+      const json = await res.json();
+      return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+    throw new Error(lastErr);
+  }
+
+  async function startGeminiAudioVoice() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      startWebSpeechVoice();
       return;
     }
 
-    // Libère proprement toute session précédente (indispensable sur iOS Safari pour la 2e recherche)
-    cleanupVoiceInstance(true);
+    const apiKey = getGeminiKey();
+    cancelMediaTranscription = false;
+    isVoiceListening = true;
+    isMediaRecording = true;
+    setVoiceButtonActive(true);
 
-    // Sur iPhone, fermer le clavier avant le micro évite que iOS bloque la 2e capture audio
-    const searchInp = document.getElementById('searchInput');
-    if (searchInp && document.activeElement === searchInp) {
-      searchInp.blur();
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeCandidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+      const chosenMime = mimeCandidates.find(m => {
+        try { return MediaRecorder.isTypeSupported(m); } catch { return false; }
+      }) || '';
+
+      audioChunks = [];
+      const rec = chosenMime ? new MediaRecorder(mediaStream, { mimeType: chosenMime }) : new MediaRecorder(mediaStream);
+      mediaRecorder = rec;
+
+      rec.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      rec.onstop = async () => {
+        const chunks = audioChunks.slice();
+        const mime = rec.mimeType || chosenMime || 'audio/mp4';
+        const cancelled = cancelMediaTranscription;
+        releaseMediaResources();
+
+        if (cancelled || chunks.length === 0) return;
+        const blob = new Blob(chunks, { type: mime });
+        if (blob.size < 800) {
+          toast('Aucune voix détectée, réessayez.');
+          return;
+        }
+
+        toast('⏳ Analyse vocale...');
+        try {
+          const b64 = await blobToBase64(blob);
+          const text = await callGeminiAudioTranscription(b64, mime, apiKey);
+          applyVoiceSearchResult(text);
+        } catch (err) {
+          toast('Erreur vocale : ' + (err && err.message ? err.message : 'échec'));
+        }
+      };
+
+      // Détection automatique du silence après la parole (fermeture fluide sans 2e clic)
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          silenceAudioCtx = new AudioCtx();
+          if (silenceAudioCtx.state === 'suspended') silenceAudioCtx.resume().catch(() => {});
+          const src = silenceAudioCtx.createMediaStreamSource(mediaStream);
+          const analyser = silenceAudioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          src.connect(analyser);
+          const buf = new Uint8Array(analyser.fftSize);
+          let heardSpeech = false;
+          let silenceSince = 0;
+          const startedAt = Date.now();
+
+          const checkLevel = () => {
+            if (!isMediaRecording || !mediaRecorder || mediaRecorder.state !== 'recording') return;
+            analyser.getByteTimeDomainData(buf);
+            let sum = 0;
+            for (let i = 0; i < buf.length; i++) {
+              const v = (buf[i] - 128) / 128;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / buf.length);
+            const now = Date.now();
+            if (rms > 0.025) {
+              heardSpeech = true;
+              silenceSince = 0;
+            } else if (heardSpeech && now - startedAt > 900) {
+              if (!silenceSince) silenceSince = now;
+              else if (now - silenceSince > 1100) {
+                stopMediaRecording(false);
+                return;
+              }
+            }
+            silenceRaf = requestAnimationFrame(checkLevel);
+          };
+          silenceRaf = requestAnimationFrame(checkLevel);
+        }
+      } catch {}
+
+      rec.start();
+      toast('🎙 Parlez maintenant... (retapez 🎤 pour arrêter)');
+
+      // Arrêt max au bout de 6 secondes
+      voiceMaxTimer = setTimeout(() => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          stopMediaRecording(false);
+        }
+      }, 6000);
+    } catch (err) {
+      releaseMediaResources();
+      if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+        toast('Autorisez le micro dans Safari.');
+      } else {
+        toast('Micro indisponible : ' + (err && err.message ? err.message : 'erreur'));
+      }
+    }
+  }
+
+  function startWebSpeechVoice() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      toast('Dictée vocale non supportée. Ajoutez votre clé Gemini (🔑) pour activer le micro.');
+      return;
     }
 
-    const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
     let hasStarted = false;
-    let gotResult = false;
-
     try {
       const rec = new SpeechRec();
       voiceRecognition = rec;
       rec.lang = 'fr-FR';
-      // Sur iOS Safari, interimResults=false évite le blocage de la session audio après le 1er essai
-      rec.interimResults = !isIOS;
+      rec.interimResults = true;
       rec.continuous = false;
       rec.maxAlternatives = 1;
 
       isVoiceListening = true;
-      const btn = document.getElementById('voiceBtn');
-      if (btn) btn.classList.add('listening');
+      setVoiceButtonActive(true);
 
-      // Watchdog si iOS ne déclenche pas onstart
       voiceStartWatchdog = setTimeout(() => {
         if (!hasStarted && voiceRecognition === rec) {
-          cleanupVoiceInstance(true);
-          toast('Micro indisponible, réessayez.');
+          cleanupWebSpeech(true);
+          if (isIOSDevice()) {
+            toast('Bug micro Safari : ajoutez votre clé gratuite Gemini (🔑) pour un micro illimité !', false, 4200);
+          } else {
+            toast('Micro indisponible, réessayez.');
+          }
         }
-      }, 3000);
-
-      // Sécurité anti-blocage après 10s
-      voiceMaxTimer = setTimeout(() => {
-        if (voiceRecognition === rec) {
-          cleanupVoiceInstance(false);
-        }
-      }, 10000);
+      }, 2200);
 
       rec.onstart = () => {
         if (voiceRecognition !== rec) return;
@@ -4580,14 +4788,11 @@
       rec.onresult = (event) => {
         if (voiceRecognition !== rec) return;
         let transcript = '';
-        let isFinal = false;
         for (let i = 0; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
-          if (event.results[i].isFinal) isFinal = true;
         }
         const cleaned = cleanSpokenPharmacyText(transcript);
         if (!cleaned) return;
-        gotResult = true;
         const inp = document.getElementById('searchInput');
         inp.value = cleaned;
         document.getElementById('clearSearchBtn').style.display = 'flex';
@@ -4595,26 +4800,16 @@
           if (window.innerWidth <= 820) enterMobileSearchMode();
           searchMedicaments();
         }
-        if (isFinal || isIOS) {
-          cleanupVoiceInstance(false);
-        }
-      };
-
-      rec.onspeechend = () => {
-        if (voiceRecognition !== rec) return;
-        try { rec.stop(); } catch {}
       };
 
       rec.onerror = (event) => {
         if (voiceRecognition !== rec) return;
         const err = event.error;
-        cleanupVoiceInstance(true);
+        cleanupWebSpeech(false);
         if (err === 'not-allowed' || err === 'service-not-allowed') {
           toast('Autorisez le micro dans les réglages Safari.');
         } else if (err === 'no-speech') {
           toast('Aucune voix détectée, réessayez.');
-        } else if (err === 'audio-capture' && retryAttempt === 0) {
-          setTimeout(() => startVoiceSession(1), 220);
         } else if (err !== 'aborted') {
           toast('Erreur micro : ' + err);
         }
@@ -4622,27 +4817,38 @@
 
       rec.onend = () => {
         if (voiceRecognition === rec) {
-          cleanupVoiceInstance(false);
+          clearTimeout(voiceStartWatchdog);
+          clearTimeout(voiceMaxTimer);
+          isVoiceListening = false;
+          setVoiceButtonActive(false);
+          voiceRecognition = null;
         }
       };
 
       rec.start();
-    } catch (e) {
-      cleanupVoiceInstance(true);
-      if (retryAttempt === 0) {
-        setTimeout(() => startVoiceSession(1), 200);
-      } else {
-        toast('Impossible de démarrer le micro.');
-      }
+    } catch {
+      cleanupWebSpeech(true);
+      toast('Impossible de démarrer le micro.');
     }
   }
 
   function toggleVoiceSearch() {
-    if (isVoiceListening) {
-      cleanupVoiceInstance(true);
+    if (isMediaRecording) {
+      stopMediaRecording(false); // Arrête et transcrit ce qui vient d'être dit !
       return;
     }
-    startVoiceSession(0);
+    if (isVoiceListening) {
+      cleanupWebSpeech(true);
+      return;
+    }
+
+    // Sur iPhone/iPad (où Safari Web Speech bugue après la 1re utilisation),
+    // si la clé Gemini gratuite est configurée, on utilise MediaRecorder + Gemini Audio (100% fiable !)
+    if (isIOSDevice() && getGeminiKey()) {
+      startGeminiAudioVoice();
+    } else {
+      startWebSpeechVoice();
+    }
   }
 
   /* ========== PHOTO MÉDICAMENT (GEMINI VISION + CLÉ LOCALE) ========== */
