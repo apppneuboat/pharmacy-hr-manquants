@@ -4334,9 +4334,9 @@
   function formatAddedMetaShort(item) {
     const t = formatAddedTime(item && item.cree_le);
     const by = String((item && item.ajoute_par) || '').trim();
-    if (t && by) return `🕒 ${t} · 👤 ${by}`;
-    if (t) return `🕒 ${t}`;
-    if (by) return `👤 ${by}`;
+    if (t && by) return `${t} · ${by}`;
+    if (t) return t;
+    if (by) return by;
     return '';
   }
 
@@ -4345,9 +4345,9 @@
     const t = formatAddedTime(item && item.cree_le);
     const by = String((item && item.ajoute_par) || '').trim();
     const when = day && t ? `${day} à ${t}` : (day || t);
-    if (by && when) return `👤 Ajouté par ${by} · ${when}`;
-    if (by) return `👤 Ajouté par ${by}`;
-    if (when) return `🕒 Ajouté ${when}`;
+    if (by && when) return `Ajouté par ${by} · ${when}`;
+    if (by) return `Ajouté par ${by}`;
+    if (when) return `Ajouté ${when}`;
     return '';
   }
 
