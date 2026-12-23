@@ -2710,7 +2710,7 @@
     <div class="modal-field">
       <label>Clé API Google AI Studio</label>
       <div style="display:flex;gap:6px;">
-        <input type="password" id="geminiKeyInput" placeholder="AIza..." autocomplete="off" style="flex:1;" onkeydown="if(event.key==='Enter') saveGeminiKey()">
+        <input type="password" id="geminiKeyInput" placeholder="AQ... ou AIza..." autocomplete="off" style="flex:1;" onkeydown="if(event.key==='Enter') saveGeminiKey()">
         <button class="btn btn-outline" type="button" onclick="toggleGeminiKeyVisibility()" id="toggleKeyVisBtn" style="padding:0 10px;">👁</button>
       </div>
       <div class="api-key-status" id="apiKeyStatus"></div>
@@ -5314,6 +5314,24 @@
 
   async function callGeminiAudioTranscription(base64Audio, mimeType, apiKey) {
     const cleanMime = (mimeType || 'audio/mp4').split(';')[0].trim();
+
+    if (!apiKey && serverGeminiAvailable) {
+      const res = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-app-pin': APP_PIN
+        },
+        body: JSON.stringify({ action: 'audio', data: base64Audio, mimeType: cleanMime })
+      });
+      let json = null;
+      try { json = await res.json(); } catch {}
+      if (!res.ok) {
+        throw new Error((json && json.error) || `Erreur HTTP ${res.status}`);
+      }
+      return (json && json.text) || '';
+    }
+
     const prompt = [
       'Tu es un assistant pharmacien en Algérie.',
       'Transcris uniquement le nom du médicament ou produit de parapharmacie et son dosage prononcé dans cet audio (français ou algérien).',
@@ -5334,23 +5352,28 @@
 
     let lastErr = 'Erreur Gemini audio.';
     for (const model of GEMINI_MODELS) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      if (res.status === 404 || res.status === 429) {
-        try { lastErr = (await res.json())?.error?.message || `HTTP ${res.status}`; } catch {}
-        continue;
-      }
-      if (!res.ok) {
+      const k = encodeURIComponent(apiKey);
+      const endpoints = [
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`,
+        `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${model}:generateContent?key=${k}`
+      ];
+      for (let eIdx = 0; eIdx < endpoints.length; eIdx++) {
+        const res = await fetch(endpoints[eIdx], {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (res.ok) {
+          const json = await res.json();
+          return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
         let msg = `HTTP ${res.status}`;
         try { msg = (await res.json())?.error?.message || msg; } catch {}
+        lastErr = msg;
+        if ((res.status === 401 || res.status === 403 || (res.status === 400 && apiKey.startsWith('AQ.'))) && eIdx === 0) continue;
+        if (res.status === 404 || res.status === 429) break;
         throw new Error(msg);
       }
-      const json = await res.json();
-      return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     }
     throw new Error(lastErr);
   }
@@ -5561,14 +5584,14 @@
 
     // Sur iPhone/iPad (où Safari Web Speech bugue après la 1re utilisation),
     // si la clé Gemini gratuite est configurée, on utilise MediaRecorder + Gemini Audio (100% fiable !)
-    if (isIOSDevice() && getGeminiKey()) {
+    if (isIOSDevice() && hasGeminiAccess()) {
       startGeminiAudioVoice();
     } else {
       startWebSpeechVoice();
     }
   }
 
-  /* ========== PHOTO MÉDICAMENT (GEMINI VISION + CLÉ LOCALE) ========== */
+  /* ========== PHOTO MÉDICAMENT (GEMINI VISION + PROXY SERVEUR / CLÉ LOCALE) ========== */
   const GEMINI_KEY_STORAGE = 'phr_gemini_key';
   const GEMINI_MODELS = [
     'gemini-3.5-flash-lite',
@@ -5576,22 +5599,40 @@
     'gemini-2.5-flash-lite',
     'gemini-2.5-flash'
   ];
+  let serverGeminiAvailable = false;
 
   function getGeminiKey() {
     return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
   }
 
+  function hasGeminiAccess() {
+    return serverGeminiAvailable || getGeminiKey().length > 10;
+  }
+
+  async function checkServerGemini() {
+    try {
+      const res = await fetch('/api/gemini', { method: 'GET', cache: 'no-store' });
+      if (!res.ok) return;
+      const json = await res.json();
+      serverGeminiAvailable = Boolean(json && json.configured);
+      updateApiKeyUI();
+    } catch {
+      serverGeminiAvailable = false;
+    }
+  }
+
   function updateApiKeyUI() {
-    const hasKey = getGeminiKey().length > 10;
+    const localKey = getGeminiKey().length > 10;
+    const ready = localKey || serverGeminiAvailable;
     const photoBtn = document.getElementById('photoBtn');
-    if (photoBtn) photoBtn.classList.toggle('key-ready', hasKey);
+    if (photoBtn) photoBtn.classList.toggle('key-ready', ready);
     const ddState = document.getElementById('ddApiKeyState');
     if (ddState) {
-      ddState.textContent = hasKey ? 'Active ✓' : 'Non';
-      ddState.style.color = hasKey ? 'var(--accent)' : 'var(--muted)';
+      ddState.textContent = localKey ? 'Active ✓' : (serverGeminiAvailable ? 'Intégrée ✓' : 'Non');
+      ddState.style.color = ready ? 'var(--accent)' : 'var(--muted)';
     }
     const clearBtn = document.getElementById('btnClearGeminiKey');
-    if (clearBtn) clearBtn.style.display = hasKey ? 'inline-flex' : 'none';
+    if (clearBtn) clearBtn.style.display = localKey ? 'inline-flex' : 'none';
   }
 
   function openApiKeySheet() {
@@ -5602,10 +5643,15 @@
     input.value = existing;
     input.type = 'password';
     document.getElementById('toggleKeyVisBtn').textContent = '👁';
-    document.getElementById('apiKeyStatus').textContent = existing
-      ? 'Clé enregistrée localement sur ce téléphone.'
-      : '';
-    document.getElementById('apiKeyStatus').style.color = 'var(--accent)';
+    const statusEl = document.getElementById('apiKeyStatus');
+    if (existing) {
+      statusEl.textContent = 'Clé personnelle enregistrée sur ce téléphone.';
+    } else if (serverGeminiAvailable) {
+      statusEl.textContent = '✅ Clé pharmacie déjà intégrée et protégée sur le serveur (aucune clé à saisir).';
+    } else {
+      statusEl.textContent = '';
+    }
+    statusEl.style.color = 'var(--accent)';
     updateApiKeyUI();
     document.getElementById('apiKeySheet').classList.add('open');
     if (wasSearch) replaceOrPushNavState('search', 'sheet:apiKeySheet');
@@ -5633,7 +5679,7 @@
     const status = document.getElementById('apiKeyStatus');
     if (!val || val.length < 15) {
       status.style.color = 'var(--danger)';
-      status.textContent = 'Clé invalide (elle commence généralement par AIza...).';
+      status.textContent = 'Clé invalide (elle commence par AQ. ou AIza...).';
       return;
     }
     localStorage.setItem(GEMINI_KEY_STORAGE, val);
@@ -5647,11 +5693,11 @@
     document.getElementById('geminiKeyInput').value = '';
     updateApiKeyUI();
     closeApiKeySheet();
-    toast('Clé Gemini effacée de ce téléphone.');
+    toast(serverGeminiAvailable ? 'Clé locale effacée (clé serveur pharmacie active).' : 'Clé Gemini effacée de ce téléphone.');
   }
 
   function onPhotoButtonClick() {
-    if (!getGeminiKey()) {
+    if (!hasGeminiAccess()) {
       openApiKeySheet();
       return;
     }
@@ -5715,6 +5761,23 @@
   }
 
   async function callGeminiVision(base64Jpeg, apiKey) {
+    if (!apiKey && serverGeminiAvailable) {
+      const res = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-app-pin': APP_PIN
+        },
+        body: JSON.stringify({ action: 'vision', data: base64Jpeg })
+      });
+      let json = null;
+      try { json = await res.json(); } catch {}
+      if (!res.ok) {
+        throw new Error((json && json.error) || `Erreur HTTP ${res.status}`);
+      }
+      return Array.isArray(json && json.products) ? json.products : [];
+    }
+
     const prompt = [
       'Tu es un assistant pharmacien en Algérie.',
       'Identifie tous les médicaments ou produits de parapharmacie visibles sur cette photo (boîte, flacon, tube ou plaquette).',
@@ -5738,37 +5801,41 @@
 
     let lastErr = 'Erreur Gemini inconnue.';
     for (const model of GEMINI_MODELS) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
+      const k = encodeURIComponent(apiKey);
+      const endpoints = [
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`,
+        `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${model}:generateContent?key=${k}`
+      ];
+      for (let eIdx = 0; eIdx < endpoints.length; eIdx++) {
+        const res = await fetch(endpoints[eIdx], {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
 
-      if (res.status === 404 || res.status === 429) {
-        try {
-          const errJson = await res.json();
-          lastErr = errJson?.error?.message || `HTTP ${res.status}`;
-        } catch {
-          lastErr = `HTTP ${res.status}`;
+        if (res.ok) {
+          const json = await res.json();
+          const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          const parsed = JSON.parse(cleanedJson);
+          return Array.isArray(parsed.products) ? parsed.products : [];
         }
-        continue; // Essaye automatiquement le modèle gratuit suivant
-      }
 
-      if (!res.ok) {
         let msg = `Erreur HTTP ${res.status}`;
         try {
           const errJson = await res.json();
           if (errJson?.error?.message) msg = errJson.error.message;
         } catch {}
+        lastErr = msg;
+
+        if ((res.status === 401 || res.status === 403 || (res.status === 400 && apiKey.startsWith('AQ.'))) && eIdx === 0) {
+          continue;
+        }
+        if (res.status === 404 || res.status === 429) {
+          break;
+        }
         throw new Error(msg);
       }
-
-      const json = await res.json();
-      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-      const parsed = JSON.parse(cleanedJson);
-      return Array.isArray(parsed.products) ? parsed.products : [];
     }
 
     throw new Error(lastErr);
@@ -5779,7 +5846,7 @@
     if (!file) return;
 
     const apiKey = getGeminiKey();
-    if (!apiKey) {
+    if (!apiKey && !serverGeminiAvailable) {
       openApiKeySheet();
       return;
     }
@@ -5970,6 +6037,7 @@
   });
 
   updateApiKeyUI();
+  checkServerGemini();
   loadOrders();
   refreshCatalogCache(false);
 </script>
