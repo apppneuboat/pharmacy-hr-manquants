@@ -1975,6 +1975,31 @@
       border-radius: 11px;
     }
 
+    .row-added-meta {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.85;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .edit-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
     /* ========== HISTORIQUE : ONGLETS PAR JOUR / TOP MANQUANTS ========== */
     .history-tabs {
       display: inline-flex;
@@ -2447,6 +2472,7 @@
       <h3>Modifier le produit</h3>
       <button class="sheet-close" onclick="closeEditModal()" aria-label="Fermer">×</button>
     </div>
+    <div id="editMetaInfo" class="edit-meta-pill" style="display:none;"></div>
     <input type="hidden" id="editId">
     <div class="modal-field">
       <label>Nom du produit</label>
@@ -3274,10 +3300,12 @@
 
   function setInitials() {
     const current = localStorage.getItem('phr_staff') || '';
-    const val = prompt('Vos initiales (optionnel) :', current);
+    const val = prompt('Votre prénom ou initiales (affiché sur vos ajouts) :', current);
     if (val === null) return;
-    localStorage.setItem('phr_staff', val.trim());
+    const clean = val.trim();
+    localStorage.setItem('phr_staff', clean);
     updateStaffBtn();
+    toast(clean ? `Identifié : ${clean}` : 'Prénom / initiales effacés');
   }
 
   function checkPin() {
@@ -4268,6 +4296,8 @@
     const noteHtml = isCli
       ? renderClientNoteHtml(r.note, r.nom_produit)
       : (r.note ? `<span class="note-pill">${escapeHtml(r.note)}</span>` : '');
+    const addedShort = formatAddedMetaShort(r);
+    const addedHtml = addedShort ? `<div class="row-added-meta">${escapeHtml(addedShort)}</div>` : '';
 
     return `
       <div class="row-item ${cls}">
@@ -4280,6 +4310,7 @@
             <div class="row-title">${archBadge}${cliBadge}${urgBadge}${rupBadge}${escapeHtml(r.nom_produit)}</div>
             ${detailHtml}
             ${noteHtml}
+            ${addedHtml}
           </div>
         </div>
         <div class="row-actions">
@@ -4291,6 +4322,33 @@
           <button class="btn-dots" onclick="openEditModal(${r.id})" title="Plus d'options" aria-label="Options">⋯</button>
         </div>
       </div>`;
+  }
+
+  function formatAddedTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${String(d.getHours()).padStart(2, '0')}h${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function formatAddedMetaShort(item) {
+    const t = formatAddedTime(item && item.cree_le);
+    const by = String((item && item.ajoute_par) || '').trim();
+    if (t && by) return `🕒 ${t} · 👤 ${by}`;
+    if (t) return `🕒 ${t}`;
+    if (by) return `👤 ${by}`;
+    return '';
+  }
+
+  function formatAddedMetaFull(item) {
+    const day = item && item.cree_le ? formatDayLabel(getDayKey(item.cree_le)) : '';
+    const t = formatAddedTime(item && item.cree_le);
+    const by = String((item && item.ajoute_par) || '').trim();
+    const when = day && t ? `${day} à ${t}` : (day || t);
+    if (by && when) return `👤 Ajouté par ${by} · ${when}`;
+    if (by) return `👤 Ajouté par ${by}`;
+    if (when) return `🕒 Ajouté ${when}`;
+    return '';
   }
 
   function sortItems(items) {
@@ -4364,6 +4422,12 @@
     document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
     document.getElementById('editNote').value = item.note || '';
     document.getElementById('editQty').value = Math.max(1, parseInt(item.quantite, 10) || 1);
+    const metaEl = document.getElementById('editMetaInfo');
+    if (metaEl) {
+      const metaTxt = formatAddedMetaFull(item);
+      metaEl.textContent = metaTxt;
+      metaEl.style.display = metaTxt ? 'inline-flex' : 'none';
+    }
     syncEditModalButtons(item);
     document.getElementById('editModal').classList.add('open');
     pushNavState('sheet:editModal');
