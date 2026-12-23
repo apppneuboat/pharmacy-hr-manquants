@@ -1518,6 +1518,24 @@
       margin-top: 10px;
     }
 
+    .client-urg-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .client-urg-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--danger);
+      letter-spacing: 0.01em;
+    }
+
     /* ========== TOAST ========== */
     .toast {
       position: fixed;
@@ -2581,7 +2599,10 @@
     <div class="client-bottom-row">
       <label style="font-size:12px;font-weight:700;color:var(--muted);">Qté</label>
       <input type="number" inputmode="numeric" min="1" value="1" id="clientQty" class="qty-input" title="Quantité">
-      <button class="btn-urg" id="clientUrgBtn" onclick="toggleClientUrgent()" title="Urgent">!</button>
+      <div class="client-urg-wrap" onclick="toggleClientUrgent()">
+        <button type="button" class="btn-urg" id="clientUrgBtn" title="Urgent">!</button>
+        <span class="client-urg-label">Urgent</span>
+      </div>
       <button class="btn btn-client" style="flex:1;height:38px;" onclick="addClientOrder()">Ajouter la commande</button>
     </div>
   </div>
