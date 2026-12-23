@@ -2000,6 +2000,128 @@
       margin-bottom: 10px;
     }
 
+    .btn-split-soft {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent-border);
+    }
+
+    [data-theme="dark"] .btn-split-soft { color: var(--accent-2); }
+
+    .split-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+
+    .split-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .split-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .split-card-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .split-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .split-num { color: var(--accent-2); }
+
+    .split-nom-input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      padding: 0 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .split-nom-input:focus { border-color: var(--accent); }
+
+    .split-del-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .split-del-btn:hover { background: var(--danger-soft); color: var(--danger); }
+
+    .split-picked-det {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: 4px;
+      padding-left: 28px;
+    }
+
+    [data-theme="dark"] .split-picked-det { color: var(--accent-2); }
+
+    .split-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+      padding-left: 28px;
+    }
+
+    .split-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .split-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     /* ========== HISTORIQUE : ONGLETS PAR JOUR / TOP MANQUANTS ========== */
     .history-tabs {
       display: inline-flex;
@@ -2236,6 +2358,7 @@
       .qty-stepper { height: 29px; }
       .qty-step-btn { width: 23px; }
       .qty-step-val { width: 28px; font-size: 14px; }
+      .split-nom-input { font-size: 16px; height: 38px; }
     }
 
     /* ========== IMPRESSION TEXTE SIMPLE + LOGO ========== */
@@ -2469,41 +2592,56 @@
   <div class="sheet-card">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3>Modifier le produit</h3>
+      <h3 id="editModalTitle">Modifier le produit</h3>
       <button class="sheet-close" onclick="closeEditModal()" aria-label="Fermer">×</button>
     </div>
     <div id="editMetaInfo" class="edit-meta-pill" style="display:none;"></div>
     <input type="hidden" id="editId">
-    <div class="modal-field">
-      <label>Nom du produit</label>
-      <input type="text" id="editNom" onkeydown="if(event.key==='Enter') saveEditModal()">
-    </div>
-    <div class="modal-field">
-      <label>Grammage / Forme / Détail</label>
-      <input type="text" id="editDetail" placeholder="ex: 1000MG · COMPRIME · B/8" onkeydown="if(event.key==='Enter') saveEditModal()">
-    </div>
-    <div class="modal-field">
-      <label>Note / Info client</label>
-      <input type="text" id="editNote" onkeydown="if(event.key==='Enter') saveEditModal()">
-    </div>
-    <div class="modal-field">
-      <label>Quantité (nombre de boîtes)</label>
-      <div class="modal-qty-row">
-        <button type="button" class="modal-qty-btn" onclick="stepEditQty(-1)" aria-label="Diminuer">−</button>
-        <input type="number" inputmode="numeric" min="1" value="1" id="editQty" class="modal-qty-input" onkeydown="if(event.key==='Enter') saveEditModal()">
-        <button type="button" class="modal-qty-btn" onclick="stepEditQty(1)" aria-label="Augmenter">+</button>
-        <button type="button" class="btn btn-outline modal-qty-chip" onclick="stepEditQty(5)">+5</button>
-        <button type="button" class="btn btn-outline modal-qty-chip" onclick="stepEditQty(10)">+10</button>
+
+    <div id="editNormalView">
+      <div class="modal-field edit-suggest-wrap" style="position:relative;">
+        <label>Nom du produit (propositions du catalogue)</label>
+        <input type="text" id="editNom" oninput="onEditNomInput()" autocomplete="off" onkeydown="if(event.key==='Enter') saveEditModal()">
+        <div class="client-suggest-list" id="editSuggestList"></div>
+      </div>
+      <div class="modal-field">
+        <label>Grammage / Forme / Détail</label>
+        <input type="text" id="editDetail" placeholder="ex: 1000MG · COMPRIME · B/8" onkeydown="if(event.key==='Enter') saveEditModal()">
+      </div>
+      <div class="modal-field">
+        <label>Note / Info client</label>
+        <input type="text" id="editNote" onkeydown="if(event.key==='Enter') saveEditModal()">
+      </div>
+      <div class="modal-field">
+        <label>Quantité (nombre de boîtes)</label>
+        <div class="modal-qty-row">
+          <button type="button" class="modal-qty-btn" onclick="stepEditQty(-1)" aria-label="Diminuer">−</button>
+          <input type="number" inputmode="numeric" min="1" value="1" id="editQty" class="modal-qty-input" onkeydown="if(event.key==='Enter') saveEditModal()">
+          <button type="button" class="modal-qty-btn" onclick="stepEditQty(1)" aria-label="Augmenter">+</button>
+          <button type="button" class="btn btn-outline modal-qty-chip" onclick="stepEditQty(5)">+5</button>
+          <button type="button" class="btn btn-outline modal-qty-chip" onclick="stepEditQty(10)">+10</button>
+        </div>
+      </div>
+      <div class="sheet-quick-actions-3">
+        <button type="button" class="btn btn-split-soft btn-full-span" id="btnOpenSplit" onclick="openSplitMode()">✂️ Séparer en plusieurs produits</button>
+        <button type="button" class="btn btn-amber-soft btn-full-span" id="editRuptureBtn" onclick="toggleRuptureFromModal()">⚠️ Marquer en rupture grossiste</button>
+        <button type="button" class="btn btn-outline" id="editCatToggleBtn" onclick="toggleCategoryFromModal()">Basculer catégorie</button>
+        <button type="button" class="btn btn-danger-soft" onclick="deleteFromModal()">🗑 Supprimer</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeEditModal()">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="saveEditModal()">Enregistrer</button>
       </div>
     </div>
-    <div class="sheet-quick-actions-3">
-      <button class="btn btn-amber-soft btn-full-span" id="editRuptureBtn" onclick="toggleRuptureFromModal()">⚠️ Marquer en rupture grossiste</button>
-      <button class="btn btn-outline" id="editCatToggleBtn" onclick="toggleCategoryFromModal()">Basculer catégorie</button>
-      <button class="btn btn-danger-soft" onclick="deleteFromModal()">🗑 Supprimer</button>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeEditModal()">Annuler</button>
-      <button class="btn btn-primary" onclick="saveEditModal()">Enregistrer</button>
+
+    <div id="editSplitView" style="display:none;">
+      <p class="split-hint">Vérifiez chaque produit ci-dessous (cliquez sur une proposition du catalogue pour remplir automatiquement le dosage) :</p>
+      <div id="splitListWrap" class="split-list"></div>
+      <button type="button" class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="addSplitDraftRow()">+ Ajouter un autre produit</button>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button type="button" class="btn btn-outline" onclick="backToNormalEdit()">← Retour</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmSplit" onclick="confirmSplitOrder()">✅ Séparer</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2834,6 +2972,10 @@
     if (!e.target.closest('.client-suggest-wrap')) {
       const box = document.getElementById('clientSuggestList');
       if (box) box.classList.remove('open');
+    }
+    if (!e.target.closest('.edit-suggest-wrap')) {
+      const ebox = document.getElementById('editSuggestList');
+      if (ebox) ebox.classList.remove('open');
     }
   });
 
@@ -4406,7 +4548,94 @@
     listEl.innerHTML = html;
   }
 
-  /* ========== ÉDITION / SUPPRESSION / ACTIONS ========== */
+  /* ========== ÉDITION / SUGGESTIONS CATALOGUE / SÉPARATION MULTI-PRODUITS ========== */
+  let editSuggestTimer = null;
+  let editSuggestSeq = 0;
+  let currentEditSuggestions = [];
+  let editPickedPara = null; // null | true | false
+  let splitDrafts = []; // [{ nom, detail, qty, isPara, picked, suggestions: [] }]
+  let splitSearchTimers = {};
+
+  const SPLIT_NON_BRAND_WORDS = new Set([
+    'mg', 'g', 'gr', 'ml', 'mcg', 'ug', 'ui', 'iu', 'meq', 'mmol',
+    'cp', 'comp', 'comprime', 'comprimes', 'gel', 'gelule', 'gelules', 'gles',
+    'sachet', 'sachets', 'sirop', 'susp', 'suspension', 'buv', 'buvable',
+    'suppo', 'suppositoire', 'suppositoires', 'creme', 'pommade', 'pom',
+    'flacon', 'fl', 'tube', 'boite', 'bt', 'pilulier', 'blister',
+    'inj', 'injectable', 'amp', 'ampoule', 'ampoules', 'seringue', 'stylo',
+    'goutte', 'gouttes', 'spray', 'collyre', 'ovule', 'ovules', 'patch', 'pdre', 'poudre', 'sol', 'solution',
+    'secable', 'pellicule', 'effer', 'effervescent', 'orodispersible', 'lyoc',
+    'lp', 'sr', 'xr', 'xl', 'mr', 'cr', 'bid', 'duo', 'fort', 'forte', 'plus', 'extra', 'max', 'ds',
+    'junior', 'enfant', 'nourrisson', 'adulte', 'bebe', 'cardio', 'arginine', 'sodique', 'potassique',
+    'gm', 'pm', 'mm', 'taille', 't1', 't2', 't3', 't4', 't5', 't6', 'et', 'de', 'du', 'des', 'la', 'le', 'en', 'au', 'avec', 'sans'
+  ]);
+
+  function smartSplitLine(rawLine) {
+    const text = String(rawLine || '').trim();
+    if (!text) return [];
+
+    // 1) Cas typique "Flagyle 500/250" ou "Amox 500/1000" (un nom suivi de dosages séparés par /)
+    const dosageSlashMatch = text.match(/^([a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ0-9\s.'-]{1,28}?)\s+(\d+(?:[.,]\d+)?\s*(?:mg|g|ml|mcg|ui)?(?:\s*\/\s*\d+(?:[.,]\d+)?\s*(?:mg|g|ml|mcg|ui)?){1,4})$/i);
+    if (dosageSlashMatch) {
+      const baseName = dosageSlashMatch[1].trim();
+      const doses = dosageSlashMatch[2].split('/').map(s => s.trim()).filter(Boolean);
+      if (doses.length >= 2) {
+        return doses.map(d => `${baseName} ${d}`);
+      }
+    }
+
+    // 2) Séparateurs explicites (, ; + retour ligne ou / entre mots)
+    let segments = [text];
+    if (/[,;\n]|\s+\+\s+|\s+et\s+/i.test(text)) {
+      segments = text.split(/[,;\n]+|\s+\+\s+|\s+et\s+/i).map(s => s.trim()).filter(Boolean);
+    } else if (/\//.test(text)) {
+      // Ne coupe sur "/" que s'il y a au moins une lettre d'un côté (ex: "Devlor grosses /phylait /Yes cal+/")
+      const slashParts = text.split(/\s*\/\s*(?=[a-zA-ZÀ-ÿ])|(?<=[a-zA-ZÀ-ÿ+])\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+      if (slashParts.length >= 2) segments = slashParts;
+    }
+
+    // 3) Découpage intelligent sur frontière "dosage -> nouveau nom de médicament"
+    // Ex: "Atacand 8 Xydol 600 xydol 400" -> ["Atacand 8", "Xydol 600", "xydol 400"]
+    const refined = [];
+    for (const seg of segments) {
+      const tokens = seg.split(/\s+/).filter(Boolean);
+      let current = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        const prev = current.length > 0 ? current[current.length - 1] : '';
+        const prevIsDosage = /^\d+(?:[.,\/]\d+)?(?:mg|g|gr|ml|mcg|ui|%)?$/i.test(prev) ||
+          (current.length >= 2 && /^(?:mg|g|gr|ml|mcg|ui)$/i.test(prev) && /^\d+(?:[.,\/]\d+)?$/.test(current[current.length - 2]));
+        const normTok = normalizeText(tok);
+        const tokStartsNewDrug = /^[a-zA-ZÀ-ÿ]{3,}/.test(tok) && !SPLIT_NON_BRAND_WORDS.has(normTok);
+
+        if (prevIsDosage && tokStartsNewDrug && current.length >= 2) {
+          refined.push(current.join(' '));
+          current = [tok];
+        } else {
+          current.push(tok);
+        }
+      }
+      if (current.length > 0) refined.push(current.join(' '));
+    }
+
+    // 4) Si toujours un seul bloc sans nombres (ex: "Doliprane Augmentin Spasfon"), vérifie dans le catalogue
+    if (refined.length === 1 && catalogLoaded) {
+      const words = refined[0].split(/\s+/).filter(Boolean);
+      if (words.length >= 2 && words.length <= 6) {
+        const brandHits = words.filter(w => {
+          const nw = normalizeText(w);
+          if (nw.length < 4 || SPLIT_NON_BRAND_WORDS.has(nw)) return false;
+          return catalogCache.some(c => c._nom.startsWith(nw));
+        });
+        if (brandHits.length >= 2 && brandHits.length === words.length) {
+          return words;
+        }
+      }
+    }
+
+    return refined.map(s => s.replace(/^[\s\/,-]+|[\s\/,-]+$/g, '').trim()).filter(Boolean);
+  }
+
   function syncEditModalButtons(item) {
     const isPara = isParapharm(item);
     const isRup = isRupture(item);
@@ -4417,6 +4646,14 @@
   function openEditModal(id) {
     const item = allManquants.find(x => x.id === id);
     if (!item) return;
+    editPickedPara = null;
+    splitDrafts = [];
+    document.getElementById('editModalTitle').textContent = 'Modifier le produit';
+    document.getElementById('editNormalView').style.display = 'block';
+    document.getElementById('editSplitView').style.display = 'none';
+    document.getElementById('editSuggestList').classList.remove('open');
+    document.getElementById('editSuggestList').innerHTML = '';
+
     document.getElementById('editId').value = item.id;
     document.getElementById('editNom').value = item.nom_produit || '';
     document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
@@ -4433,6 +4670,268 @@
     pushNavState('sheet:editModal');
   }
 
+  function onEditNomInput() {
+    editPickedPara = null;
+    const q = document.getElementById('editNom').value.trim();
+    const box = document.getElementById('editSuggestList');
+    if (q.length < 2) {
+      box.classList.remove('open');
+      box.innerHTML = '';
+      currentEditSuggestions = [];
+      return;
+    }
+    clearTimeout(editSuggestTimer);
+    editSuggestTimer = setTimeout(async () => {
+      const seq = ++editSuggestSeq;
+      const { results } = await smartSearch(q, 'all');
+      if (seq !== editSuggestSeq) return;
+      if (!results || results.length === 0) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+        currentEditSuggestions = [];
+        return;
+      }
+      currentEditSuggestions = results.slice(0, 8).map(m => {
+        const nom = m.nom || m.dci || '';
+        const isPara = m._para || String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
+        const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+        return { nom, baseDetail, isPara, labo: m.labo || '' };
+      });
+      box.innerHTML = currentEditSuggestions.map((it, idx) => {
+        const badge = it.isPara ? '<span class="badge badge-para">PARA</span>' : '';
+        return `
+          <div class="client-suggest-item" onclick="selectEditSuggestion(${idx})">
+            <div class="client-suggest-title">${badge}${escapeHtml(it.nom)}</div>
+            <div class="client-suggest-sub">${escapeHtml(it.baseDetail || it.labo)}</div>
+          </div>`;
+      }).join('');
+      box.classList.add('open');
+    }, 60);
+  }
+
+  function selectEditSuggestion(idx) {
+    const it = currentEditSuggestions[idx];
+    if (!it) return;
+    document.getElementById('editNom').value = it.nom;
+    if (it.baseDetail) document.getElementById('editDetail').value = it.baseDetail;
+    editPickedPara = it.isPara;
+    const box = document.getElementById('editSuggestList');
+    box.classList.remove('open');
+    box.innerHTML = '';
+  }
+
+  async function openSplitMode() {
+    const rawNom = document.getElementById('editNom').value.trim();
+    const parts = smartSplitLine(rawNom);
+    const initialParts = parts.length >= 2 ? parts : [rawNom, ''];
+
+    splitDrafts = initialParts.map(txt => ({
+      nom: txt,
+      detail: '',
+      qty: 1,
+      isPara: looksLikeParaText(txt),
+      picked: false,
+      suggestions: []
+    }));
+
+    document.getElementById('editModalTitle').textContent = '✂️ Séparer en plusieurs produits';
+    document.getElementById('editNormalView').style.display = 'none';
+    document.getElementById('editSplitView').style.display = 'block';
+    document.getElementById('editSuggestList').classList.remove('open');
+
+    renderSplitDrafts();
+    for (let i = 0; i < splitDrafts.length; i++) {
+      if (splitDrafts[i].nom.length >= 2) {
+        await refreshSplitRowSuggestions(i);
+      }
+    }
+  }
+
+  function backToNormalEdit() {
+    document.getElementById('editModalTitle').textContent = 'Modifier le produit';
+    document.getElementById('editNormalView').style.display = 'block';
+    document.getElementById('editSplitView').style.display = 'none';
+  }
+
+  async function refreshSplitRowSuggestions(idx) {
+    const draft = splitDrafts[idx];
+    if (!draft) return;
+    const q = (draft.nom || '').trim();
+    if (q.length < 2) {
+      draft.suggestions = [];
+      updateSplitChipsDOM(idx);
+      return;
+    }
+    const { results } = await smartSearch(q, 'all');
+    if (!splitDrafts[idx] || splitDrafts[idx].nom.trim() !== q) return;
+    draft.suggestions = (results || []).slice(0, 4).map(m => {
+      const nom = m.nom || m.dci || '';
+      const isPara = m._para || String(m.dci || '').toUpperCase().startsWith('PARAPHARMACIE');
+      const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
+      return { nom, baseDetail, isPara };
+    });
+    updateSplitChipsDOM(idx);
+  }
+
+  function updateSplitChipsDOM(idx) {
+    const container = document.getElementById(`split-chips-${idx}`);
+    if (!container) return;
+    const draft = splitDrafts[idx];
+    if (!draft || !draft.suggestions.length) {
+      container.innerHTML = '';
+      return;
+    }
+    container.innerHTML = draft.suggestions.map((s, sIdx) => {
+      const shortDet = s.baseDetail ? s.baseDetail.split('·').slice(0, 2).join(' · ').trim() : '';
+      const label = shortDet ? `${s.nom} · ${shortDet}` : s.nom;
+      const isActive = draft.picked && draft.nom === s.nom && draft.detail === s.baseDetail;
+      return `<button type="button" class="split-chip ${isActive ? 'active' : ''}" onclick="pickSplitSuggestion(${idx}, ${sIdx})">${isActive ? '✓ ' : ''}${escapeHtml(label)}</button>`;
+    }).join('');
+  }
+
+  function onSplitNomInput(idx, val) {
+    const draft = splitDrafts[idx];
+    if (!draft) return;
+    draft.nom = val;
+    draft.detail = '';
+    draft.picked = false;
+    draft.isPara = looksLikeParaText(val);
+    const detEl = document.getElementById(`split-det-${idx}`);
+    if (detEl) detEl.style.display = 'none';
+    updateSplitConfirmLabel();
+    clearTimeout(splitSearchTimers[idx]);
+    splitSearchTimers[idx] = setTimeout(() => refreshSplitRowSuggestions(idx), 70);
+  }
+
+  function onSplitQtyInput(idx, val) {
+    if (!splitDrafts[idx]) return;
+    splitDrafts[idx].qty = Math.max(1, parseInt(val, 10) || 1);
+  }
+
+  function pickSplitSuggestion(idx, sIdx) {
+    const draft = splitDrafts[idx];
+    if (!draft || !draft.suggestions[sIdx]) return;
+    const s = draft.suggestions[sIdx];
+    draft.nom = s.nom;
+    draft.detail = s.baseDetail;
+    draft.isPara = s.isPara;
+    draft.picked = true;
+    const inp = document.getElementById(`split-nom-${idx}`);
+    if (inp) inp.value = s.nom;
+    const detEl = document.getElementById(`split-det-${idx}`);
+    if (detEl) {
+      detEl.textContent = s.baseDetail ? `✓ ${s.baseDetail}` : '✓ Produit du catalogue';
+      detEl.style.display = 'block';
+    }
+    updateSplitChipsDOM(idx);
+    updateSplitConfirmLabel();
+  }
+
+  function addSplitDraftRow() {
+    splitDrafts.push({ nom: '', detail: '', qty: 1, isPara: false, picked: false, suggestions: [] });
+    renderSplitDrafts();
+    const lastIdx = splitDrafts.length - 1;
+    setTimeout(() => {
+      const el = document.getElementById(`split-nom-${lastIdx}`);
+      if (el) el.focus();
+    }, 40);
+  }
+
+  function removeSplitDraftRow(idx) {
+    if (splitDrafts.length <= 1) return toast('Gardez au moins 1 produit.');
+    splitDrafts.splice(idx, 1);
+    renderSplitDrafts();
+  }
+
+  function updateSplitConfirmLabel() {
+    const validCount = splitDrafts.filter(d => (d.nom || '').trim().length > 0).length;
+    const btn = document.getElementById('btnConfirmSplit');
+    if (btn) btn.textContent = `✅ Séparer en ${validCount} produit${validCount > 1 ? 's' : ''}`;
+  }
+
+  function renderSplitDrafts() {
+    const wrap = document.getElementById('splitListWrap');
+    wrap.innerHTML = splitDrafts.map((d, idx) => `
+      <div class="split-card">
+        <div class="split-card-top">
+          <span class="split-num">${idx + 1}</span>
+          <input type="text" id="split-nom-${idx}" class="split-nom-input" value="${escapeHtml(d.nom)}" placeholder="Nom du médicament..." oninput="onSplitNomInput(${idx}, this.value)" autocomplete="off">
+          <input type="number" inputmode="numeric" min="1" value="${d.qty}" class="sr-qty" style="height:34px;width:42px;" title="Quantité" onchange="onSplitQtyInput(${idx}, this.value)">
+          <button type="button" class="split-del-btn" onclick="removeSplitDraftRow(${idx})" title="Retirer">×</button>
+        </div>
+        <div class="split-picked-det" id="split-det-${idx}" style="${d.picked && d.detail ? 'display:block;' : 'display:none;'}">✓ ${escapeHtml(d.detail)}</div>
+        <div class="split-chips" id="split-chips-${idx}"></div>
+      </div>`).join('');
+    splitDrafts.forEach((_, idx) => updateSplitChipsDOM(idx));
+    updateSplitConfirmLabel();
+  }
+
+  async function confirmSplitOrder() {
+    const btn = document.getElementById('btnConfirmSplit');
+    if (btn && btn.disabled) return;
+    const id = parseInt(document.getElementById('editId').value, 10);
+    const orig = allManquants.find(x => x.id === id);
+    if (!orig) return;
+
+    const valid = splitDrafts.filter(d => (d.nom || '').trim().length > 0);
+    if (valid.length < 2) {
+      return toast('Indiquez au moins 2 produits pour séparer.');
+    }
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Séparation...';
+    }
+    try {
+      const origIsCli = isClientOrder(orig);
+      const origIsRup = isRupture(orig);
+      const rowsToInsert = valid.map(d => {
+        const detail = composeDetailWithTags(d.detail || '', {
+          isClient: origIsCli,
+          isPara: d.isPara,
+          hasMedOverride: !d.isPara && !d.detail,
+          isRup: origIsRup
+        });
+        const row = {
+          nom_produit: d.nom.trim(),
+          detail,
+          quantite: Math.max(1, parseInt(d.qty, 10) || 1),
+          urgent: !!orig.urgent,
+          grossiste: orig.grossiste || '',
+          note: orig.note || '',
+          statut: orig.statut || 'a_commander',
+          ajoute_par: orig.ajoute_par || ''
+        };
+        if (orig.cree_le) row.cree_le = orig.cree_le;
+        return row;
+      });
+
+      const { data: inserted, error: insErr } = await db.from('manquants').insert(rowsToInsert).select();
+      if (insErr) return toast('Erreur ajout : ' + insErr.message);
+
+      const { error: delErr } = await db.from('manquants').delete().eq('id', id);
+      if (delErr) {
+        loadOrders();
+        return toast('Ajoutés, mais ancienne ligne non supprimée : ' + delErr.message);
+      }
+
+      allManquants = allManquants.filter(x => x.id !== id);
+      if (inserted && inserted.length) {
+        allManquants.unshift(...inserted.reverse());
+      } else {
+        await loadOrders();
+      }
+      closeEditModal();
+      refreshUI();
+      toast(`Séparé en ${valid.length} produits !`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        updateSplitConfirmLabel();
+      }
+    }
+  }
+
   function stepEditQty(delta) {
     const inp = document.getElementById('editQty');
     if (!inp) return;
@@ -4443,6 +4942,7 @@
     const el = document.getElementById('editModal');
     if (!el.classList.contains('open')) return;
     el.classList.remove('open');
+    document.getElementById('editSuggestList').classList.remove('open');
     if (!fromPop) popNavStateIfTop('sheet:editModal');
   }
 
@@ -4483,10 +4983,11 @@
     const newQty = Math.max(1, parseInt(document.getElementById('editQty').value, 10) || 1);
     if (!newNom) return toast('Le nom ne peut pas être vide.');
 
+    const finalIsPara = editPickedPara !== null ? editPickedPara : isParapharm(item);
     const finalDetail = composeDetailWithTags(newDetailBase, {
       isClient: isClientOrder(item),
-      isPara: isParapharm(item),
-      hasMedOverride: String(item.detail || '').includes(MED_OVERRIDE_TAG),
+      isPara: finalIsPara,
+      hasMedOverride: editPickedPara === false ? true : String(item.detail || '').includes(MED_OVERRIDE_TAG),
       isRup: isRupture(item)
     });
 
