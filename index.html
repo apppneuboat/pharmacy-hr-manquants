@@ -1820,6 +1820,377 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========== BOUTONS VOIX & PHOTO DANS LA RECHERCHE ========== */
+    .search-action-btn {
+      width: 38px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      transition: all 0.14s ease;
+    }
+
+    .search-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .search-action-btn.listening {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+      animation: micPulse 1.1s infinite;
+    }
+
+    .search-action-btn .key-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      display: none;
+    }
+
+    .search-action-btn.key-ready .key-dot {
+      display: block;
+    }
+
+    /* ========== BADGE & FILTRE RUPTURE GROSSISTE ========== */
+    .badge-rupture {
+      background: #f59e0b;
+      color: #fff;
+    }
+
+    .pill.rupture-filter.active {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    .row-item.rupture-row-item {
+      border-left: 3.5px solid #f59e0b;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .btn-amber-soft {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    /* ========== STEPPER TACTILE QUANTITÉ (- 1 +) ========== */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      overflow: hidden;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .qty-step-btn {
+      width: 24px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .qty-step-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .qty-step-val {
+      width: 28px;
+      height: 100%;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      outline: none;
+      padding: 0;
+      -moz-appearance: textfield;
+    }
+
+    .qty-step-val::-webkit-outer-spin-button,
+    .qty-step-val::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* ========== HISTORIQUE : ONGLETS PAR JOUR / TOP MANQUANTS ========== */
+    .history-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .h-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .h-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-period-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .top-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .top-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-rank {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .top-rank { color: var(--accent-2); }
+
+    .top-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .top-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .top-bar-track {
+      height: 4px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .top-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    /* ========== PANNEAU PHOTO SCAN & CLÉ GEMINI ========== */
+    .photo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .photo-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .photo-status {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .photo-status small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .photo-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--border-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .photo-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    .photo-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    [data-theme="dark"] .photo-group-head { color: var(--accent-2); }
+
+    .photo-search-link {
+      border: none;
+      background: var(--surface);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .photo-search-link { color: var(--accent-2); }
+
+    .api-steps {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .api-steps ol {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .api-steps a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .api-key-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 6px;
+    }
+
+    .sheet-quick-actions-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .sheet-quick-actions-3 .btn-full-span {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 820px) {
+      .search-bar-wrap { gap: 5px; }
+      .search-action-btn { width: 35px; height: 38px; border-radius: 11px; }
+      .search-back-btn { width: 34px; height: 38px; }
+      .search-mode-switch { width: 35px; height: 38px; padding: 0; font-size: 15px; }
+      .search-mode-label { display: none; }
+      .qty-stepper { height: 29px; }
+      .qty-step-btn { width: 23px; }
+      .qty-step-val { width: 28px; font-size: 14px; }
+    }
+
     /* ========== IMPRESSION TEXTE SIMPLE + LOGO ========== */
     @media print {
       body * { visibility: hidden !important; }
@@ -1911,7 +2282,15 @@
         <input type="text" id="searchInput" class="search-input" placeholder="Rechercher médicament, DCI..." onfocus="enterMobileSearchMode()" oninput="onSearchInput()" onkeydown="onSearchKeydown(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Effacer" aria-label="Effacer">×</button>
       </div>
-      <button class="search-mode-switch" id="searchModeSwitch" onclick="toggleSearchTabQuick()" title="Changer Médicament / Parapharm">💊 Méd</button>
+      <button class="search-action-btn" id="voiceBtn" onclick="toggleVoiceSearch()" title="Recherche vocale" aria-label="Recherche vocale">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
+      <button class="search-action-btn" id="photoBtn" onclick="onPhotoButtonClick()" title="Scanner une boîte en photo (Gemini Vision)" aria-label="Photo médicament">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        <span class="key-dot" aria-hidden="true"></span>
+      </button>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;" onchange="onPhotoSelected(event)">
+      <button class="search-mode-switch" id="searchModeSwitch" onclick="toggleSearchTabQuick()" title="Changer Médicament / Parapharm">💊<span class="search-mode-label"> Méd</span></button>
     </div>
 
     <div class="quick-bar">
@@ -1955,11 +2334,13 @@
             <button class="dd-action" onclick="copyWhatsApp(); closeMoreMenu();"><span>💬 Copier WhatsApp</span></button>
             <button class="dd-action" onclick="printOrders(); closeMoreMenu();"><span>🖨 Imprimer</span></button>
             <button class="dd-action" id="ddClearChecked" onclick="clearChecked(); closeMoreMenu();" style="display:none;color:var(--accent);"><span>📦 Archiver cochés</span></button>
-            <button class="dd-action" onclick="toggleHistory(); closeMoreMenu();"><span>📅 Historique</span></button>
+            <button class="dd-action" onclick="openHistoryTab('days'); closeMoreMenu();"><span>📅 Historique</span></button>
+            <button class="dd-action" onclick="openHistoryTab('top'); closeMoreMenu();"><span>📊 Top manquants</span></button>
             <button class="dd-action" onclick="exportHistoryCSV(); closeMoreMenu();"><span>⬇ Exporter CSV</span></button>
             <div class="dd-divider"></div>
             <button class="dd-action" id="ddUrgentFirst" onclick="toggleUrgentFirst()"><span>↑ Urgences en haut</span><span id="ddUrgentState">Oui</span></button>
             <button class="dd-action" id="ddCompact" onclick="toggleCompact()"><span>Vue compacte</span><span id="ddCompactState">Oui</span></button>
+            <button class="dd-action" onclick="openApiKeySheet(); closeMoreMenu();"><span>🔑 Clé API Photo (Gemini)</span><span id="ddApiKeyState" style="font-size:11px;color:var(--muted);">Non</span></button>
             <button class="dd-action" onclick="refreshCatalogCache(true); closeMoreMenu();"><span>↻ Actualiser le catalogue</span><span id="ddCatalogCount" style="font-size:11px;color:var(--muted);"></span></button>
           </div>
         </div>
@@ -1973,13 +2354,26 @@
 
     <div class="history-panel" id="historyPanel">
       <div class="history-head">
-        <span>Historique (cliquer sur un jour)</span>
+        <div class="history-tabs">
+          <button class="h-tab active" id="hTabDays" onclick="setHistoryTab('days')">📅 Par jour</button>
+          <button class="h-tab" id="hTabTop" onclick="setHistoryTab('top')">📊 Top manquants</button>
+        </div>
         <div style="display:flex;gap:6px;">
           <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="exportHistoryCSV()">⬇ CSV</button>
           <button class="btn btn-outline" style="padding:4px 9px;font-size:12px;" onclick="toggleHistory()">Fermer</button>
         </div>
       </div>
       <div class="history-grid" id="historyGrid"></div>
+      <div id="topMissingWrap" style="display:none;">
+        <div class="top-period-bar">
+          <span>Produits les plus souvent en rupture</span>
+          <div class="history-tabs">
+            <button class="h-tab active" id="topPeriod30" onclick="setTopPeriod(30)">30 jours</button>
+            <button class="h-tab" id="topPeriodAll" onclick="setTopPeriod(0)">Tout</button>
+          </div>
+        </div>
+        <div class="top-list" id="topMissingList"></div>
+      </div>
     </div>
 
     <div class="orders-list compact" id="ordersList">
@@ -2044,13 +2438,72 @@
       <label>Note / Info client</label>
       <input type="text" id="editNote" onkeydown="if(event.key==='Enter') saveEditModal()">
     </div>
-    <div class="sheet-quick-actions">
+    <div class="sheet-quick-actions-3">
+      <button class="btn btn-amber-soft btn-full-span" id="editRuptureBtn" onclick="toggleRuptureFromModal()">⚠️ Marquer en rupture grossiste</button>
       <button class="btn btn-outline" id="editCatToggleBtn" onclick="toggleCategoryFromModal()">Basculer catégorie</button>
       <button class="btn btn-danger-soft" onclick="deleteFromModal()">🗑 Supprimer</button>
     </div>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeEditModal()">Annuler</button>
       <button class="btn btn-primary" onclick="saveEditModal()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET / MODALE : RÉSULTATS PHOTO GEMINI VISION -->
+<div class="sheet-bg" id="photoSheet" onclick="if(event.target===this) closePhotoSheet()">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>📷 Scan photo médicament</h3>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" onclick="closePhotoSheet(); openApiKeySheet();">🔑 Clé API</button>
+        <button class="sheet-close" onclick="closePhotoSheet()" aria-label="Fermer">×</button>
+      </div>
+    </div>
+    <div class="photo-preview-row" id="photoPreviewRow" style="display:none;">
+      <img id="photoThumb" class="photo-thumb" alt="Aperçu photo">
+      <div class="photo-status" id="photoStatus">Analyse en cours…</div>
+      <div class="photo-spinner" id="photoSpinner"></div>
+    </div>
+    <div id="photoResultsBody"></div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button class="btn btn-outline" onclick="triggerPhotoCapture()">📷 Nouvelle photo</button>
+      <button class="btn btn-primary" onclick="closePhotoSheet()">Terminer</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET / MODALE : CONFIGURATION CLÉ API GEMINI (STOCKAGE LOCAL UNIQUEMENT) -->
+<div class="sheet-bg" id="apiKeySheet" onclick="if(event.target===this) closeApiKeySheet()">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>🔑 Clé API Gemini (Photo)</h3>
+      <button class="sheet-close" onclick="closeApiKeySheet()" aria-label="Fermer">×</button>
+    </div>
+    <div class="api-steps">
+      <strong>Gratuit (sans carte bancaire) — enregistrée uniquement sur ce téléphone :</strong>
+      <ol>
+        <li>Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> avec ton compte Google.</li>
+        <li>Clique sur <strong>Create API key</strong> et copie la clé.</li>
+        <li>Colle-la ci-dessous puis clique sur <strong>Enregistrer</strong>.</li>
+      </ol>
+    </div>
+    <div class="modal-field">
+      <label>Clé API Google AI Studio</label>
+      <div style="display:flex;gap:6px;">
+        <input type="password" id="geminiKeyInput" placeholder="AIza..." autocomplete="off" style="flex:1;" onkeydown="if(event.key==='Enter') saveGeminiKey()">
+        <button class="btn btn-outline" type="button" onclick="toggleGeminiKeyVisibility()" id="toggleKeyVisBtn" style="padding:0 10px;">👁</button>
+      </div>
+      <div class="api-key-status" id="apiKeyStatus"></div>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button class="btn btn-danger-soft" id="btnClearGeminiKey" onclick="clearGeminiKey()" style="display:none;">Effacer</button>
+      <div style="display:flex;gap:7px;margin-left:auto;">
+        <button class="btn btn-outline" onclick="closeApiKeySheet()">Fermer</button>
+        <button class="btn btn-primary" onclick="saveGeminiKey()">Enregistrer</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2086,11 +2539,15 @@
   let allManquants = [];
   let selectedDays = new Set();
   let urgentOnly = false;
+  let ruptureOnly = false;
   let urgentFirst = true;
   let clientOnly = false;
   let categoryFilter = 'all'; // 'all' | 'med' | 'para'
   let searchTab = 'med';      // 'med' | 'para'
   let historyOpen = false;
+  let historyTab = 'days';    // 'days' | 'top'
+  let topPeriodDays = 30;     // 30 | 0 (all)
+  let topMissingItems = [];
   let viewingHistoryDay = null;
   let compactMode = localStorage.getItem('phr_compact') !== '0';
 
@@ -2098,6 +2555,7 @@
   let clientSearchTimer = null;
   let searchSeq = 0;
   let clientSearchSeq = 0;
+  let qtySyncTimers = {};
 
   let lastResults = [];
   let lastTotalMatches = 0;
@@ -2108,6 +2566,7 @@
   let currentSuggestions = [];
   let currentClientSuggestions = [];
   let currentRecents = [];
+  let photoDetectedGroups = [];
 
   let urgentFlags = {};
   let clientUrgent = false;
@@ -2120,6 +2579,7 @@
 
   const MED_OVERRIDE_TAG = '[MED]';
   const PARA_TAG = '[PARA]';
+  const RUPTURE_TAG = '[RUPTURE]';
   const MORE_RESULTS_STEP = 12;
 
   function getInitialResultLimit() {
@@ -2213,6 +2673,9 @@
       closeMoreMenu();
       closeEditModal();
       closeClientSheet();
+      closePhotoSheet();
+      closeApiKeySheet();
+      stopVoiceSearch();
       if (document.body.classList.contains('mobile-searching')) exitMobileSearchMode();
     }
   });
@@ -2588,10 +3051,15 @@
     return looksLikeParaText(`${item.nom_produit || ''} ${d}`);
   }
 
+  function isRupture(item) {
+    return String(item && item.detail || '').includes(RUPTURE_TAG);
+  }
+
   function cleanDetail(detail) {
     return String(detail || '')
       .replace(PARA_TAG, '')
       .replace(MED_OVERRIDE_TAG, '')
+      .replace(RUPTURE_TAG, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -2608,7 +3076,9 @@
 
     const switchBtn = document.getElementById('searchModeSwitch');
     if (switchBtn) {
-      switchBtn.textContent = isPara ? '🧴 Para' : '💊 Méd';
+      switchBtn.innerHTML = isPara
+        ? '🧴<span class="search-mode-label"> Para</span>'
+        : '💊<span class="search-mode-label"> Méd</span>';
       switchBtn.classList.toggle('is-para', isPara);
     }
 
@@ -3276,6 +3746,7 @@
   }
 
   function toggleUrgOnly() { urgentOnly = !urgentOnly; refreshUI(); }
+  function toggleRuptureOnly() { ruptureOnly = !ruptureOnly; refreshUI(); }
   function toggleUrgentFirst() { urgentFirst = !urgentFirst; applyCompactUI(); refreshUI(); }
   function toggleClientOnly() { clientOnly = !clientOnly; refreshUI(); }
   function setCategoryFilter(cat) { categoryFilter = (categoryFilter === cat) ? 'all' : cat; refreshUI(); }
@@ -3300,6 +3771,7 @@
     const medCount = activeItems.filter(x => !isParapharm(x) && !isChecked(x)).length;
     const paraCount = activeItems.filter(x => isParapharm(x) && !isChecked(x)).length;
     const urgCount = activeItems.filter(x => x.urgent && !isChecked(x)).length;
+    const rupCount = activeItems.filter(x => isRupture(x) && !isChecked(x)).length;
     const cliCount = activeItems.filter(x => isClientOrder(x) && !isChecked(x)).length;
 
     const main = document.getElementById('mainFilters');
@@ -3307,6 +3779,7 @@
       <button class="pill med-filter ${categoryFilter === 'med' ? 'active' : ''}" onclick="setCategoryFilter('med')">💊 Méd${medCount ? ` (${medCount})` : ''}</button>
       <button class="pill para-filter ${categoryFilter === 'para' ? 'active' : ''}" onclick="setCategoryFilter('para')">🧴 Para${paraCount ? ` (${paraCount})` : ''}</button>
       <button class="pill urg-filter ${urgentOnly ? 'active' : ''}" onclick="toggleUrgOnly()">! Urgents${urgCount ? ` (${urgCount})` : ''}</button>
+      <button class="pill rupture-filter ${ruptureOnly ? 'active' : ''}" onclick="toggleRuptureOnly()">⚠️ Ruptures${rupCount ? ` (${rupCount})` : ''}</button>
       <button class="pill client-filter ${clientOnly ? 'active' : ''}" onclick="toggleClientOnly()">👤 Clients${cliCount ? ` (${cliCount})` : ''}</button>
     `;
 
@@ -3322,7 +3795,35 @@
     document.getElementById('ddDays').innerHTML = ddHtml;
   }
 
+  function openHistoryTab(tab) {
+    historyTab = tab || 'days';
+    historyOpen = true;
+    document.getElementById('historyPanel').classList.add('open');
+    renderHistoryPanel();
+  }
+
+  function setHistoryTab(tab) {
+    historyTab = tab;
+    renderHistoryPanel();
+  }
+
+  function setTopPeriod(days) {
+    topPeriodDays = days;
+    renderTopMissing();
+  }
+
   function renderHistoryPanel() {
+    const isTop = historyTab === 'top';
+    document.getElementById('hTabDays').classList.toggle('active', !isTop);
+    document.getElementById('hTabTop').classList.toggle('active', isTop);
+    document.getElementById('historyGrid').style.display = isTop ? 'none' : 'grid';
+    document.getElementById('topMissingWrap').style.display = isTop ? 'block' : 'none';
+
+    if (isTop) {
+      renderTopMissing();
+      return;
+    }
+
     const grid = document.getElementById('historyGrid');
     const stats = getDayStats(true);
     const days = Object.keys(stats).sort((a, b) => b.localeCompare(a));
@@ -3341,6 +3842,72 @@
           <div class="history-meta">${s.total} produit(s) · ${bought} acheté(s)${clientText}</div>
         </button>`;
     }).join('');
+  }
+
+  function renderTopMissing() {
+    document.getElementById('topPeriod30').classList.toggle('active', topPeriodDays === 30);
+    document.getElementById('topPeriodAll').classList.toggle('active', topPeriodDays === 0);
+
+    const cutoff = topPeriodDays > 0 ? Date.now() - topPeriodDays * 86400000 : 0;
+    const agg = new Map();
+
+    allManquants.forEach(item => {
+      if (cutoff > 0 && item.cree_le) {
+        const ts = new Date(item.cree_le).getTime();
+        if (!Number.isNaN(ts) && ts < cutoff) return;
+      }
+      const nom = (item.nom_produit || '').trim();
+      if (!nom) return;
+      const det = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
+      const key = `${nom.toLowerCase()}|${det.toLowerCase()}`;
+      if (!agg.has(key)) {
+        agg.set(key, {
+          nom,
+          detail: item.detail || '',
+          cleanDet: det,
+          isPara: isParapharm(item),
+          count: 0,
+          totalQty: 0
+        });
+      }
+      const entry = agg.get(key);
+      entry.count += 1;
+      entry.totalQty += Math.max(1, parseInt(item.quantite, 10) || 1);
+    });
+
+    topMissingItems = Array.from(agg.values())
+      .sort((a, b) => b.count - a.count || b.totalQty - a.totalQty)
+      .slice(0, 10);
+
+    const listEl = document.getElementById('topMissingList');
+    if (topMissingItems.length === 0) {
+      listEl.innerHTML = '<div class="empty">Aucune donnée sur cette période.</div>';
+      return;
+    }
+
+    const maxCount = topMissingItems[0].count || 1;
+    listEl.innerHTML = topMissingItems.map((it, idx) => {
+      const pct = Math.max(12, Math.round((it.count / maxCount) * 100));
+      const sub = `${it.cleanDet ? `${it.cleanDet} · ` : ''}${it.count} fois · ${it.totalQty} boîte${it.totalQty > 1 ? 's' : ''}`;
+      return `
+        <div class="top-item">
+          <span class="top-rank">${idx + 1}</span>
+          <div class="top-info">
+            <div class="top-name">${escapeHtml(it.nom)}</div>
+            <div class="top-sub">${escapeHtml(sub)}</div>
+            <div class="top-bar-track"><div class="top-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          <button class="sr-add ${it.isPara ? 'para' : ''}" onclick="addTopMissingByIdx(${idx})" title="Ajouter à la liste">+</button>
+        </div>`;
+    }).join('');
+  }
+
+  function addTopMissingByIdx(idx) {
+    const it = topMissingItems[idx];
+    if (!it) return;
+    const clean = it.cleanDet;
+    const det = it.isPara ? `${clean} ${PARA_TAG}`.trim() : clean;
+    insertOrMerge(it.nom, det, 1, false, '');
   }
 
   /* ========== EXPORT CSV / WHATSAPP / IMPRESSION ========== */
@@ -3383,6 +3950,7 @@
       if (categoryFilter === 'para' && !isParapharm(x)) return false;
       if (categoryFilter === 'med' && isParapharm(x)) return false;
       if (urgentOnly && !x.urgent) return false;
+      if (ruptureOnly && !isRupture(x)) return false;
       if (clientOnly && !isClientOrder(x)) return false;
       if (qFilter && !`${x.nom_produit || ''} ${x.detail || ''} ${x.note || ''}`.toLowerCase().includes(qFilter)) return false;
       return true;
@@ -3429,10 +3997,11 @@
 
     const fmtLine = r => {
       const urg = r.urgent ? ' <span class="print-urgent">[URGENT]</span>' : '';
+      const rup = isRupture(r) ? ' [RUPTURE]' : '';
       const cli = isClientOrder(r) ? ' [CLIENT]' : '';
       const det = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
       const detStr = det ? ` (${escapeHtml(det)})` : '';
-      return `<div class="print-line">- ${escapeHtml(r.nom_produit)}${detStr} (x${r.quantite})${urg}${cli}</div>`;
+      return `<div class="print-line">- ${escapeHtml(r.nom_produit)}${detStr} (x${r.quantite})${urg}${rup}${cli}</div>`;
     };
 
     if (meds.length > 0) {
@@ -3455,10 +4024,11 @@
 
     const fmt = r => {
       const u = r.urgent ? ' [URGENT]' : '';
+      const rup = isRupture(r) ? ' [RUPTURE]' : '';
       const c = isClientOrder(r) ? ' [CLIENT]' : '';
       const det = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
       const d = det ? ` (${det})` : '';
-      return `- ${r.nom_produit}${d} (x${r.quantite})${u}${c}`;
+      return `- ${r.nom_produit}${d} (x${r.quantite})${u}${rup}${c}`;
     };
 
     if (meds.length > 0) {
@@ -3519,14 +4089,17 @@
     const checked = isChecked(r) || archived;
     const isCli = isClientOrder(r);
     const isPara = isParapharm(r);
+    const isRup = isRupture(r);
     let cls = '';
     if (archived) cls = 'archived';
     else if (checked) cls = 'checked';
     else if (r.urgent) cls = 'urgent';
+    else if (isRup) cls = 'rupture-row-item';
     else if (isCli) cls = 'client-row-item';
     else if (isPara) cls = 'para-row-item';
 
     const urgBadge = r.urgent ? '<span class="badge badge-urgent">URGENT</span>' : '';
+    const rupBadge = isRup ? '<span class="badge badge-rupture">RUPTURE</span>' : '';
     const cliBadge = isCli ? '<span class="badge badge-client">CLIENT</span>' : '';
     const archBadge = archived ? '<span class="badge badge-archived">ACHETÉ</span>' : '';
     const detailClean = cleanDetail(r.detail).replace('Commande spéciale client', '').trim();
@@ -3543,14 +4116,18 @@
             : `<input type="checkbox" class="order-check" ${checked ? 'checked' : ''} onchange="toggleOrdered(${r.id}, this.checked)" title="Cocher si déjà commandé">`
           }
           <div class="row-main" onclick="openEditModal(${r.id})">
-            <div class="row-title">${archBadge}${cliBadge}${urgBadge}${escapeHtml(r.nom_produit)}</div>
+            <div class="row-title">${archBadge}${cliBadge}${urgBadge}${rupBadge}${escapeHtml(r.nom_produit)}</div>
             ${detailHtml}
             ${noteHtml}
           </div>
         </div>
         <div class="row-actions">
           <button class="btn-cat desktop-only-action ${isPara ? 'para' : ''}" onclick="toggleCategory(${r.id})" title="Basculer Médicament / Parapharmacie">${isPara ? 'Para' : 'Méd'}</button>
-          <input type="number" inputmode="numeric" min="1" value="${r.quantite}" class="qty-input" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
+          <div class="qty-stepper">
+            <button class="qty-step-btn" onclick="stepQty(${r.id}, -1)" aria-label="Diminuer quantité">−</button>
+            <input type="number" inputmode="numeric" min="1" value="${r.quantite}" id="oqty-${r.id}" class="qty-step-val" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
+            <button class="qty-step-btn" onclick="stepQty(${r.id}, 1)" aria-label="Augmenter quantité">+</button>
+          </div>
           <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
           <button class="btn-edit desktop-only-action" onclick="openEditModal(${r.id})" title="Modifier">✏️</button>
           <button class="btn-del desktop-only-action" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
@@ -3615,6 +4192,13 @@
   }
 
   /* ========== ÉDITION / SUPPRESSION / ACTIONS ========== */
+  function syncEditModalButtons(item) {
+    const isPara = isParapharm(item);
+    const isRup = isRupture(item);
+    document.getElementById('editCatToggleBtn').textContent = isPara ? '💊 Passer en Médicament' : '🧴 Passer en Parapharm';
+    document.getElementById('editRuptureBtn').textContent = isRup ? '✅ Retirer « Rupture grossiste »' : '⚠️ Marquer en rupture grossiste';
+  }
+
   function openEditModal(id) {
     const item = allManquants.find(x => x.id === id);
     if (!item) return;
@@ -3622,8 +4206,7 @@
     document.getElementById('editNom').value = item.nom_produit || '';
     document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
     document.getElementById('editNote').value = item.note || '';
-    const isPara = isParapharm(item);
-    document.getElementById('editCatToggleBtn').textContent = isPara ? '💊 Passer en Médicament' : '🧴 Passer en Parapharm';
+    syncEditModalButtons(item);
     document.getElementById('editModal').classList.add('open');
   }
 
@@ -3635,17 +4218,27 @@
     const id = parseInt(document.getElementById('editId').value, 10);
     await toggleCategory(id);
     const item = allManquants.find(x => x.id === id);
-    if (item) {
-      document.getElementById('editCatToggleBtn').textContent = isParapharm(item)
-        ? '💊 Passer en Médicament'
-        : '🧴 Passer en Parapharm';
-    }
+    if (item) syncEditModalButtons(item);
+  }
+
+  async function toggleRuptureFromModal() {
+    const id = parseInt(document.getElementById('editId').value, 10);
+    await toggleRupture(id);
+    const item = allManquants.find(x => x.id === id);
+    if (item) syncEditModalButtons(item);
   }
 
   async function deleteFromModal() {
     const id = parseInt(document.getElementById('editId').value, 10);
     closeEditModal();
     await deleteItem(id);
+  }
+
+  function composeDetailWithTags(baseText, { isClient, isPara, hasMedOverride, isRup }) {
+    const prefix = isClient ? 'Commande spéciale client ' : '';
+    const catTag = isPara ? ` ${PARA_TAG}` : (hasMedOverride ? ` ${MED_OVERRIDE_TAG}` : '');
+    const rupTag = isRup ? ` ${RUPTURE_TAG}` : '';
+    return `${prefix}${baseText}${catTag}${rupTag}`.replace(/\s+/g, ' ').trim();
   }
 
   async function saveEditModal() {
@@ -3657,9 +4250,12 @@
     const newNote = document.getElementById('editNote').value.trim();
     if (!newNom) return toast('Le nom ne peut pas être vide.');
 
-    const prefix = isClientOrder(item) ? 'Commande spéciale client ' : '';
-    const tag = isParapharm(item) ? ` ${PARA_TAG}` : (String(item.detail || '').includes(MED_OVERRIDE_TAG) ? ` ${MED_OVERRIDE_TAG}` : '');
-    const finalDetail = `${prefix}${newDetailBase}${tag}`.trim();
+    const finalDetail = composeDetailWithTags(newDetailBase, {
+      isClient: isClientOrder(item),
+      isPara: isParapharm(item),
+      hasMedOverride: String(item.detail || '').includes(MED_OVERRIDE_TAG),
+      isRup: isRupture(item)
+    });
 
     item.nom_produit = newNom;
     item.detail = finalDetail;
@@ -3682,13 +4278,36 @@
     const item = allManquants.find(x => x.id === id);
     if (!item) return;
     const currentlyPara = isParapharm(item);
-    const base = cleanDetail(item.detail);
-    const newDetail = currentlyPara ? `${base} ${MED_OVERRIDE_TAG}`.trim() : `${base} ${PARA_TAG}`.trim();
+    const base = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
+    const newDetail = composeDetailWithTags(base, {
+      isClient: isClientOrder(item),
+      isPara: !currentlyPara,
+      hasMedOverride: currentlyPara,
+      isRup: isRupture(item)
+    });
     item.detail = newDetail;
     refreshUI();
     const { error } = await db.from('manquants').update({ detail: newDetail }).eq('id', id);
     if (error) { toast('Erreur : ' + error.message); loadOrders(); }
     else toast(`${item.nom_produit} → ${currentlyPara ? 'Médicament' : 'Parapharmacie'}`);
+  }
+
+  async function toggleRupture(id) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const nextRup = !isRupture(item);
+    const base = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
+    const newDetail = composeDetailWithTags(base, {
+      isClient: isClientOrder(item),
+      isPara: isParapharm(item),
+      hasMedOverride: String(item.detail || '').includes(MED_OVERRIDE_TAG),
+      isRup: nextRup
+    });
+    item.detail = newDetail;
+    refreshUI();
+    const { error } = await db.from('manquants').update({ detail: newDetail }).eq('id', id);
+    if (error) { toast('Erreur : ' + error.message); loadOrders(); }
+    else toast(nextRup ? `${item.nom_produit} marqué en rupture` : `Rupture retirée (${item.nom_produit})`);
   }
 
   async function toggleOrdered(id, checked) {
@@ -3702,11 +4321,31 @@
     }
   }
 
+  function stepQty(id, delta) {
+    const item = allManquants.find(x => x.id === id);
+    if (!item) return;
+    const nextQty = Math.max(1, (parseInt(item.quantite, 10) || 1) + delta);
+    if (nextQty === item.quantite) return;
+    item.quantite = nextQty;
+    const inp = document.getElementById('oqty-' + id);
+    if (inp) inp.value = nextQty;
+
+    clearTimeout(qtySyncTimers[id]);
+    qtySyncTimers[id] = setTimeout(async () => {
+      const { error } = await db.from('manquants').update({ quantite: item.quantite }).eq('id', id);
+      if (error) {
+        loadOrders();
+        toast('Erreur : ' + error.message);
+      }
+    }, 240);
+  }
+
   async function changeQty(id, rawVal, inputEl) {
     const newQty = Math.max(1, parseInt(rawVal, 10) || 1);
     if (inputEl) inputEl.value = newQty;
     const item = allManquants.find(x => x.id === id);
     if (item) item.quantite = newQty;
+    clearTimeout(qtySyncTimers[id]);
     const { error } = await db.from('manquants').update({ quantite: newQty }).eq('id', id);
     if (error) {
       loadOrders();
@@ -3797,6 +4436,460 @@
     setTimeout(() => askMarkExportedChecked(list), 400);
   }
 
+  /* ========== RECHERCHE VOCALE (MICROPHONE TÉLÉPHONE) ========== */
+  let voiceRecognition = null;
+  let isVoiceListening = false;
+
+  function cleanSpokenPharmacyText(text) {
+    return String(text || '')
+      .trim()
+      .replace(/\b(\d+)\s*grammes?\b/gi, '$1g')
+      .replace(/\b(\d+)\s*milligrammes?\b/gi, '$1mg')
+      .replace(/\b(\d+)\s*microgrammes?\b/gi, '$1mcg')
+      .replace(/[.,;!?]+$/g, '')
+      .trim();
+  }
+
+  function stopVoiceSearch() {
+    isVoiceListening = false;
+    const btn = document.getElementById('voiceBtn');
+    if (btn) btn.classList.remove('listening');
+    if (voiceRecognition) {
+      try { voiceRecognition.stop(); } catch {}
+    }
+  }
+
+  function toggleVoiceSearch() {
+    if (isVoiceListening) {
+      stopVoiceSearch();
+      return;
+    }
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      toast('Dictée vocale non supportée par ce navigateur.');
+      return;
+    }
+
+    try {
+      voiceRecognition = new SpeechRec();
+      voiceRecognition.lang = 'fr-FR';
+      voiceRecognition.interimResults = true;
+      voiceRecognition.continuous = false;
+      voiceRecognition.maxAlternatives = 1;
+
+      voiceRecognition.onstart = () => {
+        isVoiceListening = true;
+        document.getElementById('voiceBtn').classList.add('listening');
+        toast('🎙 Parlez maintenant...');
+      };
+
+      voiceRecognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        const cleaned = cleanSpokenPharmacyText(transcript);
+        const inp = document.getElementById('searchInput');
+        inp.value = cleaned;
+        document.getElementById('clearSearchBtn').style.display = cleaned ? 'flex' : 'none';
+        if (cleaned.length >= 2) {
+          if (window.innerWidth <= 820) enterMobileSearchMode();
+          searchMedicaments();
+        }
+      };
+
+      voiceRecognition.onerror = (event) => {
+        stopVoiceSearch();
+        if (event.error === 'not-allowed') {
+          toast('Autorisez le micro dans le navigateur.');
+        } else if (event.error === 'no-speech') {
+          toast('Aucune voix détectée, réessayez.');
+        } else if (event.error !== 'aborted') {
+          toast('Erreur micro : ' + event.error);
+        }
+      };
+
+      voiceRecognition.onend = () => {
+        isVoiceListening = false;
+        const btn = document.getElementById('voiceBtn');
+        if (btn) btn.classList.remove('listening');
+      };
+
+      voiceRecognition.start();
+    } catch {
+      stopVoiceSearch();
+      toast('Impossible de démarrer le micro.');
+    }
+  }
+
+  /* ========== PHOTO MÉDICAMENT (GEMINI VISION + CLÉ LOCALE) ========== */
+  const GEMINI_KEY_STORAGE = 'phr_gemini_key';
+  const GEMINI_MODELS = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-2.5-flash-lite',
+    'gemini-2.5-flash'
+  ];
+
+  function getGeminiKey() {
+    return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+  }
+
+  function updateApiKeyUI() {
+    const hasKey = getGeminiKey().length > 10;
+    const photoBtn = document.getElementById('photoBtn');
+    if (photoBtn) photoBtn.classList.toggle('key-ready', hasKey);
+    const ddState = document.getElementById('ddApiKeyState');
+    if (ddState) {
+      ddState.textContent = hasKey ? 'Active ✓' : 'Non';
+      ddState.style.color = hasKey ? 'var(--accent)' : 'var(--muted)';
+    }
+    const clearBtn = document.getElementById('btnClearGeminiKey');
+    if (clearBtn) clearBtn.style.display = hasKey ? 'inline-flex' : 'none';
+  }
+
+  function openApiKeySheet() {
+    exitMobileSearchMode();
+    const input = document.getElementById('geminiKeyInput');
+    const existing = getGeminiKey();
+    input.value = existing;
+    input.type = 'password';
+    document.getElementById('toggleKeyVisBtn').textContent = '👁';
+    document.getElementById('apiKeyStatus').textContent = existing
+      ? 'Clé enregistrée localement sur ce téléphone.'
+      : '';
+    document.getElementById('apiKeyStatus').style.color = 'var(--accent)';
+    updateApiKeyUI();
+    document.getElementById('apiKeySheet').classList.add('open');
+    setTimeout(() => input.focus(), 100);
+  }
+
+  function closeApiKeySheet() {
+    document.getElementById('apiKeySheet').classList.remove('open');
+  }
+
+  function toggleGeminiKeyVisibility() {
+    const inp = document.getElementById('geminiKeyInput');
+    const isPwd = inp.type === 'password';
+    inp.type = isPwd ? 'text' : 'password';
+    document.getElementById('toggleKeyVisBtn').textContent = isPwd ? '🙈' : '👁';
+  }
+
+  function saveGeminiKey() {
+    const val = document.getElementById('geminiKeyInput').value.trim();
+    const status = document.getElementById('apiKeyStatus');
+    if (!val || val.length < 15) {
+      status.style.color = 'var(--danger)';
+      status.textContent = 'Clé invalide (elle commence généralement par AIza...).';
+      return;
+    }
+    localStorage.setItem(GEMINI_KEY_STORAGE, val);
+    updateApiKeyUI();
+    closeApiKeySheet();
+    toast('Clé Gemini enregistrée ! Appuyez sur 📷 pour scanner.');
+  }
+
+  function clearGeminiKey() {
+    localStorage.removeItem(GEMINI_KEY_STORAGE);
+    document.getElementById('geminiKeyInput').value = '';
+    updateApiKeyUI();
+    closeApiKeySheet();
+    toast('Clé Gemini effacée de ce téléphone.');
+  }
+
+  function onPhotoButtonClick() {
+    if (!getGeminiKey()) {
+      openApiKeySheet();
+      return;
+    }
+    triggerPhotoCapture();
+  }
+
+  function triggerPhotoCapture() {
+    const inp = document.getElementById('photoInput');
+    inp.value = '';
+    inp.click();
+  }
+
+  function openPhotoSheet() {
+    exitMobileSearchMode();
+    document.getElementById('photoSheet').classList.add('open');
+  }
+
+  function closePhotoSheet() {
+    document.getElementById('photoSheet').classList.remove('open');
+  }
+
+  function compressPhotoToBase64(file, maxSide = 1024, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Impossible de lire la photo.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Format image non reconnu.'));
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width >= height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({
+            dataUrl,
+            base64: dataUrl.split(',')[1]
+          });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function callGeminiVision(base64Jpeg, apiKey) {
+    const prompt = [
+      'Tu es un assistant pharmacien en Algérie.',
+      'Identifie tous les médicaments ou produits de parapharmacie visibles sur cette photo (boîte, flacon, tube ou plaquette).',
+      'Réponds UNIQUEMENT en JSON valide selon ce schéma exact :',
+      '{"products":[{"nom":"nom commercial principal sans dosage","dci":"principe actif si visible sinon vide","dosage":"ex: 1000MG ou 500MG sinon vide","forme":"ex: COMPRIME sinon vide","categorie":"med ou para"}]}',
+      'Si aucun produit n est lisible, renvoie {"products":[]}.'
+    ].join(' ');
+
+    const body = {
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: 'image/jpeg', data: base64Jpeg } }
+        ]
+      }],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: 'application/json'
+      }
+    };
+
+    let lastErr = 'Erreur Gemini inconnue.';
+    for (const model of GEMINI_MODELS) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (res.status === 404 || res.status === 429) {
+        try {
+          const errJson = await res.json();
+          lastErr = errJson?.error?.message || `HTTP ${res.status}`;
+        } catch {
+          lastErr = `HTTP ${res.status}`;
+        }
+        continue; // Essaye automatiquement le modèle gratuit suivant
+      }
+
+      if (!res.ok) {
+        let msg = `Erreur HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error?.message) msg = errJson.error.message;
+        } catch {}
+        throw new Error(msg);
+      }
+
+      const json = await res.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      const parsed = JSON.parse(cleanedJson);
+      return Array.isArray(parsed.products) ? parsed.products : [];
+    }
+
+    throw new Error(lastErr);
+  }
+
+  async function onPhotoSelected(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const apiKey = getGeminiKey();
+    if (!apiKey) {
+      openApiKeySheet();
+      return;
+    }
+
+    openPhotoSheet();
+    const previewRow = document.getElementById('photoPreviewRow');
+    const thumb = document.getElementById('photoThumb');
+    const statusEl = document.getElementById('photoStatus');
+    const spinner = document.getElementById('photoSpinner');
+    const bodyEl = document.getElementById('photoResultsBody');
+
+    previewRow.style.display = 'flex';
+    spinner.style.display = 'block';
+    statusEl.innerHTML = 'Analyse de la photo…<small>Lecture du médicament avec Gemini Vision</small>';
+    bodyEl.innerHTML = '';
+    photoDetectedGroups = [];
+
+    try {
+      const { dataUrl, base64 } = await compressPhotoToBase64(file);
+      thumb.src = dataUrl;
+
+      const detected = await callGeminiVision(base64, apiKey);
+      spinner.style.display = 'none';
+
+      if (!detected || detected.length === 0) {
+        statusEl.innerHTML = 'Aucun médicament reconnu<small>Essayez avec une photo plus nette et bien éclairée.</small>';
+        bodyEl.innerHTML = '<div class="empty">Aucun nom de produit lisible sur cette image.</div>';
+        return;
+      }
+
+      statusEl.innerHTML = `${detected.length} produit${detected.length > 1 ? 's' : ''} détecté${detected.length > 1 ? 's' : ''}<small>Choisissez la boîte correspondante ci-dessous</small>`;
+
+      for (const prod of detected) {
+        const nom = String(prod.nom || '').trim();
+        const dci = String(prod.dci || '').trim();
+        const dosage = String(prod.dosage || '').trim();
+        const isPara = String(prod.categorie || '').toLowerCase() === 'para';
+        const tabMode = isPara ? 'para' : 'med';
+
+        const matchedMap = new Map();
+        const tryQueries = [
+          [nom, dosage].filter(Boolean).join(' '),
+          nom,
+          dci
+        ].filter(q => q.length >= 2);
+
+        for (const tq of tryQueries) {
+          const { results } = await smartSearch(tq, tabMode);
+          for (const r of results) {
+            if (!matchedMap.has(r.id)) matchedMap.set(r.id, r);
+            if (matchedMap.size >= 6) break;
+          }
+          if (matchedMap.size >= 6) break;
+        }
+
+        // Si rien trouvé dans l'onglet supposé, élargir à tout le catalogue
+        if (matchedMap.size === 0 && nom.length >= 2) {
+          const { results } = await smartSearch(nom, 'all');
+          for (const r of results.slice(0, 6)) matchedMap.set(r.id, r);
+        }
+
+        photoDetectedGroups.push({
+          detectedNom: nom || dci || 'Produit',
+          detectedSub: [dosage, prod.forme, dci].filter(Boolean).join(' · '),
+          isPara,
+          matches: Array.from(matchedMap.values())
+        });
+      }
+
+      renderPhotoResults();
+    } catch (err) {
+      spinner.style.display = 'none';
+      const msg = err && err.message ? err.message : 'Erreur inconnue';
+      statusEl.innerHTML = 'Erreur d’analyse<small>Vérifiez votre clé API Gemini ou votre connexion.</small>';
+      bodyEl.innerHTML = `<div class="empty" style="color:var(--danger);border-color:var(--danger-border);">${escapeHtml(msg)}</div>`;
+    }
+  }
+
+  function renderPhotoResults() {
+    const bodyEl = document.getElementById('photoResultsBody');
+    if (!photoDetectedGroups.length) {
+      bodyEl.innerHTML = '<div class="empty">Aucun résultat.</div>';
+      return;
+    }
+
+    bodyEl.innerHTML = photoDetectedGroups.map((grp, gIdx) => {
+      const headLabel = grp.detectedSub ? `${grp.detectedNom} (${grp.detectedSub})` : grp.detectedNom;
+      let rowsHtml = '';
+      if (grp.matches.length > 0) {
+        rowsHtml = grp.matches.map((m, mIdx) => {
+          const isParaRow = m._para || grp.isPara;
+          const { nom, baseDetail, detail } = buildCatalogItemData(m, isParaRow);
+          const meta = baseDetail || m.dci || m.labo || '';
+          const existing = findTodayPending(nom, detail);
+          const alreadyBadge = existing
+            ? `<button class="already-chip" onclick="bumpExistingQty(${existing.id}, 1)">×${existing.quantite} +1</button>`
+            : '';
+          return `
+            <div class="sr-row ${isParaRow ? 'para-row' : ''}">
+              <div class="sr-info">
+                <div class="sr-top">
+                  <span class="sr-name">${escapeHtml(nom)}</span>
+                  ${alreadyBadge}
+                </div>
+                ${meta ? `<div class="sr-meta">${escapeHtml(meta)}</div>` : ''}
+              </div>
+              <div class="sr-controls">
+                <input type="number" inputmode="numeric" min="1" value="1" id="pqty-${gIdx}-${mIdx}" class="sr-qty" aria-label="Quantité">
+                <button class="sr-add ${isParaRow ? 'para' : ''}" onclick="addPhotoMatch(${gIdx}, ${mIdx})" title="Ajouter">+</button>
+              </div>
+            </div>`;
+        }).join('');
+      } else {
+        rowsHtml = `
+          <div class="sr-manual-row ${grp.isPara ? 'para' : ''}">
+            <div class="sr-manual-top">
+              <div class="sr-info">
+                <div class="sr-name">+ Ajouter « ${escapeHtml(grp.detectedNom)} » hors liste</div>
+                ${grp.detectedSub ? `<div class="sr-meta">${escapeHtml(grp.detectedSub)}</div>` : ''}
+              </div>
+              <button class="sr-add ${grp.isPara ? 'para' : ''}" onclick="addPhotoManual(${gIdx})" title="Ajouter hors liste">+</button>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="photo-group">
+          <div class="photo-group-head">
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔍 ${escapeHtml(headLabel)}</span>
+            <button class="photo-search-link" onclick="searchFromPhotoGroup(${gIdx})">Voir tout</button>
+          </div>
+          ${rowsHtml}
+        </div>`;
+    }).join('');
+  }
+
+  async function addPhotoMatch(gIdx, mIdx) {
+    const grp = photoDetectedGroups[gIdx];
+    if (!grp || !grp.matches[mIdx]) return;
+    const m = grp.matches[mIdx];
+    const isParaRow = m._para || grp.isPara;
+    const { nom, detail } = buildCatalogItemData(m, isParaRow);
+    const qtyEl = document.getElementById(`pqty-${gIdx}-${mIdx}`);
+    const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1, 10) || 1);
+    const note = document.getElementById('quickNote').value.trim();
+    await insertOrMerge(nom, detail, qty, false, note);
+    renderPhotoResults();
+  }
+
+  async function addPhotoManual(gIdx) {
+    const grp = photoDetectedGroups[gIdx];
+    if (!grp) return;
+    const detail = [grp.detectedSub, grp.isPara ? PARA_TAG : MED_OVERRIDE_TAG].filter(Boolean).join(' ').trim();
+    await insertOrMerge(grp.detectedNom, detail, 1, false, '');
+    renderPhotoResults();
+  }
+
+  function searchFromPhotoGroup(gIdx) {
+    const grp = photoDetectedGroups[gIdx];
+    if (!grp) return;
+    closePhotoSheet();
+    setSearchTab(grp.isPara ? 'para' : 'med');
+    const inp = document.getElementById('searchInput');
+    inp.value = grp.detectedNom;
+    document.getElementById('clearSearchBtn').style.display = 'flex';
+    if (window.innerWidth <= 820) enterMobileSearchMode();
+    searchMedicaments();
+  }
+
   /* ========== TEMPS RÉEL + RE-SYNCHRO AUTOMATIQUE AU RÉVEIL MOBILE ========== */
   db.channel('manquants-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'manquants' }, () => loadOrders())
@@ -3816,6 +4909,7 @@
     document.getElementById('connStatus').classList.add('err');
   });
 
+  updateApiKeyUI();
   loadOrders();
   refreshCatalogCache(false);
 </script>
