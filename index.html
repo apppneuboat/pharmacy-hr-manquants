@@ -1898,59 +1898,81 @@
       border-color: var(--amber-border);
     }
 
-    /* ========== STEPPER TACTILE QUANTITÉ (- 1 +) ========== */
-    .qty-stepper {
+    /* ========== BADGE QUANTITÉ COMPACT SUR LA LISTE + SÉLECTEUR DANS MODALE ========== */
+    .qty-pill-btn {
+      min-width: 34px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      background: var(--surface-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      overflow: hidden;
-      height: 28px;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .qty-step-btn {
-      width: 24px;
-      height: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 15px;
+    .qty-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .modal-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 20px;
       font-weight: 800;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
+      flex-shrink: 0;
     }
 
-    .qty-step-btn:hover {
-      background: var(--accent-soft);
+    .modal-qty-btn:hover {
+      border-color: var(--accent);
       color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    .qty-step-val {
-      width: 28px;
-      height: 100%;
-      border: none;
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
+    .modal-qty-input {
+      width: 64px !important;
+      height: 40px;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 16px !important;
       font-weight: 800;
-      outline: none;
-      padding: 0;
+      padding: 0 6px !important;
       -moz-appearance: textfield;
     }
 
-    .qty-step-val::-webkit-outer-spin-button,
-    .qty-step-val::-webkit-inner-spin-button {
+    .modal-qty-input::-webkit-outer-spin-button,
+    .modal-qty-input::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
+    }
+
+    .modal-qty-chip {
+      height: 40px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border-radius: 11px;
     }
 
     /* ========== HISTORIQUE : ONGLETS PAR JOUR / TOP MANQUANTS ========== */
@@ -2438,6 +2460,16 @@
       <label>Note / Info client</label>
       <input type="text" id="editNote" onkeydown="if(event.key==='Enter') saveEditModal()">
     </div>
+    <div class="modal-field">
+      <label>Quantité (nombre de boîtes)</label>
+      <div class="modal-qty-row">
+        <button type="button" class="modal-qty-btn" onclick="stepEditQty(-1)" aria-label="Diminuer">−</button>
+        <input type="number" inputmode="numeric" min="1" value="1" id="editQty" class="modal-qty-input" onkeydown="if(event.key==='Enter') saveEditModal()">
+        <button type="button" class="modal-qty-btn" onclick="stepEditQty(1)" aria-label="Augmenter">+</button>
+        <button type="button" class="btn btn-outline modal-qty-chip" onclick="stepEditQty(5)">+5</button>
+        <button type="button" class="btn btn-outline modal-qty-chip" onclick="stepEditQty(10)">+10</button>
+      </div>
+    </div>
     <div class="sheet-quick-actions-3">
       <button class="btn btn-amber-soft btn-full-span" id="editRuptureBtn" onclick="toggleRuptureFromModal()">⚠️ Marquer en rupture grossiste</button>
       <button class="btn btn-outline" id="editCatToggleBtn" onclick="toggleCategoryFromModal()">Basculer catégorie</button>
@@ -2622,6 +2654,7 @@
   }
 
   function exitMobileSearchMode() {
+    if (typeof stopVoiceSearch === 'function') stopVoiceSearch();
     document.body.classList.remove('mobile-searching');
     const inp = document.getElementById('searchInput');
     if (inp) inp.blur();
@@ -3277,6 +3310,7 @@
 
   function clearSearch(focus = true) {
     clearTimeout(searchTimer);
+    stopVoiceSearch();
     document.getElementById('searchInput').value = '';
     document.getElementById('clearSearchBtn').style.display = 'none';
     lastResults = [];
@@ -4123,11 +4157,7 @@
         </div>
         <div class="row-actions">
           <button class="btn-cat desktop-only-action ${isPara ? 'para' : ''}" onclick="toggleCategory(${r.id})" title="Basculer Médicament / Parapharmacie">${isPara ? 'Para' : 'Méd'}</button>
-          <div class="qty-stepper">
-            <button class="qty-step-btn" onclick="stepQty(${r.id}, -1)" aria-label="Diminuer quantité">−</button>
-            <input type="number" inputmode="numeric" min="1" value="${r.quantite}" id="oqty-${r.id}" class="qty-step-val" title="Quantité" onchange="changeQty(${r.id}, this.value, this)" onkeydown="if(event.key==='Enter') this.blur()">
-            <button class="qty-step-btn" onclick="stepQty(${r.id}, 1)" aria-label="Augmenter quantité">+</button>
-          </div>
+          <button class="qty-pill-btn" onclick="openEditModal(${r.id})" title="Cliquer pour modifier la quantité">×${r.quantite}</button>
           <button class="btn-urg ${r.urgent ? 'active' : ''}" onclick="updateField(${r.id}, 'urgent', ${!r.urgent})" title="Urgent">!</button>
           <button class="btn-edit desktop-only-action" onclick="openEditModal(${r.id})" title="Modifier">✏️</button>
           <button class="btn-del desktop-only-action" onclick="deleteItem(${r.id})" title="Supprimer">×</button>
@@ -4206,8 +4236,15 @@
     document.getElementById('editNom').value = item.nom_produit || '';
     document.getElementById('editDetail').value = cleanDetail(item.detail).replace('Commande spéciale client', '').trim();
     document.getElementById('editNote').value = item.note || '';
+    document.getElementById('editQty').value = Math.max(1, parseInt(item.quantite, 10) || 1);
     syncEditModalButtons(item);
     document.getElementById('editModal').classList.add('open');
+  }
+
+  function stepEditQty(delta) {
+    const inp = document.getElementById('editQty');
+    if (!inp) return;
+    inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
   }
 
   function closeEditModal() {
@@ -4248,6 +4285,7 @@
     const newNom = document.getElementById('editNom').value.trim();
     const newDetailBase = document.getElementById('editDetail').value.trim();
     const newNote = document.getElementById('editNote').value.trim();
+    const newQty = Math.max(1, parseInt(document.getElementById('editQty').value, 10) || 1);
     if (!newNom) return toast('Le nom ne peut pas être vide.');
 
     const finalDetail = composeDetailWithTags(newDetailBase, {
@@ -4260,11 +4298,12 @@
     item.nom_produit = newNom;
     item.detail = finalDetail;
     item.note = newNote;
+    item.quantite = newQty;
     closeEditModal();
     refreshUI();
 
     const { error } = await db.from('manquants').update({
-      nom_produit: newNom, detail: finalDetail, note: newNote
+      nom_produit: newNom, detail: finalDetail, note: newNote, quantite: newQty
     }).eq('id', id);
 
     if (error) {
@@ -4436,9 +4475,11 @@
     setTimeout(() => askMarkExportedChecked(list), 400);
   }
 
-  /* ========== RECHERCHE VOCALE (MICROPHONE TÉLÉPHONE) ========== */
+  /* ========== RECHERCHE VOCALE (MICROPHONE TÉLÉPHONE — FIX iOS SAFARI MULTI-USAGE) ========== */
   let voiceRecognition = null;
   let isVoiceListening = false;
+  let voiceStartWatchdog = null;
+  let voiceMaxTimer = null;
 
   function cleanSpokenPharmacyText(text) {
     return String(text || '')
@@ -4450,76 +4491,158 @@
       .trim();
   }
 
-  function stopVoiceSearch() {
+  function cleanupVoiceInstance(doAbort = false) {
+    clearTimeout(voiceStartWatchdog);
+    clearTimeout(voiceMaxTimer);
+    voiceStartWatchdog = null;
+    voiceMaxTimer = null;
     isVoiceListening = false;
     const btn = document.getElementById('voiceBtn');
     if (btn) btn.classList.remove('listening');
+
     if (voiceRecognition) {
-      try { voiceRecognition.stop(); } catch {}
+      const rec = voiceRecognition;
+      voiceRecognition = null;
+      rec.onstart = null;
+      rec.onresult = null;
+      rec.onspeechend = null;
+      rec.onaudioend = null;
+      rec.onerror = null;
+      rec.onend = null;
+      try {
+        if (doAbort) rec.abort();
+        else rec.stop();
+      } catch {}
     }
   }
 
-  function toggleVoiceSearch() {
-    if (isVoiceListening) {
-      stopVoiceSearch();
-      return;
-    }
+  function stopVoiceSearch() {
+    cleanupVoiceInstance(true);
+  }
+
+  function startVoiceSession(retryAttempt = 0) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       toast('Dictée vocale non supportée par ce navigateur.');
       return;
     }
 
-    try {
-      voiceRecognition = new SpeechRec();
-      voiceRecognition.lang = 'fr-FR';
-      voiceRecognition.interimResults = true;
-      voiceRecognition.continuous = false;
-      voiceRecognition.maxAlternatives = 1;
+    // Libère proprement toute session précédente (indispensable sur iOS Safari pour la 2e recherche)
+    cleanupVoiceInstance(true);
 
-      voiceRecognition.onstart = () => {
-        isVoiceListening = true;
-        document.getElementById('voiceBtn').classList.add('listening');
+    // Sur iPhone, fermer le clavier avant le micro évite que iOS bloque la 2e capture audio
+    const searchInp = document.getElementById('searchInput');
+    if (searchInp && document.activeElement === searchInp) {
+      searchInp.blur();
+    }
+
+    const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    let hasStarted = false;
+    let gotResult = false;
+
+    try {
+      const rec = new SpeechRec();
+      voiceRecognition = rec;
+      rec.lang = 'fr-FR';
+      // Sur iOS Safari, interimResults=false évite le blocage de la session audio après le 1er essai
+      rec.interimResults = !isIOS;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+
+      isVoiceListening = true;
+      const btn = document.getElementById('voiceBtn');
+      if (btn) btn.classList.add('listening');
+
+      // Watchdog si iOS ne déclenche pas onstart
+      voiceStartWatchdog = setTimeout(() => {
+        if (!hasStarted && voiceRecognition === rec) {
+          cleanupVoiceInstance(true);
+          toast('Micro indisponible, réessayez.');
+        }
+      }, 3000);
+
+      // Sécurité anti-blocage après 10s
+      voiceMaxTimer = setTimeout(() => {
+        if (voiceRecognition === rec) {
+          cleanupVoiceInstance(false);
+        }
+      }, 10000);
+
+      rec.onstart = () => {
+        if (voiceRecognition !== rec) return;
+        hasStarted = true;
+        clearTimeout(voiceStartWatchdog);
         toast('🎙 Parlez maintenant...');
       };
 
-      voiceRecognition.onresult = (event) => {
+      rec.onresult = (event) => {
+        if (voiceRecognition !== rec) return;
         let transcript = '';
+        let isFinal = false;
         for (let i = 0; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
+          if (event.results[i].isFinal) isFinal = true;
         }
         const cleaned = cleanSpokenPharmacyText(transcript);
+        if (!cleaned) return;
+        gotResult = true;
         const inp = document.getElementById('searchInput');
         inp.value = cleaned;
-        document.getElementById('clearSearchBtn').style.display = cleaned ? 'flex' : 'none';
+        document.getElementById('clearSearchBtn').style.display = 'flex';
         if (cleaned.length >= 2) {
           if (window.innerWidth <= 820) enterMobileSearchMode();
           searchMedicaments();
         }
-      };
-
-      voiceRecognition.onerror = (event) => {
-        stopVoiceSearch();
-        if (event.error === 'not-allowed') {
-          toast('Autorisez le micro dans le navigateur.');
-        } else if (event.error === 'no-speech') {
-          toast('Aucune voix détectée, réessayez.');
-        } else if (event.error !== 'aborted') {
-          toast('Erreur micro : ' + event.error);
+        if (isFinal || isIOS) {
+          cleanupVoiceInstance(false);
         }
       };
 
-      voiceRecognition.onend = () => {
-        isVoiceListening = false;
-        const btn = document.getElementById('voiceBtn');
-        if (btn) btn.classList.remove('listening');
+      rec.onspeechend = () => {
+        if (voiceRecognition !== rec) return;
+        try { rec.stop(); } catch {}
       };
 
-      voiceRecognition.start();
-    } catch {
-      stopVoiceSearch();
-      toast('Impossible de démarrer le micro.');
+      rec.onerror = (event) => {
+        if (voiceRecognition !== rec) return;
+        const err = event.error;
+        cleanupVoiceInstance(true);
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          toast('Autorisez le micro dans les réglages Safari.');
+        } else if (err === 'no-speech') {
+          toast('Aucune voix détectée, réessayez.');
+        } else if (err === 'audio-capture' && retryAttempt === 0) {
+          setTimeout(() => startVoiceSession(1), 220);
+        } else if (err !== 'aborted') {
+          toast('Erreur micro : ' + err);
+        }
+      };
+
+      rec.onend = () => {
+        if (voiceRecognition === rec) {
+          cleanupVoiceInstance(false);
+        }
+      };
+
+      rec.start();
+    } catch (e) {
+      cleanupVoiceInstance(true);
+      if (retryAttempt === 0) {
+        setTimeout(() => startVoiceSession(1), 200);
+      } else {
+        toast('Impossible de démarrer le micro.');
+      }
     }
+  }
+
+  function toggleVoiceSearch() {
+    if (isVoiceListening) {
+      cleanupVoiceInstance(true);
+      return;
+    }
+    startVoiceSession(0);
   }
 
   /* ========== PHOTO MÉDICAMENT (GEMINI VISION + CLÉ LOCALE) ========== */
@@ -4897,6 +5020,7 @@
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') loadOrders();
+    else stopVoiceSearch();
   });
 
   window.addEventListener('online', () => {
