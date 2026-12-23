@@ -3205,12 +3205,40 @@
     if (ddEl) ddEl.textContent = catalogLoaded ? `${catalogCache.length} réf.` : '';
   }
 
+  const EXTRA_PARAPHARM_CATALOG = [
+    { id: 'para-innoskin-1', nom: 'INNOSKIN SEBIOPUR GEL DERMO-NETTOYANT', dci: 'PARAPHARMACIE - PEAUX GRASSES ACNE', dosage: '150ML', forme: 'GEL NETTOYANT', cond: 'FLACON POMPE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-2', nom: 'INNOSKIN SEBIOPUR GEL DERMO-NETTOYANT', dci: 'PARAPHARMACIE - PEAUX GRASSES ACNE', dosage: '100ML', forme: 'GEL NETTOYANT', cond: 'FLACON', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-3', nom: 'INNOSKIN SEBIOPUR SOIN GLOBAL INTENSIF', dci: 'PARAPHARMACIE - ANTI-IMPERFECTIONS', dosage: '40ML', forme: 'SOIN GLOBAL', cond: 'TUBE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-4', nom: 'INNOSKIN SEBIOPUR BB CREME SPF 30', dci: 'PARAPHARMACIE - BB CREME PEAUX GRASSES', dosage: '40ML', forme: 'BB CREME TEINTE CLAIRE', cond: 'TUBE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-5', nom: 'INNOSKIN SKIN PROTECT CREME SOLAIRE INVISIBLE', dci: 'PARAPHARMACIE - ECRAN SOLAIRE', dosage: 'SPF 50+ · 40ML', forme: 'CREME SOLAIRE', cond: 'TUBE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-6', nom: 'INNOSKIN SKIN PROTECT FLUIDE SOLAIRE INVISIBLE', dci: 'PARAPHARMACIE - ECRAN SOLAIRE', dosage: 'SPF 50+ · 40ML', forme: 'FLUIDE SOLAIRE', cond: 'FLACON', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-7', nom: 'INNOSKIN SKIN PROTECT CREME SOLAIRE TEINTEE CLAIRE', dci: 'PARAPHARMACIE - ECRAN SOLAIRE TEINTE', dosage: 'SPF 50+ · 40ML', forme: 'CREME SOLAIRE TEINTEE', cond: 'TUBE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-8', nom: 'INNOSKIN HYDRA-SKIN CREME HYDRATANTE', dci: 'PARAPHARMACIE - HYDRATATION VISAGE', dosage: '50ML', forme: 'CREME VISAGE', cond: 'TUBE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-9', nom: 'INNOSKIN CICA-SKIN CREME REPARATRICE', dci: 'PARAPHARMACIE - SOIN REPARATEUR APAISANT', dosage: '100ML', forme: 'CREME REPARATRICE', cond: 'TUBE', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-10', nom: 'INNOSKIN XEROSKIN GEL NETTOYANT SURGRAS', dci: 'PARAPHARMACIE - PEAUX SECHES ATOPIQUES', dosage: '200ML', forme: 'GEL NETTOYANT SURGRAS', cond: 'FLACON', labo: 'INNOSKIN' },
+    { id: 'para-innoskin-11', nom: 'INNOSKIN XEROSKIN CREME EMOLLIENTE', dci: 'PARAPHARMACIE - PEAUX TRES SECHES VISAGE CORPS', dosage: '200ML', forme: 'CREME EMOLLIENTE', cond: 'TUBE', labo: 'INNOSKIN' }
+  ];
+
+  function mergeExtraParapharm(baseRows) {
+    const rows = Array.isArray(baseRows) ? baseRows.slice() : [];
+    const seen = new Set(rows.map(r => normalizeText(`${r.nom || ''} ${r.dosage || ''}`)));
+    EXTRA_PARAPHARM_CATALOG.forEach(item => {
+      const k = normalizeText(`${item.nom} ${item.dosage}`);
+      if (!seen.has(k)) {
+        seen.add(k);
+        rows.push(item);
+      }
+    });
+    return rows;
+  }
+
   async function refreshCatalogCache(force = false) {
     if (!force) {
       const cached = await idbGet('catalog_v1');
       if (cached && Array.isArray(cached) && cached.length > 0) {
-        rawCatalogRows = cached;
-        catalogCache = indexRows(cached);
+        const merged = mergeExtraParapharm(cached);
+        rawCatalogRows = merged;
+        catalogCache = indexRows(merged);
         catalogLoaded = true;
         updateCatalogStatusUI(`${catalogCache.length} réf.`);
         return;
@@ -3231,9 +3259,10 @@
       from += step;
     }
     if (all.length > 0) {
-      rawCatalogRows = all;
-      await idbSet('catalog_v1', all);
-      catalogCache = indexRows(all);
+      const merged = mergeExtraParapharm(all);
+      rawCatalogRows = merged;
+      await idbSet('catalog_v1', merged);
+      catalogCache = indexRows(merged);
       catalogLoaded = true;
       updateCatalogStatusUI(`${catalogCache.length} réf.`);
       if (force) toast(`Catalogue mis à jour (${catalogCache.length} réf.)`);
@@ -3352,6 +3381,22 @@
     query = query.or(`nom.ilike.%${firstWord}%,dci.ilike.%${firstWord}%,dosage.ilike.%${firstWord}%`).limit(80);
     const { data } = await query;
     let rows = data || [];
+    if (filterTab !== 'med') {
+      const extraHits = EXTRA_PARAPHARM_CATALOG.filter(r => {
+        const hay = normalizeText(`${r.nom} ${r.dci} ${r.dosage} ${r.forme}`);
+        return words.every(w => hay.includes(SYNONYMS[w] || w));
+      });
+      if (extraHits.length > 0) {
+        const seen = new Set(rows.map(r => normalizeText(`${r.nom || ''} ${r.dosage || ''}`)));
+        extraHits.forEach(item => {
+          const k = normalizeText(`${item.nom} ${item.dosage}`);
+          if (!seen.has(k)) {
+            seen.add(k);
+            rows.push(item);
+          }
+        });
+      }
+    }
 
     if (words.length > 1) {
       const restWords = words.slice(1).map(w => SYNONYMS[w] || w);
@@ -3373,7 +3418,8 @@
     'shampoing', 'shampoo', 'savon', 'gel douche', 'gel lavant', 'dentifrice', 'brosse a dents', 'bain de bouche',
     'deodorant', 'parfum', 'ecran', 'solaire', 'spf', 'creme', 'lotion', 'serum', 'micellaire', 'demaquillant',
     'preservatif', 'durex', 'manix', 'lubrifiant', 'serviette hygienique', 'tampon', 'protege-slip', 'coton',
-    'mustela', 'bioderma', 'avene', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'eucerin', 'topicrem', 'nivea', 'bepanthen', 'venus'
+    'mustela', 'bioderma', 'avene', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'eucerin', 'topicrem', 'nivea', 'bepanthen', 'venus',
+    'innoskin', 'sebiopur', 'xeroskin', 'cica-skin', 'cicaskin', 'hydra-skin', 'hydraskin'
   ];
 
   function looksLikeParaText(str) {
