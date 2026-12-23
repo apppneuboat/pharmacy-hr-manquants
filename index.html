@@ -2647,17 +2647,116 @@
     syncVisualViewport();
   }
 
+  /* ========== NAVIGATION RETOUR FAÇON APPLI NATIVE (GLISSEMENT RETOUR iPHONE / ANDROID) ========== */
+  const navStack = [];
+  let ignoringPopCount = 0;
+
+  function pushNavState(tag) {
+    if (navStack[navStack.length - 1] === tag) return;
+    navStack.push(tag);
+    try {
+      history.pushState({ phrNav: tag, depth: navStack.length }, '');
+    } catch {}
+  }
+
+  function replaceOrPushNavState(fromTag, toTag) {
+    if (navStack.length > 0 && navStack[navStack.length - 1] === fromTag) {
+      navStack[navStack.length - 1] = toTag;
+      try {
+        history.replaceState({ phrNav: toTag, depth: navStack.length }, '');
+      } catch {}
+    } else {
+      pushNavState(toTag);
+    }
+  }
+
+  function popNavStateIfTop(tag) {
+    if (navStack.length > 0 && navStack[navStack.length - 1] === tag) {
+      navStack.pop();
+      ignoringPopCount++;
+      try {
+        history.back();
+      } catch {
+        ignoringPopCount = Math.max(0, ignoringPopCount - 1);
+      }
+    } else {
+      const idx = navStack.lastIndexOf(tag);
+      if (idx >= 0) navStack.splice(idx, 1);
+    }
+  }
+
+  function handleInAppPop(tag) {
+    if (tag === 'search') {
+      exitMobileSearchMode(true);
+    } else if (tag === 'liste') {
+      showMobilePanel('saisie', true);
+    } else if (tag === 'sheet:moreDropdown') {
+      closeMoreMenu(true);
+    } else if (tag === 'sheet:clientSheet') {
+      closeClientSheet(true);
+    } else if (tag === 'sheet:editModal') {
+      closeEditModal(true);
+    } else if (tag === 'sheet:photoSheet') {
+      closePhotoSheet(true);
+    } else if (tag === 'sheet:apiKeySheet') {
+      closeApiKeySheet(true);
+    }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (ignoringPopCount > 0) {
+      ignoringPopCount--;
+      return;
+    }
+    if (navStack.length > 0) {
+      const top = navStack.pop();
+      handleInAppPop(top);
+    } else if (document.body.classList.contains('mobile-searching')) {
+      exitMobileSearchMode(true);
+    }
+  });
+
+  // Glissement bord gauche → droite en mode PWA (écran d'accueil iPhone où Safari ne gère pas le swipe)
+  (function initStandaloneEdgeSwipe() {
+    let startX = 0, startY = 0, tracking = false;
+    document.addEventListener('touchstart', e => {
+      if (!window.navigator.standalone || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (t.clientX <= 28 && navStack.length > 0) {
+        startX = t.clientX;
+        startY = t.clientY;
+        tracking = true;
+      }
+    }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (!tracking || !e.changedTouches.length) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = Math.abs(t.clientY - startY);
+      if (dx >= 65 && dy < 60 && navStack.length > 0) {
+        const top = navStack[navStack.length - 1];
+        handleInAppPop(top);
+        popNavStateIfTop(top);
+      }
+    }, { passive: true });
+  })();
+
   function enterMobileSearchMode() {
     if (window.innerWidth > 820) return;
     syncVisualViewport();
+    const already = document.body.classList.contains('mobile-searching');
     document.body.classList.add('mobile-searching');
+    if (!already) pushNavState('search');
   }
 
-  function exitMobileSearchMode() {
+  function exitMobileSearchMode(fromPop = false) {
     if (typeof stopVoiceSearch === 'function') stopVoiceSearch();
+    const wasOpen = document.body.classList.contains('mobile-searching');
     document.body.classList.remove('mobile-searching');
     const inp = document.getElementById('searchInput');
     if (inp) inp.blur();
+    if (wasOpen && !fromPop) popNavStateIfTop('search');
   }
 
   window.addEventListener('resize', () => {
@@ -2684,13 +2783,24 @@
 
   function toggleMoreMenu(e) {
     if (e) e.stopPropagation();
-    const open = document.getElementById('moreDropdown').classList.toggle('open');
-    document.getElementById('mobileMenuBackdrop').classList.toggle('open', open);
+    const dd = document.getElementById('moreDropdown');
+    const willOpen = !dd.classList.contains('open');
+    dd.classList.toggle('open', willOpen);
+    document.getElementById('mobileMenuBackdrop').classList.toggle('open', willOpen);
+    if (window.innerWidth <= 820) {
+      if (willOpen) pushNavState('sheet:moreDropdown');
+      else popNavStateIfTop('sheet:moreDropdown');
+    }
   }
 
-  function closeMoreMenu() {
-    document.getElementById('moreDropdown').classList.remove('open');
+  function closeMoreMenu(fromPop = false) {
+    const dd = document.getElementById('moreDropdown');
+    const wasOpen = dd.classList.contains('open');
+    dd.classList.remove('open');
     document.getElementById('mobileMenuBackdrop').classList.remove('open');
+    if (wasOpen && !fromPop && window.innerWidth <= 820) {
+      popNavStateIfTop('sheet:moreDropdown');
+    }
   }
 
   document.addEventListener('click', e => {
@@ -2729,14 +2839,20 @@
   }
 
   function openClientSheet() {
-    exitMobileSearchMode();
+    const wasSearch = document.body.classList.contains('mobile-searching');
+    exitMobileSearchMode(true);
     document.getElementById('clientSheet').classList.add('open');
+    if (wasSearch) replaceOrPushNavState('search', 'sheet:clientSheet');
+    else pushNavState('sheet:clientSheet');
     setTimeout(() => document.getElementById('clientName').focus(), 100);
   }
 
-  function closeClientSheet() {
-    document.getElementById('clientSheet').classList.remove('open');
+  function closeClientSheet(fromPop = false) {
+    const el = document.getElementById('clientSheet');
+    if (!el.classList.contains('open')) return;
+    el.classList.remove('open');
     document.getElementById('clientSuggestList').classList.remove('open');
+    if (!fromPop) popNavStateIfTop('sheet:clientSheet');
   }
 
   /* ========== NORMALISATION & MOTEUR DE RECHERCHE ========== */
@@ -3192,14 +3308,25 @@
     toast._timer = setTimeout(() => { t.style.display = 'none'; }, duration);
   }
 
-  function showMobilePanel(name) {
-    exitMobileSearchMode();
+  function showMobilePanel(name, fromPop = false) {
+    const wasSearch = document.body.classList.contains('mobile-searching');
+    exitMobileSearchMode(true);
     const isSaisie = name === 'saisie';
     document.getElementById('panelSaisie').classList.toggle('mobile-active', isSaisie);
     document.getElementById('panelCommandes').classList.toggle('mobile-active', !isSaisie);
     document.getElementById('mTabSaisie').classList.toggle('active', isSaisie);
     document.getElementById('mTabCommandes').classList.toggle('active', !isSaisie);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (!fromPop && window.innerWidth <= 820) {
+      if (!isSaisie) {
+        if (wasSearch) replaceOrPushNavState('search', 'liste');
+        else pushNavState('liste');
+      } else {
+        if (wasSearch) popNavStateIfTop('search');
+        popNavStateIfTop('liste');
+      }
+    }
   }
 
   function toggleHistory() {
@@ -4239,6 +4366,7 @@
     document.getElementById('editQty').value = Math.max(1, parseInt(item.quantite, 10) || 1);
     syncEditModalButtons(item);
     document.getElementById('editModal').classList.add('open');
+    pushNavState('sheet:editModal');
   }
 
   function stepEditQty(delta) {
@@ -4247,8 +4375,11 @@
     inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
   }
 
-  function closeEditModal() {
-    document.getElementById('editModal').classList.remove('open');
+  function closeEditModal(fromPop = false) {
+    const el = document.getElementById('editModal');
+    if (!el.classList.contains('open')) return;
+    el.classList.remove('open');
+    if (!fromPop) popNavStateIfTop('sheet:editModal');
   }
 
   async function toggleCategoryFromModal() {
@@ -4878,7 +5009,8 @@
   }
 
   function openApiKeySheet() {
-    exitMobileSearchMode();
+    const wasSearch = document.body.classList.contains('mobile-searching');
+    exitMobileSearchMode(true);
     const input = document.getElementById('geminiKeyInput');
     const existing = getGeminiKey();
     input.value = existing;
@@ -4890,11 +5022,17 @@
     document.getElementById('apiKeyStatus').style.color = 'var(--accent)';
     updateApiKeyUI();
     document.getElementById('apiKeySheet').classList.add('open');
+    if (wasSearch) replaceOrPushNavState('search', 'sheet:apiKeySheet');
+    else if (navStack[navStack.length - 1] === 'sheet:moreDropdown') replaceOrPushNavState('sheet:moreDropdown', 'sheet:apiKeySheet');
+    else pushNavState('sheet:apiKeySheet');
     setTimeout(() => input.focus(), 100);
   }
 
-  function closeApiKeySheet() {
-    document.getElementById('apiKeySheet').classList.remove('open');
+  function closeApiKeySheet(fromPop = false) {
+    const el = document.getElementById('apiKeySheet');
+    if (!el.classList.contains('open')) return;
+    el.classList.remove('open');
+    if (!fromPop) popNavStateIfTop('sheet:apiKeySheet');
   }
 
   function toggleGeminiKeyVisibility() {
@@ -4941,12 +5079,18 @@
   }
 
   function openPhotoSheet() {
-    exitMobileSearchMode();
+    const wasSearch = document.body.classList.contains('mobile-searching');
+    exitMobileSearchMode(true);
     document.getElementById('photoSheet').classList.add('open');
+    if (wasSearch) replaceOrPushNavState('search', 'sheet:photoSheet');
+    else pushNavState('sheet:photoSheet');
   }
 
-  function closePhotoSheet() {
-    document.getElementById('photoSheet').classList.remove('open');
+  function closePhotoSheet(fromPop = false) {
+    const el = document.getElementById('photoSheet');
+    if (!el.classList.contains('open')) return;
+    el.classList.remove('open');
+    if (!fromPop) popNavStateIfTop('sheet:photoSheet');
   }
 
   function compressPhotoToBase64(file, maxSide = 1024, quality = 0.82) {
