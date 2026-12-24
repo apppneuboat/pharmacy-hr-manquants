@@ -2140,6 +2140,69 @@
       color: #fff;
     }
 
+    /* ========== ALERTE PRODUIT DÉJÀ COMMANDÉ (3 JOURS) ========== */
+    .recent-warn-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .recent-warn-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .recent-warn-prod {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .recent-warn-msg {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .recent-warn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .recent-warn-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .recent-warn-item span.rw-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     /* ========== HISTORIQUE : ONGLETS PAR JOUR / TOP MANQUANTS ========== */
     .history-tabs {
       display: inline-flex;
@@ -2725,6 +2788,26 @@
   </div>
 </div>
 
+<!-- BOTTOM SHEET / MODALE : ALERTE PRODUIT DÉJÀ COMMANDÉ DANS LES 3 DERNIERS JOURS -->
+<div class="sheet-bg" id="recentOrderWarnModal" onclick="if(event.target===this) resolveRecentOrderWarn(false)">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>⚠️ Produit déjà commandé</h3>
+      <button class="sheet-close" onclick="resolveRecentOrderWarn(false)" aria-label="Fermer">×</button>
+    </div>
+    <div class="recent-warn-box">
+      <div class="recent-warn-prod" id="recentWarnProd"></div>
+      <div class="recent-warn-msg">Vous avez déjà passé commande de ce produit et l'avez barré pendant les 3 derniers jours :</div>
+      <div class="recent-warn-list" id="recentWarnList"></div>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button type="button" class="btn btn-outline" onclick="resolveRecentOrderWarn(false)">Annuler</button>
+      <button type="button" class="btn btn-primary" onclick="resolveRecentOrderWarn(true)">Ajouter quand même</button>
+    </div>
+  </div>
+</div>
+
 <!-- DOCK FLOTTANT MOBILE (MASQUÉ AUTOMATIQUEMENT QUAND LE CLAVIER DE RECHERCHE EST OUVERT) -->
 <nav class="mobile-tabs">
   <button class="m-tab active" id="mTabSaisie" onclick="showMobilePanel('saisie')">
@@ -2885,6 +2968,8 @@
       closePhotoSheet(true);
     } else if (tag === 'sheet:apiKeySheet') {
       closeApiKeySheet(true);
+    } else if (tag === 'sheet:recentOrderWarnModal') {
+      resolveRecentOrderWarn(false, true);
     }
   }
 
@@ -3607,6 +3692,150 @@
   function isChecked(item) { return item.statut === 'commande' || item.statut === 'recu'; }
   function isClientOrder(item) { return String(item.detail || '').startsWith('Commande spéciale client'); }
 
+  const AUTO_HIDE_CHECKED_DAYS = 2;
+  const RECENT_ORDERED_WARN_DAYS = 3;
+
+  function getAgeDays(iso) {
+    if (!iso) return 0;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return 0;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const target = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.round((today - target) / 86400000);
+  }
+
+  // Les produits cochés/barrés (déjà commandés/achetés) vieux de 2 jours ou plus
+  // disparaissent automatiquement de la liste active tout en restant dans l'Historique.
+  function isHiddenFromActiveList(item) {
+    if (isArchived(item)) return true;
+    if (isChecked(item) && getAgeDays(item.cree_le) >= AUTO_HIDE_CHECKED_DAYS) return true;
+    return false;
+  }
+
+  function extractDosageTokens(str) {
+    const s = normalizeText(str);
+    const out = new Set();
+    const matches = s.match(/\b\d+(?:[.,]\d+)?\s*(?:mg|g|gr|ml|mcg|ui|iu|%|spf\s*\d+)?\b/g) || [];
+    for (const m of matches) {
+      const cleaned = m.replace(/\s+/g, '');
+      const numOnly = cleaned.match(/^\d+(?:[.,]\d+)?/);
+      if (numOnly) out.add(numOnly[0].replace(',', '.'));
+    }
+    return out;
+  }
+
+  function isSameProductForOrderCheck(nom, detail, item) {
+    const n1 = normalizeText(nom);
+    const n2 = normalizeText(item.nom_produit || '');
+    if (!n1 || !n2) return false;
+
+    const d1 = normalizeText(cleanDetail(detail).replace(/commande speciale client/gi, ''));
+    const d2 = normalizeText(cleanDetail(item.detail).replace(/commande speciale client/gi, ''));
+
+    const dos1 = extractDosageTokens(`${n1} ${d1}`);
+    const dos2 = extractDosageTokens(`${n2} ${d2}`);
+    const hasDosageConflict = () => {
+      if (dos1.size === 0 || dos2.size === 0) return false;
+      for (const v of dos1) {
+        if (dos2.has(v)) return false;
+      }
+      return true;
+    };
+
+    if (n1 === n2) {
+      return !hasDosageConflict();
+    }
+
+    const w1 = n1.split(' ')[0] || '';
+    const w2 = n2.split(' ')[0] || '';
+    if (w1.length < 4 || w1 !== w2) return false;
+
+    const full1 = `${n1} ${d1}`.trim();
+    const full2 = `${n2} ${d2}`.trim();
+    const nameContained =
+      n1.startsWith(n2) || n2.startsWith(n1) ||
+      full1.includes(n2) || full2.includes(n1);
+    if (!nameContained) return false;
+
+    return !hasDosageConflict();
+  }
+
+  function findRecentOrderedMatches(nom, detail, maxDays = RECENT_ORDERED_WARN_DAYS) {
+    if (!nom || !allManquants.length) return [];
+    return allManquants
+      .filter(item => {
+        if (!isChecked(item) && !isArchived(item)) return false;
+        const age = getAgeDays(item.cree_le);
+        if (age < 0 || age > maxDays) return false;
+        return isSameProductForOrderCheck(nom, detail, item);
+      })
+      .sort((a, b) => new Date(b.cree_le || 0) - new Date(a.cree_le || 0));
+  }
+
+  function formatRecentAgeBadge(days) {
+    if (days <= 0) return '✓ Cmd ajd.';
+    if (days === 1) return '✓ Cmd hier';
+    return `✓ Cmd -${days}j`;
+  }
+
+  function formatRecentAgeLong(days) {
+    if (days <= 0) return "Aujourd'hui";
+    if (days === 1) return 'Hier';
+    return `Il y a ${days} jours`;
+  }
+
+  let recentWarnResolver = null;
+
+  function confirmRecentOrderWarning(nom, detail, matches) {
+    return new Promise(resolve => {
+      if (recentWarnResolver) {
+        recentWarnResolver(false);
+        recentWarnResolver = null;
+      }
+      recentWarnResolver = resolve;
+
+      const cleanDet = cleanDetail(detail).replace('Commande spéciale client', '').trim();
+      const prodEl = document.getElementById('recentWarnProd');
+      const listEl = document.getElementById('recentWarnList');
+      prodEl.textContent = cleanDet ? `${nom} · ${cleanDet}` : nom;
+
+      listEl.innerHTML = matches.slice(0, 4).map(m => {
+        const age = getAgeDays(m.cree_le);
+        const dayStr = formatRecentAgeLong(age);
+        const dObj = m.cree_le ? new Date(m.cree_le) : null;
+        const ddmm = dObj && !Number.isNaN(dObj.getTime())
+          ? `${String(dObj.getDate()).padStart(2, '0')}/${String(dObj.getMonth() + 1).padStart(2, '0')}`
+          : '';
+        const timeStr = formatAddedTime(m.cree_le);
+        const byStr = String(m.ajoute_par || '').trim();
+        const qtyStr = `×${Math.max(1, parseInt(m.quantite, 10) || 1)}`;
+        const rightMeta = [timeStr, byStr, qtyStr].filter(Boolean).join(' · ');
+        return `
+          <div class="recent-warn-item">
+            <span>${escapeHtml(dayStr)}${ddmm ? ` (${ddmm})` : ''}</span>
+            <span class="rw-meta">${escapeHtml(rightMeta)}</span>
+          </div>`;
+      }).join('');
+
+      document.getElementById('recentOrderWarnModal').classList.add('open');
+      pushNavState('sheet:recentOrderWarnModal');
+    });
+  }
+
+  function resolveRecentOrderWarn(allow, fromPop = false) {
+    const el = document.getElementById('recentOrderWarnModal');
+    if (el.classList.contains('open')) {
+      el.classList.remove('open');
+      if (!fromPop) popNavStateIfTop('sheet:recentOrderWarnModal');
+    }
+    if (recentWarnResolver) {
+      const fn = recentWarnResolver;
+      recentWarnResolver = null;
+      fn(Boolean(allow));
+    }
+  }
+
   function buildCatalogItemData(m, isParaTab) {
     const nom = m.nom || m.dci || '';
     const baseDetail = [m.dosage, m.forme, m.cond].filter(Boolean).join(' · ');
@@ -3795,13 +4024,17 @@
         const alreadyChip = existing
           ? `<button class="already-chip" onclick="bumpExistingQty(${existing.id}, 1)" title="Déjà dans la liste — cliquer pour +1">×${existing.quantite} +1</button>`
           : '';
+        const recentOrdered = !existing ? findRecentOrderedMatches(nom, detail, RECENT_ORDERED_WARN_DAYS) : [];
+        const recentChip = recentOrdered.length > 0
+          ? `<span class="recent-warn-chip" title="Déjà commandé et barré dans les 3 derniers jours">${escapeHtml(formatRecentAgeBadge(getAgeDays(recentOrdered[0].cree_le)))}</span>`
+          : '';
 
         return `
           <div class="sr-row ${isParaTab ? 'para-row' : ''} ${idx === activeResultIndex ? 'kb-active' : ''}" data-idx="${idx}">
             <div class="sr-info">
               <div class="sr-top">
                 <span class="sr-name" title="${escapeHtml(nom)}">${escapeHtml(nom)}</span>
-                ${alreadyChip}
+                ${alreadyChip}${recentChip}
               </div>
               ${metaText ? `<div class="sr-meta" title="${escapeHtml(metaText)}">${escapeHtml(metaText)}</div>` : ''}
             </div>
@@ -3917,6 +4150,12 @@
     const extraDetail = clientSelectedDetail ? ` ${clientSelectedDetail}` : (looksLikeParaText(produit) ? ` ${PARA_TAG}` : '');
     const detail = `Commande spéciale client${extraDetail}`.trim();
 
+    const recentOrdered = findRecentOrderedMatches(produit, detail, RECENT_ORDERED_WARN_DAYS);
+    if (recentOrdered.length > 0) {
+      const ok = await confirmRecentOrderWarning(produit, detail, recentOrdered);
+      if (!ok) return;
+    }
+
     const { data, error } = await db.from('manquants').insert([{
       nom_produit: produit, detail, quantite: qty, urgent: clientUrgent,
       grossiste: '', note, statut: 'a_commander', ajoute_par: par
@@ -4017,6 +4256,9 @@
     const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : 1, 10) || 1);
     const note = document.getElementById('quickNote').value.trim();
 
+    const added = await insertOrMerge(nom, detail, qty, urgent, note);
+    if (!added) return;
+
     if (key === 'manual') {
       const memoEl = document.getElementById('memoManual');
       if (memoEl && memoEl.checked) {
@@ -4035,7 +4277,6 @@
       }
     }
 
-    await insertOrMerge(nom, detail, qty, urgent, note);
     document.getElementById('quickNote').value = '';
     updateNotePillState();
     toggleQuickNote(false);
@@ -4060,19 +4301,31 @@
       }).eq('id', existing.id);
       if (error) {
         loadOrders();
-        return toast('Erreur : ' + error.message);
+        toast('Erreur : ' + error.message);
+        return false;
       }
       toast(`${nom} → ×${newQty}`);
+      return true;
     } else {
+      const recentOrdered = findRecentOrderedMatches(nom, detail, RECENT_ORDERED_WARN_DAYS);
+      if (recentOrdered.length > 0) {
+        const ok = await confirmRecentOrderWarning(nom, detail, recentOrdered);
+        if (!ok) return false;
+      }
+
       const { data, error } = await db.from('manquants').insert([{
         nom_produit: nom, detail, quantite: qty, urgent,
         grossiste: '', note: note || '',
         statut: 'a_commander', ajoute_par: par
       }]).select();
-      if (error) return toast('Erreur : ' + error.message);
+      if (error) {
+        toast('Erreur : ' + error.message);
+        return false;
+      }
       if (data && data[0]) upsertLocalItem(data[0]);
       else loadOrders();
       toast(`${nom} (×${qty}) ajouté`);
+      return true;
     }
   }
 
@@ -4102,7 +4355,7 @@
   }
 
   function refreshUI() {
-    const activeItems = allManquants.filter(x => !isArchived(x));
+    const activeItems = allManquants.filter(x => !isHiddenFromActiveList(x));
     const existingActiveDays = new Set(activeItems.map(x => getDayKey(x.cree_le)));
     selectedDays.forEach(d => { if (!existingActiveDays.has(d)) selectedDays.delete(d); });
 
@@ -4152,7 +4405,7 @@
   function getDayStats(includeArchived = false) {
     const stats = {};
     allManquants.forEach(x => {
-      if (!includeArchived && isArchived(x)) return;
+      if (!includeArchived && isHiddenFromActiveList(x)) return;
       const k = getDayKey(x.cree_le);
       if (!stats[k]) stats[k] = { total: 0, checked: 0, archived: 0, urgent: 0, clients: 0 };
       stats[k].total++;
@@ -4165,7 +4418,7 @@
   }
 
   function renderFilters() {
-    const activeItems = allManquants.filter(x => !isArchived(x));
+    const activeItems = allManquants.filter(x => !isHiddenFromActiveList(x));
     const medCount = activeItems.filter(x => !isParapharm(x) && !isChecked(x)).length;
     const paraCount = activeItems.filter(x => isParapharm(x) && !isChecked(x)).length;
     const urgCount = activeItems.filter(x => x.urgent && !isChecked(x)).length;
@@ -4342,7 +4595,7 @@
       if (viewingHistoryDay) {
         if (getDayKey(x.cree_le) !== viewingHistoryDay) return false;
       } else {
-        if (isArchived(x)) return false;
+        if (isHiddenFromActiveList(x)) return false;
         if (selectedDays.size > 0 && !selectedDays.has(getDayKey(x.cree_le))) return false;
       }
       if (categoryFilter === 'para' && !isParapharm(x)) return false;
@@ -5113,7 +5366,11 @@
   }
 
   async function toggleOrdered(id, checked) {
+    const item = allManquants.find(x => x.id === id);
     await updateField(id, 'statut', checked ? 'commande' : 'a_commander');
+    if (checked && item && getAgeDays(item.cree_le) >= AUTO_HIDE_CHECKED_DAYS) {
+      toast(`${item.nom_produit} classé dans l'Historique`);
+    }
   }
 
   async function toggleArchived(id, checked) {
