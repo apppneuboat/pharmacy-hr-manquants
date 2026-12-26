@@ -2828,6 +2828,7 @@
   <button class="toast-undo" id="toastUndo" style="display:none;" onclick="undoLastDelete()">Annuler</button>
 </div>
 
+<script src="parapharm-catalog.js?v=2"></script>
 <script>
   // === RÉGLAGES PRINCIPAUX ===
   const SUPABASE_URL = 'https://xdzwvndremutoaojxtwl.supabase.co';
@@ -3290,19 +3291,9 @@
     if (ddEl) ddEl.textContent = catalogLoaded ? `${catalogCache.length} réf.` : '';
   }
 
-  const EXTRA_PARAPHARM_CATALOG = [
-    { id: 'para-innoskin-1', nom: 'INNOSKIN SEBIOPUR GEL DERMO-NETTOYANT', dci: 'PARAPHARMACIE - PEAUX GRASSES ACNE', dosage: '150ML', forme: 'GEL NETTOYANT', cond: 'FLACON POMPE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-2', nom: 'INNOSKIN SEBIOPUR GEL DERMO-NETTOYANT', dci: 'PARAPHARMACIE - PEAUX GRASSES ACNE', dosage: '100ML', forme: 'GEL NETTOYANT', cond: 'FLACON', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-3', nom: 'INNOSKIN SEBIOPUR SOIN GLOBAL INTENSIF', dci: 'PARAPHARMACIE - ANTI-IMPERFECTIONS', dosage: '40ML', forme: 'SOIN GLOBAL', cond: 'TUBE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-4', nom: 'INNOSKIN SEBIOPUR BB CREME SPF 30', dci: 'PARAPHARMACIE - BB CREME PEAUX GRASSES', dosage: '40ML', forme: 'BB CREME TEINTE CLAIRE', cond: 'TUBE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-5', nom: 'INNOSKIN SKIN PROTECT CREME SOLAIRE INVISIBLE', dci: 'PARAPHARMACIE - ECRAN SOLAIRE', dosage: 'SPF 50+ · 40ML', forme: 'CREME SOLAIRE', cond: 'TUBE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-6', nom: 'INNOSKIN SKIN PROTECT FLUIDE SOLAIRE INVISIBLE', dci: 'PARAPHARMACIE - ECRAN SOLAIRE', dosage: 'SPF 50+ · 40ML', forme: 'FLUIDE SOLAIRE', cond: 'FLACON', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-7', nom: 'INNOSKIN SKIN PROTECT CREME SOLAIRE TEINTEE CLAIRE', dci: 'PARAPHARMACIE - ECRAN SOLAIRE TEINTE', dosage: 'SPF 50+ · 40ML', forme: 'CREME SOLAIRE TEINTEE', cond: 'TUBE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-8', nom: 'INNOSKIN HYDRA-SKIN CREME HYDRATANTE', dci: 'PARAPHARMACIE - HYDRATATION VISAGE', dosage: '50ML', forme: 'CREME VISAGE', cond: 'TUBE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-9', nom: 'INNOSKIN CICA-SKIN CREME REPARATRICE', dci: 'PARAPHARMACIE - SOIN REPARATEUR APAISANT', dosage: '100ML', forme: 'CREME REPARATRICE', cond: 'TUBE', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-10', nom: 'INNOSKIN XEROSKIN GEL NETTOYANT SURGRAS', dci: 'PARAPHARMACIE - PEAUX SECHES ATOPIQUES', dosage: '200ML', forme: 'GEL NETTOYANT SURGRAS', cond: 'FLACON', labo: 'INNOSKIN' },
-    { id: 'para-innoskin-11', nom: 'INNOSKIN XEROSKIN CREME EMOLLIENTE', dci: 'PARAPHARMACIE - PEAUX TRES SECHES VISAGE CORPS', dosage: '200ML', forme: 'CREME EMOLLIENTE', cond: 'TUBE', labo: 'INNOSKIN' }
-  ];
+  const EXTRA_PARAPHARM_CATALOG = Array.isArray(window.EXTRA_PARAPHARM_CATALOG)
+    ? window.EXTRA_PARAPHARM_CATALOG
+    : [];
 
   function mergeExtraParapharm(baseRows) {
     const rows = Array.isArray(baseRows) ? baseRows.slice() : [];
@@ -3498,13 +3489,17 @@
 
   /* ========== CATÉGORISATION MÉD / PARA ========== */
   const PARA_KEYWORDS = [
-    'parapharm', 'cosmet', 'hygiene', 'dermo', 'couche', 'conbebe', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe',
-    'biberon', 'tetine', 'sucette', 'liniment', 'lingette', 'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomil', 'celia',
+    'parapharm', 'cosmet', 'hygiene', 'dermo', 'couche', 'conbebe', 'pampers', 'molfix', 'biobaby', 'bambino', 'canbebe', 'bimbo', 'bimbies', 'uniforme', 'uni-form', 'alese', 'bouillotte', 'bouillote',
+    'biberon', 'tetine', 'sucette', 'liniment', 'lingette', 'lait 1er', 'lait 2', 'lait 3', 'novalac', 'guigoz', 'gallia', 'aptamil', 'biomil', 'celia', 'biarel', 'farine bebe', 'cereale',
     'shampoing', 'shampoo', 'savon', 'gel douche', 'gel lavant', 'dentifrice', 'brosse a dents', 'bain de bouche',
     'deodorant', 'parfum', 'ecran', 'solaire', 'spf', 'creme', 'lotion', 'serum', 'micellaire', 'demaquillant',
     'preservatif', 'durex', 'manix', 'lubrifiant', 'serviette hygienique', 'tampon', 'protege-slip', 'coton',
     'mustela', 'bioderma', 'avene', 'la roche', 'vichy', 'uriage', 'cerave', 'nuxe', 'svr', 'ducray', 'klorane', 'eucerin', 'topicrem', 'nivea', 'bepanthen', 'venus',
-    'innoskin', 'sebiopur', 'xeroskin', 'cica-skin', 'cicaskin', 'hydra-skin', 'hydraskin'
+    'innoskin', 'sebiopur', 'xeroskin', 'cica-skin', 'cicaskin', 'hydra-skin', 'hydraskin',
+    'lca pharma', 'aknorm', 'nutripower', 'devlor', 'delvor', 'gestadev', 'alopelios', 'endormel', 'supraferon', 'niacide', 'panoderm', 'whitecell',
+    'nutraxin', 'nutricare', 'nutri care', 'calmazen', 'serenox', 'sevrax', 'vidaroc', 'moben', 'rapidigest', 'pregnazime', 'zendorm',
+    'healthcare', 'health care', 'osfort', 'os fort', 'colickid', 'dort kid', 'ivylix', 'urilit', 'slezavit', 'vitappetit', 'power kids', 'vamelan', 'memo kid',
+    'supradyn', 'vitascorbol', 'redoxon', 'biofar', 'juvamine', 'evexia', 'biomax', 'solyne', 'phytolife', 'upsa', 'arkopharma', 'forte pharma'
   ];
 
   function looksLikeParaText(str) {
