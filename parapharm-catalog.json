@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T12:10:44.086Z",
+  "generated_at": "2027-01-02T12:21:36.182Z",
   "counts": {
-    "parapharmacie": 1386,
+    "parapharmacie": 1570,
     "medicaments": 2,
-    "total": 1388
+    "total": 1572
   },
   "items": [
     {
@@ -13864,6 +13864,1846 @@
       "forme": "CREME",
       "cond": "TUBE",
       "labo": "SKINEAL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-1",
+      "nom": "LA ROCHE-POSAY KERIUM DOUX EXTREME SHAMPOOING-GEL",
+      "dci": "PARAPHARMACIE - SHAMPOOING PHYSIOLOGIQUE DOUX USAGE QUOTIDIEN CUIR CHEVELU SENSIBLE",
+      "dosage": "200ML / 400ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-2",
+      "nom": "LA ROCHE-POSAY KERIUM DS SHAMPOOING ANTI-PELLICULAIRE INTENSIF",
+      "dci": "PARAPHARMACIE - SHAMPOOING PELLICULES PERSISTANTES DEMANGEAISONS DERMITE SEBORRHEIQUE",
+      "dosage": "125ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 125ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-3",
+      "nom": "LA ROCHE-POSAY KERIUM SHAMPOOING-CREME ANTI-PELLICULAIRE CHEVEUX SECS",
+      "dci": "PARAPHARMACIE - SHAMPOOING PELLICULES SECHES CUIR CHEVELU SEC",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-4",
+      "nom": "LA ROCHE-POSAY KERIUM SHAMPOOING-GEL ANTI-PELLICULAIRE CHEVEUX GRAS",
+      "dci": "PARAPHARMACIE - SHAMPOOING PELLICULES GRASSES SEBUM CUIR CHEVELU GRAS",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-5",
+      "nom": "LA ROCHE-POSAY MELA B3 GEL NETTOYANT MICRO-PEELING",
+      "dci": "PARAPHARMACIE - GEL NETTOYANT ANTI-TACHES MELASYL NIACINAMIDE ECLAT",
+      "dosage": "200ML",
+      "forme": "GEL NETTOYANT",
+      "cond": "FLACON 200ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-6",
+      "nom": "LA ROCHE-POSAY MELA B3 SOIN CORRECTEUR SPF30",
+      "dci": "PARAPHARMACIE - CREME JOUR ANTI-TACHES MELASYL NIACINAMIDE SPF30",
+      "dosage": "40ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 40ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-7",
+      "nom": "LA ROCHE-POSAY CICAPLAST BAUME B5+ ULTRA-REPARATEUR",
+      "dci": "PARAPHARMACIE - BAUME CICATRISANT APAISANT PANTHENOL MADECASSOSIDE BEBE ADULTE",
+      "dosage": "40ML / 100ML",
+      "forme": "BAUME REPARATEUR",
+      "cond": "TUBE",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-8",
+      "nom": "LA ROCHE-POSAY CICAPLAST GEL B5 REPARATEUR EPIDERMIQUE",
+      "dci": "PARAPHARMACIE - GEL CICATRISANT POST-SUTURES PEELING LASER",
+      "dosage": "40ML",
+      "forme": "GEL REPARATEUR",
+      "cond": "TUBE 40ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-9",
+      "nom": "LA ROCHE-POSAY CICAPLAST LEVRES BAUME BARRIERE",
+      "dci": "PARAPHARMACIE - BAUME LEVRES GERCEES SECHES PANTHENOL",
+      "dosage": "7.5ML",
+      "forme": "BAUME LEVRES",
+      "cond": "TUBE 7.5ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-10",
+      "nom": "LA ROCHE-POSAY EFFACLAR DUO+M SOIN TRIPLE CORRECTION",
+      "dci": "PARAPHARMACIE - CREME ACNE IMPERFECTIONS MARQUES PHYLOBIOMA",
+      "dosage": "40ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 40ML",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-lrp-11",
+      "nom": "LA ROCHE-POSAY EFFACLAR GEL MOUSSANT PURIFIANT +M",
+      "dci": "PARAPHARMACIE - GEL NETTOYANT PEAU GRASSE ACNEIQUE PHYLOBIOMA",
+      "dosage": "200ML / 400ML",
+      "forme": "GEL NETTOYANT",
+      "cond": "TUBE / FLACON",
+      "labo": "LA ROCHE-POSAY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-1",
+      "nom": "VICHY DERCOS ANTI-PELLICULAIRE DS CHEVEUX NORMAUX A GRAS",
+      "dci": "PARAPHARMACIE - SHAMPOOING TRAITANT PELLICULES DEMANGEAISONS SELENIUM DS",
+      "dosage": "200ML / 390ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-2",
+      "nom": "VICHY DERCOS ANTI-PELLICULAIRE DS CHEVEUX SECS",
+      "dci": "PARAPHARMACIE - SHAMPOOING TRAITANT PELLICULES CHEVEUX SECS SELENIUM DS",
+      "dosage": "200ML / 390ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-3",
+      "nom": "VICHY DERCOS ANTI-PELLICULAIRE SENSIBLE SANS SULFATES",
+      "dci": "PARAPHARMACIE - SHAMPOOING PELLICULES CUIR CHEVELU SENSIBLE PIROCTONE OLAMINE",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-4",
+      "nom": "VICHY DERCOS ENERGISANT PLUS SHAMPOOING ANTI-CHUTE",
+      "dci": "PARAPHARMACIE - SHAMPOOING AMINEXIL NIACINAMIDE FORTIFIANT ANTI-CHUTE",
+      "dosage": "400ML / 500ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON POMPE",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-5",
+      "nom": "VICHY DERCOS AMINEXIL CLINICAL 5 ANTI-CHUTE HOMME",
+      "dci": "PARAPHARMACIE - AMPOULES TRAITEMENT INTENSIF CHUTE CHEVEUX HOMME",
+      "dosage": "21 MONODOSES",
+      "forme": "AMPOULES CAPILLAIRES",
+      "cond": "BOITE 21",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-6",
+      "nom": "VICHY DERCOS AMINEXIL CLINICAL 5 ANTI-CHUTE FEMME",
+      "dci": "PARAPHARMACIE - AMPOULES TRAITEMENT INTENSIF CHUTE CHEVEUX FEMME",
+      "dosage": "21 MONODOSES",
+      "forme": "AMPOULES CAPILLAIRES",
+      "cond": "BOITE 21",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-7",
+      "nom": "VICHY DERCOS AMINEXIL CLINICAL R.E.G.E.N BOOSTER SERUM",
+      "dci": "PARAPHARMACIE - SERUM ANTI-CHUTE DENSITE CUIR CHEVELU AMINEXIL",
+      "dosage": "90ML",
+      "forme": "SERUM CAPILLAIRE",
+      "cond": "FLACON 90ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-8",
+      "nom": "VICHY DERCOS KERA-SOLUTIONS SHAMPOOING RECONSTITUANT",
+      "dci": "PARAPHARMACIE - SHAMPOOING CHEVEUX ABIMES CASSANTS PRO-KERATINE",
+      "dosage": "250ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 250ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-9",
+      "nom": "VICHY DERCOS KERA-SOLUTIONS MASQUE REPARATEUR 2 MIN",
+      "dci": "PARAPHARMACIE - MASQUE CHEVEUX ABIMES PRO-KERATINE B5",
+      "dosage": "200ML",
+      "forme": "MASQUE CAPILLAIRE",
+      "cond": "TUBE 200ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-10",
+      "nom": "VICHY DERCOS ULTRA-APAISANT SHAMPOOING CHEVEUX NORMAUX A GRAS",
+      "dci": "PARAPHARMACIE - SHAMPOOING SANS SULFATES CUIR CHEVELU SENSIBLE IRRITE",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-11",
+      "nom": "VICHY DERCOS ULTRA-APAISANT SHAMPOOING CHEVEUX SECS",
+      "dci": "PARAPHARMACIE - SHAMPOOING SANS SULFATES CUIR CHEVELU SENSIBLE SEC",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-12",
+      "nom": "VICHY DERCOS MINERAL DOUX SHAMPOOING FORTIFIANT",
+      "dci": "PARAPHARMACIE - SHAMPOOING USAGE QUOTIDIEN FAMILLE EAU THERMALE",
+      "dosage": "400ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 400ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-13",
+      "nom": "VICHY DERCOS SEBO-CORRECTEUR SHAMPOOING CHEVEUX GRAS",
+      "dci": "PARAPHARMACIE - SHAMPOOING REGULATEUR SEBUM CUIR CHEVELU GRAS",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-14",
+      "nom": "VICHY DERCOS NUTRI-PROTEIN SHAMPOOING NOURRISSANT",
+      "dci": "PARAPHARMACIE - SHAMPOOING CHEVEUX SECS CASSANTS HUILE PRACAXI",
+      "dosage": "250ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 250ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-15",
+      "nom": "VICHY DERCOS DENSI-SOLUTIONS SHAMPOOING EPAISSISSANT",
+      "dci": "PARAPHARMACIE - SHAMPOOING CHEVEUX FINS MANQUE VOLUME DENSITE",
+      "dosage": "250ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 250ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-16",
+      "nom": "VICHY DERCOS PSOLUTION SHAMPOOING KERATOREDUCTEUR PSORIASIS",
+      "dci": "PARAPHARMACIE - SHAMPOOING CUIR CHEVELU TENDANCE PSORIASIQUE UREE ACIDE SALICYLIQUE",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-17",
+      "nom": "VICHY DEODORANT ANTI-TRANSPIRANT 48H ROLL-ON (VERT)",
+      "dci": "PARAPHARMACIE - DEODORANT BILLE ANTI-TRANSPIRANT TRANSPIRATION INTENSE",
+      "dosage": "50ML",
+      "forme": "DEODORANT ROLL-ON",
+      "cond": "FLACON 50ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-18",
+      "nom": "VICHY DEODORANT STRESS RESIST 72H ROLL-ON (ROUGE)",
+      "dci": "PARAPHARMACIE - DETRANSPIRANT INTENSIF TRANSPIRATION EXCESSIVE 72H",
+      "dosage": "50ML",
+      "forme": "DEODORANT ROLL-ON",
+      "cond": "FLACON 50ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-19",
+      "nom": "VICHY DEODORANT ANTI-TRACES 48H ROLL-ON (NOIR)",
+      "dci": "PARAPHARMACIE - DEODORANT ANTI-TRACES BLANCHES JAUNES 48H",
+      "dosage": "50ML",
+      "forme": "DEODORANT ROLL-ON",
+      "cond": "FLACON 50ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-20",
+      "nom": "VICHY DEODORANT 24H TOUCHER SEC SANS ALUMINIUM ROLL-ON / STICK",
+      "dci": "PARAPHARMACIE - DEODORANT PEAUX SENSIBLES EPILEES SANS SELS ALUMINIUM",
+      "dosage": "40ML / 50ML",
+      "forme": "DEODORANT",
+      "cond": "FLACON / STICK",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-21",
+      "nom": "VICHY DEODORANT TRAITEMENT ANTI-TRANSPIRANT CREME 7 JOURS",
+      "dci": "PARAPHARMACIE - CREME DETRANSPIRANTE LONGUE DUREE AISSELLES",
+      "dosage": "30ML",
+      "forme": "CREME DEODORANT",
+      "cond": "TUBE 30ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-22",
+      "nom": "VICHY MINERAL 89 BOOSTER QUOTIDIEN ACIDE HYALURONIQUE",
+      "dci": "PARAPHARMACIE - SERUM GEL HYDRATANT FORTIFIANT REPULPANT",
+      "dosage": "30ML / 50ML / 75ML",
+      "forme": "SERUM",
+      "cond": "FLACON",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-23",
+      "nom": "VICHY MINERAL 89 CREME BOOST HYDRATATION 72H",
+      "dci": "PARAPHARMACIE - CREME VISAGE HYDRATANTE ACIDE HYALURONIQUE SQUALANE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-24",
+      "nom": "VICHY LIFTACTIV B3 SERUM ANTI-TACHES & RIDES",
+      "dci": "PARAPHARMACIE - SERUM NIACINAMIDE ACIDE GLYCOLIQUE TACHES BRUNES",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-25",
+      "nom": "VICHY LIFTACTIV B3 CREME ANTI-TACHES SPF50",
+      "dci": "PARAPHARMACIE - CREME JOUR ANTI-TACHES NIACINAMIDE SPF50",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-vichy-26",
+      "nom": "VICHY LIFTACTIV VITAMINE C 15% SERUM ECLAT",
+      "dci": "PARAPHARMACIE - SERUM ANTIOXYDANT VITAMINE C PURE ECLAT RIDES",
+      "dosage": "20ML",
+      "forme": "SERUM",
+      "cond": "FLACON 20ML",
+      "labo": "VICHY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-1",
+      "nom": "SKIN1004 MADAGASCAR CENTELLA CREAM (CREME NOURRISSANTE)",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CREME VISAGE APAISANTE BARRIERE CUTANEE K-BEAUTY",
+      "dosage": "75ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 75ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-2",
+      "nom": "SKIN1004 MADAGASCAR CENTELLA SOOTHING CREAM (CREME APAISANTE)",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA GEL-CREME APAISANT CERAMIDES ROUGEURS K-BEAUTY",
+      "dosage": "75ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 75ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-3",
+      "nom": "SKIN1004 PROBIO-CICA ENRICH CREAM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CREME RICHE FERMENTEE ANTI-AGE BARRIERE K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-4",
+      "nom": "SKIN1004 PROBIO-CICA BAKUCHIOL EYE CREAM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CREME CONTOUR YEUX ANTI-RIDES BAKUCHIOL K-BEAUTY",
+      "dosage": "20ML",
+      "forme": "CREME YEUX",
+      "cond": "TUBE 20ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-5",
+      "nom": "SKIN1004 POREMIZING LIGHT GEL CREAM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA GEL-CREME LEGER PORES DILATES PEAU GRASSE K-BEAUTY",
+      "dosage": "75ML",
+      "forme": "GEL-CREME",
+      "cond": "TUBE 75ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-6",
+      "nom": "SKIN1004 TEA-TRICA B5 CREAM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CREME PANTHENOL ARBRE A THE ACNE IMPERFECTIONS",
+      "dosage": "75ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 75ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-7",
+      "nom": "SKIN1004 HYALU-CICA MOISTURE CREAM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CREME HYDRATANTE ACIDE HYALURONIQUE K-BEAUTY",
+      "dosage": "75ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 75ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-8",
+      "nom": "SKIN1004 HYALU-CICA BLUE SERUM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA SERUM HYDRATANT APAISANT ACIDE HYALURONIQUE",
+      "dosage": "50ML",
+      "forme": "SERUM",
+      "cond": "FLACON 50ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-9",
+      "nom": "SKIN1004 TONE BRIGHTENING CAPSULE CREAM",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CREME ECLAIRCISSANTE ANTI-TACHES NIACINAMIDE",
+      "dosage": "75ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 75ML",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-centella-10",
+      "nom": "SKIN1004 CENTELLA WATERGEL SHEET AMPUOLE MASK",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA MASQUE TISSU APAISANT HYDRATANT K-BEAUTY",
+      "dosage": "25ML",
+      "forme": "MASQUE TISSU",
+      "cond": "UNITE / B5",
+      "labo": "SKIN1004",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-1",
+      "nom": "FILORGA TIME-FILLER 5XP CREME CORRECTION RIDES",
+      "dci": "PARAPHARMACIE - CREME ANTI-AGE ANTI-RIDES FERMETE VISAGE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-2",
+      "nom": "FILORGA TIME-FILLER 5XP GEL-CREME PEAUX MIXTES A GRASSES",
+      "dci": "PARAPHARMACIE - GEL-CREME ANTI-RIDES MATIFIANT",
+      "dosage": "50ML",
+      "forme": "GEL-CREME",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-3",
+      "nom": "FILORGA TIME-FILLER EYES 5XP CONTOUR DES YEUX",
+      "dci": "PARAPHARMACIE - CREME YEUX ANTI-RIDES PAUPIERES CERNES",
+      "dosage": "15ML",
+      "forme": "CREME YEUX",
+      "cond": "POT 15ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-4",
+      "nom": "FILORGA TIME-FILLER INTENSIVE SERUM",
+      "dci": "PARAPHARMACIE - SERUM ANTI-RIDES INTENSIF PEPTIDES",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-5",
+      "nom": "FILORGA OPTIM-EYES CONTOUR DES YEUX 3-EN-1",
+      "dci": "PARAPHARMACIE - CONTOUR YEUX ANTI-CERNES ANTI-POCHES RIDULES",
+      "dosage": "15ML",
+      "forme": "CREME YEUX",
+      "cond": "FLACON 15ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-6",
+      "nom": "FILORGA MESO-MASK MASQUE LISSANT ILLUMINATEUR",
+      "dci": "PARAPHARMACIE - MASQUE VISAGE ECLAT ANTI-RIDES COLLAGENE",
+      "dosage": "50ML",
+      "forme": "MASQUE VISAGE",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-7",
+      "nom": "FILORGA NCEF-REVERSE CREME POLYREVITALISANTE",
+      "dci": "PARAPHARMACIE - CREME ANTI-AGE FERMETE ECLAT RIDES",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-8",
+      "nom": "FILORGA NCEF-SHOT CONCENTRE POLYREVITALISANT",
+      "dci": "PARAPHARMACIE - SERUM CURE 10 JOURS ECLAT ANTI-AGE",
+      "dosage": "15ML",
+      "forme": "SERUM",
+      "cond": "FLACON 15ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-9",
+      "nom": "FILORGA HYDRA-HYAL SERUM HYDRATANT REPULPANT",
+      "dci": "PARAPHARMACIE - SERUM 5 ACIDES HYALURONIQUES REPULPANT",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-10",
+      "nom": "FILORGA HYDRA-HYAL CREME HYDRATANTE REPULPANTE",
+      "dci": "PARAPHARMACIE - CREME VISAGE ACIDE HYALURONIQUE PEAU DESHYDRATEE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-11",
+      "nom": "FILORGA SLEEP & PEEL 4.5 CREME NUIT MICRO-PEELING",
+      "dci": "PARAPHARMACIE - CREME NUIT AHA BHA ECLAT GRAIN DE PEAU",
+      "dosage": "40ML",
+      "forme": "CREME NUIT",
+      "cond": "POT 40ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-12",
+      "nom": "FILORGA OXYGEN-GLOW CREME SUPER-PERFECTRICE ECLAT",
+      "dci": "PARAPHARMACIE - CREME VISAGE ECLAT IMMEDIAT TEINT TERNE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-13",
+      "nom": "FILORGA SCRUB & DETOX MOUSSE EXFOLIANTE CHARBON",
+      "dci": "PARAPHARMACIE - GOMMAGE MASQUE DETOX PORES ECLAT",
+      "dosage": "50ML",
+      "forme": "MASQUE GOMMAGE",
+      "cond": "POT 50ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-14",
+      "nom": "FILORGA UV-DEFENCE SOIN SOLAIRE ANTI-AGE ANTI-TACHES SPF50+",
+      "dci": "PARAPHARMACIE - ECRAN SOLAIRE ANTI-AGE ANTI-TACHES SPF50+",
+      "dosage": "40ML",
+      "forme": "CREME SOLAIRE",
+      "cond": "TUBE 40ML",
+      "labo": "FILORGA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-15",
+      "nom": "SEBAMED PAIN LAVANT SANS SAVON PH 5.5",
+      "dci": "PARAPHARMACIE - PAIN DERMATOLOGIQUE PEAU SENSIBLE PH 5.5 VISAGE CORPS",
+      "dosage": "100G",
+      "forme": "PAIN LAVANT",
+      "cond": "PAIN 100G",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-16",
+      "nom": "SEBAMED EMULSION LAVANTE SANS SAVON PH 5.5",
+      "dci": "PARAPHARMACIE - GEL LAVANT LIQUIDE VISAGE CORPS PEAU SENSIBLE",
+      "dosage": "200ML / 400ML / 1L",
+      "forme": "EMULSION LAVANTE",
+      "cond": "FLACON",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-17",
+      "nom": "SEBAMED CLEAR FACE PAIN NETTOYANT ANTI-BOUTONS",
+      "dci": "PARAPHARMACIE - PAIN DERMATOLOGIQUE ACNE PEAU GRASSE PH 5.5",
+      "dosage": "100G",
+      "forme": "PAIN LAVANT",
+      "cond": "PAIN 100G",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-18",
+      "nom": "SEBAMED CLEAR FACE MOUSSE NETTOYANTE ANTI-BACTERIENNE",
+      "dci": "PARAPHARMACIE - MOUSSE VISAGE ACNE POINTS NOIRS BOUTONS",
+      "dosage": "150ML",
+      "forme": "MOUSSE NETTOYANTE",
+      "cond": "FLACON 150ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-19",
+      "nom": "SEBAMED CLEAR FACE GEL SOIN HYDRATANT ACNE",
+      "dci": "PARAPHARMACIE - GEL HYDRATANT NON GRAS ALOE VERA ACNE",
+      "dosage": "50ML",
+      "forme": "GEL VISAGE",
+      "cond": "TUBE 50ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-20",
+      "nom": "SEBAMED SHAMPOOING ANTI-PELLICULAIRE PH 5.5",
+      "dci": "PARAPHARMACIE - SHAMPOOING PIROCTONE OLAMINE PELLICULES CHEVEUX GRAS",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-21",
+      "nom": "SEBAMED SHAMPOOING USAGE QUOTIDIEN EXTRA-DOUX",
+      "dci": "PARAPHARMACIE - SHAMPOOING DOUX SANS SAVON CUIR CHEVELU SENSIBLE",
+      "dosage": "200ML / 400ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-22",
+      "nom": "SEBAMED SHAMPOOING ANTI-CHUTE PH 5.5",
+      "dci": "PARAPHARMACIE - SHAMPOOING CAFEINE GINKGO FORTIFIANT ANTI-CHUTE",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-23",
+      "nom": "SEBAMED BABY GEL LAVANT EXTRA-DOUX PH 5.5",
+      "dci": "PARAPHARMACIE - GEL LAVANT CORPS BEBE SANS SAVON",
+      "dosage": "200ML / 400ML",
+      "forme": "GEL LAVANT BEBE",
+      "cond": "FLACON",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-24",
+      "nom": "SEBAMED BABY CREME PROTECTRICE CHANGE",
+      "dci": "PARAPHARMACIE - CREME ERYTHEME FESSIER BEBE PANTHENOL",
+      "dosage": "100ML",
+      "forme": "CREME CHANGE",
+      "cond": "TUBE 100ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-25",
+      "nom": "SEBAMED BABY SHAMPOOING ENFANT EXTRA-DOUX",
+      "dci": "PARAPHARMACIE - SHAMPOOING BEBE NE PIQUE PAS LES YEUX CAMOMILLE",
+      "dosage": "250ML",
+      "forme": "SHAMPOOING BEBE",
+      "cond": "FLACON 250ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-26",
+      "nom": "SEBAMED DEODORANT BALSAM SENSITIVE SANS ALUMINIUM",
+      "dci": "PARAPHARMACIE - DEODORANT ROLL-ON PEAUX SENSIBLES PH 5.5",
+      "dosage": "50ML",
+      "forme": "DEODORANT ROLL-ON",
+      "cond": "FLACON 50ML",
+      "labo": "SEBAMED",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-27",
+      "nom": "BI-OIL HUILE DE SOIN CICATRICES & VERGETURES",
+      "dci": "PARAPHARMACIE - BIO-OIL HUILE REGENERANTE VERGETURES GROSSESSE CICATRICES TACHES",
+      "dosage": "60ML / 125ML / 200ML",
+      "forme": "HUILE CORPS",
+      "cond": "FLACON",
+      "labo": "BI-OIL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-28",
+      "nom": "BI-OIL HUILE DE SOIN NATURELLE 100%",
+      "dci": "PARAPHARMACIE - BIO-OIL HUILE NATURELLE VERGETURES CICATRICES",
+      "dosage": "60ML / 125ML",
+      "forme": "HUILE CORPS",
+      "cond": "FLACON",
+      "labo": "BI-OIL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-29",
+      "nom": "BI-OIL GEL PEAUX SECHES",
+      "dci": "PARAPHARMACIE - BIO-OIL GEL HYDRATANT INTENSE PEAU TRES SECHE",
+      "dosage": "100ML / 200ML",
+      "forme": "GEL CORPS",
+      "cond": "POT",
+      "labo": "BI-OIL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-30",
+      "nom": "BI-OIL LOTION CORPORELLE HYDRATANTE",
+      "dci": "PARAPHARMACIE - BIO-OIL LAIT CORPS LEGER PEAU SECHE",
+      "dosage": "175ML",
+      "forme": "LOTION CORPS",
+      "cond": "FLACON 175ML",
+      "labo": "BI-OIL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-31",
+      "nom": "ESTHEDERM EAU CELLULAIRE BRUME ANTIOXYDANTE",
+      "dci": "PARAPHARMACIE - BRUME HYDRATANTE ENERGIE CELLULAIRE VISAGE",
+      "dosage": "100ML / 200ML",
+      "forme": "BRUME VISAGE",
+      "cond": "SPRAY",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-32",
+      "nom": "ESTHEDERM OSMOCLEAN CREME DOUCE DESINCRUSTANTE",
+      "dci": "PARAPHARMACIE - NETTOYANT DESINCRUSTANT PORES POINTS NOIRS",
+      "dosage": "75ML",
+      "forme": "CREME NETTOYANTE",
+      "cond": "TUBE 75ML",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-33",
+      "nom": "ESTHEDERM OSMOCLEAN MASQUE GOMME CLARIFIANT",
+      "dci": "PARAPHARMACIE - GOMMAGE SANS GRAINS MASQUE ECLAT VISAGE",
+      "dosage": "75ML",
+      "forme": "MASQUE GOMMAGE",
+      "cond": "TUBE 75ML",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-34",
+      "nom": "ESTHEDERM INTENSIVE HYALURONIC SERUM",
+      "dci": "PARAPHARMACIE - SERUM ACIDE HYALURONIQUE RIDES DESHYDRATATION",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-35",
+      "nom": "ESTHEDERM INTENSIVE PROPOLIS+ SERUM CONCENTRE ACIDE SALICYLIQUE",
+      "dci": "PARAPHARMACIE - SERUM ANTI-IMPERFECTIONS ACNE ADULTE PROPOLIS",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-36",
+      "nom": "ESTHEDERM INTENSIVE PROPOLIS+ LOTION-SERUM ZINC",
+      "dci": "PARAPHARMACIE - LOTION PURIFIANTE PORES BRILLANCE ACNE",
+      "dosage": "130ML",
+      "forme": "LOTION",
+      "cond": "FLACON 130ML",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-37",
+      "nom": "ESTHEDERM PHOTO REVERSE CREME SOLAIRE ANTI-TACHES SPF50+",
+      "dci": "PARAPHARMACIE - ECRAN SOLAIRE ECLAIRCISSANT ANTI-TACHES MELASMA",
+      "dosage": "50ML",
+      "forme": "CREME SOLAIRE",
+      "cond": "TUBE 50ML",
+      "labo": "ESTHEDERM",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-38",
+      "nom": "LIERAC PHYTOLASTIL SOLUTE AMPOULES CORRECTION VERGETURES",
+      "dci": "PARAPHARMACIE - SERUM AMPOULES VERGETURES GROSSESSE PUBERTE",
+      "dosage": "20 AMPOULES",
+      "forme": "AMPOULES CORPS",
+      "cond": "BOITE 20",
+      "labo": "LIERAC",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-39",
+      "nom": "LIERAC HYDRAGENIST CREME / GEL-CREME REHYDRATANT ECLAT",
+      "dci": "PARAPHARMACIE - CREME VISAGE HYDRATANTE REPULPANTE OXYGENANTE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "LIERAC",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-40",
+      "nom": "LIERAC LIFT INTEGRAL CREME JOUR / NUIT FERMETE",
+      "dci": "PARAPHARMACIE - CREME ANTI-AGE LIFTING FERMETE RIDES",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "LIERAC",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-41",
+      "nom": "LIERAC DIOPTIFATIGUE / DIOPTIPOCHE CONTOUR DES YEUX",
+      "dci": "PARAPHARMACIE - GEL-CREME YEUX ANTI-FATIGUE ANTI-POCHES ANTI-CERNES",
+      "dosage": "15ML",
+      "forme": "CREME YEUX",
+      "cond": "TUBE 15ML",
+      "labo": "LIERAC",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-42",
+      "nom": "LIERAC SEBOLOGIE CONCENTRE STOP BOUTONS",
+      "dci": "PARAPHARMACIE - SOIN LOCAL BOUTONS IMPERFECTIONS ACNE",
+      "dosage": "15ML",
+      "forme": "SOLUTION LOCALE",
+      "cond": "FLACON 15ML",
+      "labo": "LIERAC",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-43",
+      "nom": "BIONIKE DEFENCE SUN FLUIDE / CREME SOLAIRE SPF50+",
+      "dci": "PARAPHARMACIE - ECRAN SOLAIRE PEAUX SENSIBLES INTOLERANTES SANS NICKEL SPF50+",
+      "dosage": "50ML",
+      "forme": "FLUIDE SOLAIRE",
+      "cond": "TUBE 50ML",
+      "labo": "BIONIKE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-44",
+      "nom": "BIONIKE DEFENCE HYDRA CREME HYDRATANTE LEGERE / RICHE",
+      "dci": "PARAPHARMACIE - CREME VISAGE PEAU SENSIBLE HYDRATATION 24H",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 50ML",
+      "labo": "BIONIKE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-45",
+      "nom": "BIONIKE DEFENCE TOLERANCE AR CREME ANTI-ROUGEURS",
+      "dci": "PARAPHARMACIE - CREME PEAU REACTIVE COUPEROSE ROSACEE",
+      "dosage": "40ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 40ML",
+      "labo": "BIONIKE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-46",
+      "nom": "BIONIKE DEFENCE B-LUCENT CONCENTRE ANTI-TACHES",
+      "dci": "PARAPHARMACIE - SOIN DEPIGMENTANT TACHES BRUNES PEAU SENSIBLE",
+      "dosage": "15ML / 40ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE",
+      "labo": "BIONIKE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-47",
+      "nom": "BIONIKE ACTEEN GEL NETTOYANT PURIFIANT / HYDRAMAT",
+      "dci": "PARAPHARMACIE - SOIN PEAU GRASSE ACNEIQUE IMPERFECTIONS",
+      "dosage": "150ML / 40ML",
+      "forme": "SOIN ACNE",
+      "cond": "TUBE",
+      "labo": "BIONIKE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-48",
+      "nom": "BIONIKE TRIDERM A.D CREME EMOLLIENTE / HUILE LAVANTE",
+      "dci": "PARAPHARMACIE - SOIN PEAU ATOPIQUE ECZEMA BEBE ADULTE",
+      "dosage": "200ML / 400ML",
+      "forme": "SOIN ATOPIE",
+      "cond": "FLACON",
+      "labo": "BIONIKE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-49",
+      "nom": "BEPANTHEN SENSICALM CREME ANTI-DEMANGEAISONS ECZEMA",
+      "dci": "PARAPHARMACIE - CREME SANS CORTISONE ECZEMA DERMATITE ATOPIQUE BEBE ADULTE",
+      "dosage": "50G",
+      "forme": "CREME",
+      "cond": "TUBE 50G",
+      "labo": "BEPANTHEN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-50",
+      "nom": "BEPANTHEN DERMA SENSICONTROL BAUME EMOLLIENT",
+      "dci": "PARAPHARMACIE - BAUME CORPS PEAU ATOPIQUE ECZEMA PRO-VITAMINE B5",
+      "dosage": "400ML",
+      "forme": "BAUME CORPS",
+      "cond": "FLACON POMPE 400ML",
+      "labo": "BEPANTHEN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-51",
+      "nom": "BEPANTHEN DERMA BAUME CORPOREL REPARATEUR",
+      "dci": "PARAPHARMACIE - BAUME HYDRATANT PEAU TRES SECHE RUGUEUSE B5",
+      "dosage": "200ML / 400ML",
+      "forme": "BAUME CORPS",
+      "cond": "FLACON",
+      "labo": "BEPANTHEN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-52",
+      "nom": "BEPANTHEN DERMA CREME VISAGE JOUR SPF25 / NUIT",
+      "dci": "PARAPHARMACIE - CREME VISAGE PEAU SECHE SENSIBLE PRO-VITAMINE B5",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 50ML",
+      "labo": "BEPANTHEN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-53",
+      "nom": "BEPANTHEN DERMA GEL LAVANT DOUX CORPS",
+      "dci": "PARAPHARMACIE - GEL DOUCHE SANS SAVON PEAU SECHE SENSIBLE",
+      "dosage": "400ML",
+      "forme": "GEL LAVANT",
+      "cond": "FLACON 400ML",
+      "labo": "BEPANTHEN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-54",
+      "nom": "BEPANTHEN DERMA CREME MAINS REPARATRICE",
+      "dci": "PARAPHARMACIE - CREME MAINS SECHES ABIMEES B5",
+      "dosage": "50ML",
+      "forme": "CREME MAINS",
+      "cond": "TUBE 50ML",
+      "labo": "BEPANTHEN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-55",
+      "nom": "ERBORIAN CC CREME CENTELLA ASIATICA CLAIR / DORE",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CC CREME UNIFIANTE ECLAT SPF25",
+      "dosage": "15ML / 45ML",
+      "forme": "CC CREME",
+      "cond": "TUBE",
+      "labo": "ERBORIAN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-56",
+      "nom": "ERBORIAN CC RED CORRECT ANTI-ROUGEURS CENTELLA",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA CC CREME VERTE CORRECTRICE ROUGEURS SPF25",
+      "dosage": "15ML / 45ML",
+      "forme": "CC CREME",
+      "cond": "TUBE",
+      "labo": "ERBORIAN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-57",
+      "nom": "ERBORIAN BB CREME AU GINSENG CLAIR / NUDE / DORE",
+      "dci": "PARAPHARMACIE - BB CREME EFFET PEAU DE BEBE TEINT UNIFORME SPF20",
+      "dosage": "15ML / 40ML",
+      "forme": "BB CREME",
+      "cond": "TUBE",
+      "labo": "ERBORIAN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-58",
+      "nom": "ERBORIAN SUPER BB ANTI-IMPERFECTIONS",
+      "dci": "PARAPHARMACIE - BB CREME COUVRANTE NIACINAMIDE IMPERFECTIONS SPF20",
+      "dosage": "15ML / 40ML",
+      "forme": "BB CREME",
+      "cond": "TUBE",
+      "labo": "ERBORIAN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-59",
+      "nom": "PAULA'S CHOICE SKIN PERFECTING 2% BHA LIQUID EXFOLIANT",
+      "dci": "PARAPHARMACIE - LOTION EXFOLIANTE ACIDE SALICYLIQUE 2% PORES POINTS NOIRS ACNE",
+      "dosage": "30ML / 118ML",
+      "forme": "LOTION EXFOLIANTE",
+      "cond": "FLACON",
+      "labo": "PAULA'S CHOICE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-60",
+      "nom": "PAULA'S CHOICE 10% AZELAIC ACID BOOSTER",
+      "dci": "PARAPHARMACIE - CREME GEL ACIDE AZELAIQUE 10% TACHES ROUGEURS ACNE",
+      "dosage": "30ML",
+      "forme": "SERUM CREME",
+      "cond": "TUBE 30ML",
+      "labo": "PAULA'S CHOICE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-dermo-top-61",
+      "nom": "PAULA'S CHOICE 10% NIACINAMIDE BOOSTER",
+      "dci": "PARAPHARMACIE - SERUM PORES DILATES SEBUM ECLAT",
+      "dosage": "20ML",
+      "forme": "SERUM",
+      "cond": "FLACON 20ML",
+      "labo": "PAULA'S CHOICE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-1",
+      "nom": "SAFORELLE SOIN LAVANT DOUX TOILETTE INTIME",
+      "dci": "PARAPHARMACIE - GEL LAVANT INTIME BARDANE APAISANT IRRITATIONS QUOTIDIEN",
+      "dosage": "100ML / 250ML / 500ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON",
+      "labo": "SAFORELLE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-2",
+      "nom": "SAFORELLE SOIN LAVANT ULTRA-HYDRATANT INTIME",
+      "dci": "PARAPHARMACIE - GEL LAVANT INTIME SECHERESSE INTIME ALOE VERA",
+      "dosage": "250ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON 250ML",
+      "labo": "SAFORELLE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-3",
+      "nom": "SAFORELLE MISS SOIN LAVANT INTIME FILLETTE",
+      "dci": "PARAPHARMACIE - GEL LAVANT INTIME ENFANT FILLETTE DES 2 ANS",
+      "dosage": "250ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON 250ML",
+      "labo": "SAFORELLE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-4",
+      "nom": "SAFORELLE CREME APAISANTE INTIME & PEAUX SENSIBLES",
+      "dci": "PARAPHARMACIE - CREME CALMANTE IRRITATIONS DEMANGEAISONS BARDANE",
+      "dosage": "50ML",
+      "forme": "CREME APAISANTE",
+      "cond": "TUBE 50ML",
+      "labo": "SAFORELLE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-5",
+      "nom": "SAFORELLE LINGETTES INTIMES FRAICHEUR",
+      "dci": "PARAPHARMACIE - LINGETTES TOILETTE INTIME BARDANE",
+      "dosage": "10 / 20 PCS",
+      "forme": "LINGETTES INTIMES",
+      "cond": "SACHET",
+      "labo": "SAFORELLE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-6",
+      "nom": "SAFORELLE FLORGYNELLE PROBIOTIQUE FLORE INTIME",
+      "dci": "PARAPHARMACIE - GELULES VAGINALES LACTOBACILLES EQUILIBRE FLORE INTIME",
+      "dosage": "B/6",
+      "forme": "GELULES VAGINALES",
+      "cond": "BOITE 6",
+      "labo": "SAFORELLE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-7",
+      "nom": "HYDRALIN APAISA GEL LAVANT INTIME APAISANT",
+      "dci": "PARAPHARMACIE - TOILETTE INTIME LOTUS PRO-VITAMINE B5 IRRITATIONS",
+      "dosage": "200ML / 400ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON",
+      "labo": "HYDRALIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-8",
+      "nom": "HYDRALIN GYN GEL LAVANT IRRITATIONS PH ALCALIN",
+      "dci": "PARAPHARMACIE - TOILETTE INTIME DEMANGEAISONS MYCOSE PH 8.5",
+      "dosage": "200ML / 400ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON",
+      "labo": "HYDRALIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-9",
+      "nom": "HYDRALIN QUOTIDIEN GEL LAVANT INTIME DOUX",
+      "dci": "PARAPHARMACIE - TOILETTE INTIME QUOTIDIENNE PH PHYSIOLOGIQUE",
+      "dosage": "200ML / 400ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON",
+      "labo": "HYDRALIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-10",
+      "nom": "HYDRALIN SECHERESSE GEL LAVANT INTIME",
+      "dci": "PARAPHARMACIE - TOILETTE INTIME SECHERESSE CAMELIA",
+      "dosage": "200ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON 200ML",
+      "labo": "HYDRALIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-11",
+      "nom": "HYDRALIN FILLETTE GEL LAVANT INTIME",
+      "dci": "PARAPHARMACIE - TOILETTE INTIME FILLETTE DES 2 ANS",
+      "dosage": "200ML",
+      "forme": "GEL INTIME",
+      "cond": "FLACON 200ML",
+      "labo": "HYDRALIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-12",
+      "nom": "ALPECIN SHAMPOOING CAFEINE C1 ANTI-CHUTE",
+      "dci": "PARAPHARMACIE - SHAMPOOING HOMME CAFEINE ANTI-CHUTE RACINES FORTIFIANT",
+      "dosage": "250ML / 375ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON",
+      "labo": "ALPECIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-13",
+      "nom": "ALPECIN DOUBLE EFFECT SHAMPOOING ANTI-PELLICULAIRE & ANTI-CHUTE",
+      "dci": "PARAPHARMACIE - SHAMPOOING CAFEINE PELLICULES CHUTE CHEVEUX",
+      "dosage": "200ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 200ML",
+      "labo": "ALPECIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-14",
+      "nom": "ALPECIN CAFEINE LIQUID TONIQUE ANTI-CHUTE",
+      "dci": "PARAPHARMACIE - LOTION TONIQUE CUIR CHEVELU CAFEINE ANTI-CHUTE",
+      "dosage": "200ML",
+      "forme": "LOTION CAPILLAIRE",
+      "cond": "FLACON 200ML",
+      "labo": "ALPECIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-15",
+      "nom": "ALPECIN HYBRID CAFEINE SHAMPOOING CUIR CHEVELU SENSIBLE",
+      "dci": "PARAPHARMACIE - SHAMPOOING DOUX CAFEINE DEMANGEAISONS PELLICULES SECHES",
+      "dosage": "250ML",
+      "forme": "SHAMPOOING",
+      "cond": "FLACON 250ML",
+      "labo": "ALPECIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-16",
+      "nom": "SCHOLL CREME REPARATRICE PIEDS CREVASSES ACTIVE REPAIR K+",
+      "dci": "PARAPHARMACIE - CREME TALONS FENDILLES CREVASSES KERATINE UREE 25%",
+      "dosage": "60ML",
+      "forme": "CREME PIEDS",
+      "cond": "TUBE 60ML",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-17",
+      "nom": "SCHOLL CREME HYDRATANTE PIEDS SECS",
+      "dci": "PARAPHARMACIE - CREME PIEDS SECS CALLOSITES HYDRATATION",
+      "dosage": "60ML / 150ML",
+      "forme": "CREME PIEDS",
+      "cond": "TUBE",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-18",
+      "nom": "SCHOLL SPRAY ANTI-TRANSPIRANT PIEDS / DEODORANT CHAUSSURES",
+      "dci": "PARAPHARMACIE - SPRAY ODEURS TRANSPIRATION PIEDS CHAUSSURES",
+      "dosage": "150ML",
+      "forme": "SPRAY PIEDS",
+      "cond": "FLACON 150ML",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-19",
+      "nom": "SCHOLL RAPE ELECTRIQUE VELVET SMOOTH ANTI-CALLOSITES",
+      "dci": "PARAPHARMACIE - RAPE PIEDS ELECTRIQUE PEAUX MORTES CORNE",
+      "dosage": "",
+      "forme": "RAPE ELECTRIQUE",
+      "cond": "APPAREIL",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-20",
+      "nom": "SCHOLL STYLO TRAITEMENT MYCOSE DES ONGLES",
+      "dci": "PARAPHARMACIE - SOLUTION MYCOSE ONGLES PIEDS MAINS",
+      "dosage": "3.8ML",
+      "forme": "SOLUTION ONGLES",
+      "cond": "FLACON PINCEAU",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-21",
+      "nom": "SCHOLL PANSEMENTS CORS & DURILLONS ACIDE SALICYLIQUE",
+      "dci": "PARAPHARMACIE - PANSEMENTS CORICIDES PIEDS ORTEILS",
+      "dosage": "B/8",
+      "forme": "PANSEMENTS PIEDS",
+      "cond": "BOITE 8",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-22",
+      "nom": "SCHOLL SEMELLES GELACTIV QUOTIDIEN / SPORT / TRAVAIL",
+      "dci": "PARAPHARMACIE - SEMELLES GEL AMORTISSANTES CONFORT PIEDS",
+      "dosage": "HOMME / FEMME",
+      "forme": "SEMELLES",
+      "cond": "PAIRE",
+      "labo": "SCHOLL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-23",
+      "nom": "PURESSENTIEL SPRAY AERIEN ASSAINISSANT 41 HUILES ESSENTIELLES",
+      "dci": "PARAPHARMACIE - SPRAY PURIFIANT AIR AMBIANT AROMATHERAPIE",
+      "dosage": "75ML / 200ML",
+      "forme": "SPRAY AERIEN",
+      "cond": "FLACON",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-24",
+      "nom": "PURESSENTIEL ARTICULATIONS & MUSCLES ROLLER / GEL 14 HUILES",
+      "dci": "PARAPHARMACIE - ROLLER GEL MASSAGE DOULEURS ARTICULAIRES MUSCULAIRES",
+      "dosage": "75ML / 60ML",
+      "forme": "ROLLER / GEL",
+      "cond": "TUBE / ROLLER",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-25",
+      "nom": "PURESSENTIEL ARTICULATIONS PATCHS CHAUFFANTS",
+      "dci": "PARAPHARMACIE - PATCH CHAUFFANT 14 HUILES ESSENTIELLES DOS NUQUE",
+      "dosage": "B/3",
+      "forme": "PATCHS CHAUFFANTS",
+      "cond": "BOITE 3",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-26",
+      "nom": "PURESSENTIEL RESPIRATOIRE SPRAY NASAL HYPERTONIQUE",
+      "dci": "PARAPHARMACIE - SPRAY NEZ BOUCHE RHUME SINUSITE EAU DE MER EUCALYPTUS",
+      "dosage": "15ML",
+      "forme": "SPRAY NASAL",
+      "cond": "FLACON 15ML",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-27",
+      "nom": "PURESSENTIEL RESPIRATOIRE BAUME PECTORAL",
+      "dci": "PARAPHARMACIE - BAUME MASSAGE POITRINE GORGE FROID HIVER",
+      "dosage": "50ML",
+      "forme": "BAUME",
+      "cond": "TUBE 50ML",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-28",
+      "nom": "PURESSENTIEL SOMMEIL DETENTE SPRAY AERIEN 12 HUILES",
+      "dci": "PARAPHARMACIE - SPRAY OREILLER SOMMEIL STRESS LAVANDE",
+      "dosage": "75ML / 200ML",
+      "forme": "SPRAY",
+      "cond": "FLACON",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-29",
+      "nom": "PURESSENTIEL MAUX DE TETE ROLLER 9 HUILES ESSENTIELLES",
+      "dci": "PARAPHARMACIE - ROLLER MENTHE POIVREE MIGRAINE TENSION TEMPES",
+      "dosage": "5ML",
+      "forme": "ROLLER",
+      "cond": "FLACON 5ML",
+      "labo": "PURESSENTIEL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-30",
+      "nom": "DERMAGOR ATOPICALM CREME EMOLLIENTE",
+      "dci": "PARAPHARMACIE - CREME CORPS PEAU SECHE ATOPIQUE ECZEMA BEBE ADULTE",
+      "dosage": "250ML / 500ML",
+      "forme": "CREME CORPS",
+      "cond": "FLACON",
+      "labo": "DERMAGOR",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-31",
+      "nom": "DERMAGOR ERYCALM CREME APAISANTE",
+      "dci": "PARAPHARMACIE - CREME VISAGE PEAU SENSIBLE IRRITEE ROUGEURS",
+      "dosage": "40ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 40ML",
+      "labo": "DERMAGOR",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-32",
+      "nom": "DERMAGOR GEL PY-ZN NETTOYANT ASSAINISSANT",
+      "dci": "PARAPHARMACIE - GEL LAVANT DERMITE SEBORRHEIQUE SQUAMES ZINC",
+      "dosage": "200ML",
+      "forme": "GEL NETTOYANT",
+      "cond": "TUBE 200ML",
+      "labo": "DERMAGOR",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-33",
+      "nom": "DERMAGOR CREME COLLAGENE HYDRATANTE",
+      "dci": "PARAPHARMACIE - CREME VISAGE COLLAGENE MARIN PEAU SECHE",
+      "dosage": "40ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 40ML",
+      "labo": "DERMAGOR",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-34",
+      "nom": "GILBERT PHYSIODOSE SERUM PHYSIOLOGIQUE UNIDOSES",
+      "dci": "PARAPHARMACIE - SERUM PHYSIOLOGIQUE STERILE NEZ YEUX BEBE ADULTE",
+      "dosage": "30 / 40 X 5ML",
+      "forme": "UNIDOSES",
+      "cond": "BOITE",
+      "labo": "GILBERT",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-35",
+      "nom": "GILBERT LINIMENT OLEO-CALCAIRE BEBE",
+      "dci": "PARAPHARMACIE - LINIMENT HUILE OLIVE CHANGE BEBE FESSES",
+      "dosage": "480ML",
+      "forme": "LINIMENT",
+      "cond": "FLACON 480ML",
+      "labo": "GILBERT",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-36",
+      "nom": "SODYL 6-EN-1 SOIN COMPLET BAIN DE BOUCHE",
+      "dci": "PARAPHARMACIE - BAIN DE BOUCHE PROTECTION COMPLETE ALGERIE",
+      "dosage": "500ML",
+      "forme": "BAIN DE BOUCHE",
+      "cond": "FLACON 500ML",
+      "labo": "SODYL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-37",
+      "nom": "SODYL ANTI-TARTRE / ANTI-CARIES / FRAICHEUR MENTHE BAIN DE BOUCHE",
+      "dci": "PARAPHARMACIE - BAIN DE BOUCHE HYGIENE BUCCALE ALGERIE",
+      "dosage": "500ML",
+      "forme": "BAIN DE BOUCHE",
+      "cond": "FLACON 500ML",
+      "labo": "SODYL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-hyg-spec-38",
+      "nom": "BIOLILA CREME DE JOUR HYDRATANTE / CREME DE NUIT NOURRISSANTE",
+      "dci": "PARAPHARMACIE - CREME VISAGE HYDRATANTE ALGERIE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "BIOLILA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-1",
+      "nom": "BIODANCE BIO-COLLAGEN REAL DEEP MASK",
+      "dci": "PARAPHARMACIE - MASQUE HYDROGEL NUIT COLLAGENE PORES ECLAT GLASS SKIN K-BEAUTY",
+      "dosage": "34G",
+      "forme": "MASQUE HYDROGEL",
+      "cond": "UNITE / B4",
+      "labo": "BIODANCE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-2",
+      "nom": "BIODANCE HYDRO CERA-NOL REAL DEEP MASK",
+      "dci": "PARAPHARMACIE - MASQUE HYDROGEL CERAMIDES PANTHENOL APAISANT HYDRATANT K-BEAUTY",
+      "dosage": "34G",
+      "forme": "MASQUE HYDROGEL",
+      "cond": "UNITE / B4",
+      "labo": "BIODANCE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-3",
+      "nom": "BIODANCE REFRESHING SEA KELP REAL DEEP MASK",
+      "dci": "PARAPHARMACIE - MASQUE HYDROGEL ALGUES APAISANT ROUGEURS SEBUM K-BEAUTY",
+      "dosage": "34G",
+      "forme": "MASQUE HYDROGEL",
+      "cond": "UNITE / B4",
+      "labo": "BIODANCE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-4",
+      "nom": "BIODANCE VITA NIACINAMIDE REAL DEEP MASK",
+      "dci": "PARAPHARMACIE - MASQUE HYDROGEL NIACINAMIDE ECLAT ANTI-TACHES K-BEAUTY",
+      "dosage": "34G",
+      "forme": "MASQUE HYDROGEL",
+      "cond": "UNITE / B4",
+      "labo": "BIODANCE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-5",
+      "nom": "DR. ALTHEA 345 RELIEF CREAM",
+      "dci": "PARAPHARMACIE - CREME APAISANTE POST-ACNE NIACINAMIDE PANTHENOL RESVERATROL K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 50ML",
+      "labo": "DR. ALTHEA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-6",
+      "nom": "DR. ALTHEA 147 BARRIER CREAM",
+      "dci": "PARAPHARMACIE - CREME NOURRISSANTE BARRIERE CUTANEE CERAMIDES AZULENE PEAU SECHE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 50ML",
+      "labo": "DR. ALTHEA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-7",
+      "nom": "DR. ALTHEA VITAMIN C BOOSTING SERUM",
+      "dci": "PARAPHARMACIE - SERUM VITAMINE C ECLAT ANTI-TACHES PEAU SENSIBLE K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "DR. ALTHEA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-8",
+      "nom": "DR. ALTHEA PURE GRINDING CLEANSING BALM",
+      "dci": "PARAPHARMACIE - BAUME DEMAQUILLANT DOUX SANS PARFUM K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "BAUME DEMAQUILLANT",
+      "cond": "POT 50ML",
+      "labo": "DR. ALTHEA",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-9",
+      "nom": "MIXSOON BEAN ESSENCE",
+      "dci": "PARAPHARMACIE - ESSENCE EXFOLIANTE DOUCE HYDRATANTE SOJA FERMENTE K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "ESSENCE VISAGE",
+      "cond": "FLACON 50ML",
+      "labo": "MIXSOON",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-10",
+      "nom": "MIXSOON BEAN CREAM",
+      "dci": "PARAPHARMACIE - CREME VISAGE NOURRISSANTE SOJA FERMENTE BARRIERE K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 50ML",
+      "labo": "MIXSOON",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-11",
+      "nom": "MIXSOON SOONDY CENTELLA ASIATICA ESSENCE",
+      "dci": "PARAPHARMACIE - CENTINELLA CENTELLA ESSENCE APAISANTE 100% ROUGEURS K-BEAUTY",
+      "dosage": "100ML",
+      "forme": "ESSENCE VISAGE",
+      "cond": "FLACON 100ML",
+      "labo": "MIXSOON",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-12",
+      "nom": "MIXSOON GLACIER WATER HYALURONIC ACID SERUM",
+      "dci": "PARAPHARMACIE - SERUM ACIDE HYALURONIQUE HYDRATATION INTENSE K-BEAUTY",
+      "dosage": "300ML",
+      "forme": "SERUM",
+      "cond": "FLACON 300ML",
+      "labo": "MIXSOON",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-13",
+      "nom": "CELIMAX THE REAL NONI ENERGY AMPOULE",
+      "dci": "PARAPHARMACIE - AMPOULE SERUM NONI APAISANT ANTIOXYDANT ECLAT K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "AMPOULE SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "CELIMAX",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-14",
+      "nom": "CELIMAX DUAL BARRIER SKIN WEARABLE CREAM",
+      "dci": "PARAPHARMACIE - CREME CERAMIDES BARRIERE CUTANEE PEAU SECHE SENSIBLE",
+      "dosage": "50ML",
+      "forme": "CREME VISAGE",
+      "cond": "TUBE 50ML",
+      "labo": "CELIMAX",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-15",
+      "nom": "CELIMAX JI WOO GAE HEARTLEAF BHA PEELING PAD",
+      "dci": "PARAPHARMACIE - PADS EXFOLIANTS BHA PORES POINTS NOIRS ACNE K-BEAUTY",
+      "dosage": "60 PADS",
+      "forme": "PADS VISAGE",
+      "cond": "POT 60 PADS",
+      "labo": "CELIMAX",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-16",
+      "nom": "EQQUALBERRY SWIMMING POOL TONER",
+      "dci": "PARAPHARMACIE - TONIQUE EXFOLIANT DOUX PROTEASE HYDRATANT PORES K-BEAUTY",
+      "dosage": "155ML / 300ML",
+      "forme": "LOTION TONIQUE",
+      "cond": "FLACON",
+      "labo": "EQQUALBERRY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-17",
+      "nom": "EQQUALBERRY BAKUCHIOL PLUMPING SERUM",
+      "dci": "PARAPHARMACIE - SERUM BAKUCHIOL ANTI-AGE FERMETE PEAU SENSIBLE K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "EQQUALBERRY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-18",
+      "nom": "EQQUALBERRY VITAMIN ILLUMINATING SERUM",
+      "dci": "PARAPHARMACIE - SERUM ECLAT ANTI-TACHES VITAMINE C NIACINAMIDE K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "EQQUALBERRY",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-19",
+      "nom": "K-SECRET SEOUL 1988 SERUM RETINAL LIPOSOME 2% + BLACK GINSENG",
+      "dci": "PARAPHARMACIE - SERUM RETINAL ANTI-AGE RIDES PORES TACHES K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "K-SECRET",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-20",
+      "nom": "K-SECRET SEOUL 1988 EYE CREAM RETINAL LIPOSOME 4% + FERMENTED BEAN",
+      "dci": "PARAPHARMACIE - CREME YEUX RETINAL ANTI-RIDES ANTI-CERNES K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "CREME YEUX",
+      "cond": "FLACON 30ML",
+      "labo": "K-SECRET",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-21",
+      "nom": "K-SECRET SEOUL 1988 CREAM SNAIL MUCIN 93% + RICE",
+      "dci": "PARAPHARMACIE - CREME BAVE ESCARGOT RIZ REPARATRICE ECLAT K-BEAUTY",
+      "dosage": "100ML",
+      "forme": "CREME VISAGE",
+      "cond": "POT 100ML",
+      "labo": "K-SECRET",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-22",
+      "nom": "MEDICUBE COLLAGEN NIGHT WRAPPING MASK",
+      "dci": "PARAPHARMACIE - MASQUE PEEL-OFF NUIT COLLAGENE ELASTICITE GLASS SKIN K-BEAUTY",
+      "dosage": "75ML",
+      "forme": "MASQUE NUIT",
+      "cond": "TUBE 75ML",
+      "labo": "MEDICUBE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-23",
+      "nom": "MEDICUBE ZERO PORE PAD 2.0",
+      "dci": "PARAPHARMACIE - PADS EXFOLIANTS AHA BHA PORES DILATES SEBUM K-BEAUTY",
+      "dosage": "70 PADS",
+      "forme": "PADS VISAGE",
+      "cond": "POT 70 PADS",
+      "labo": "MEDICUBE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-24",
+      "nom": "MEDICUBE PDRN PINK PEPTIDE SERUM",
+      "dci": "PARAPHARMACIE - SERUM PDRN PEPTIDES ECLAT ANTI-TACHES FERMETE K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "MEDICUBE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-25",
+      "nom": "MEDICUBE KOJIC ACID TURMERIC NIGHT WRAPPING MASK",
+      "dci": "PARAPHARMACIE - MASQUE NUIT ACIDE KOJIQUE CURCUMA ANTI-TACHES ECLAT",
+      "dosage": "75ML",
+      "forme": "MASQUE NUIT",
+      "cond": "TUBE 75ML",
+      "labo": "MEDICUBE",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-26",
+      "nom": "PANOXYL ACNE FOAMING WASH 10% BENZOYL PEROXIDE",
+      "dci": "PARAPHARMACIE - NETTOYANT MOUSSANT ACNE SEVERE PEROXYDE BENZOYLE 10% VISAGE CORPS",
+      "dosage": "10% · 156G",
+      "forme": "GEL NETTOYANT",
+      "cond": "TUBE 156G",
+      "labo": "PANOXYL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-27",
+      "nom": "PANOXYL ACNE CREAMY WASH 4% BENZOYL PEROXIDE",
+      "dci": "PARAPHARMACIE - CREME LAVANTE DOUCE ACNE PEROXYDE BENZOYLE 4%",
+      "dosage": "4% · 170G",
+      "forme": "CREME LAVANTE",
+      "cond": "TUBE 170G",
+      "labo": "PANOXYL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-28",
+      "nom": "PANOXYL PM OVERNIGHT SPOT PATCHES",
+      "dci": "PARAPHARMACIE - PATCHS HYDROCOLLOIDES BOUTONS ACNE NUIT",
+      "dosage": "40 PATCHS",
+      "forme": "PATCHS ACNE",
+      "cond": "BOITE 40",
+      "labo": "PANOXYL",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-29",
+      "nom": "DR. MELAXIN EYEPHALT EYEBAG CREAM",
+      "dci": "PARAPHARMACIE - CREME CONTOUR YEUX ANTI-POCHES TENSEUR K-BEAUTY",
+      "dosage": "10ML",
+      "forme": "CREME YEUX",
+      "cond": "TUBE 10ML",
+      "labo": "DR. MELAXIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-30",
+      "nom": "DR. MELAXIN CALCIUM DARK SPOT COVER EYE CREAM",
+      "dci": "PARAPHARMACIE - CREME YEUX CALCIUM ANTI-CERNES ANTI-TACHES K-BEAUTY",
+      "dosage": "15G",
+      "forme": "CREME YEUX",
+      "cond": "TUBE 15G",
+      "labo": "DR. MELAXIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-31",
+      "nom": "DR. MELAXIN PEEL SHOT EXFOLIATING RICE AMPOULE",
+      "dci": "PARAPHARMACIE - AMPOULE PEELING RIZ PORES POINTS NOIRS ECLAT K-BEAUTY",
+      "dosage": "80ML",
+      "forme": "AMPOULE EXFOLIANTE",
+      "cond": "FLACON 80ML",
+      "labo": "DR. MELAXIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-32",
+      "nom": "NUMBUZIN NO.5+ VITAMIN CONCENTRATED SERUM",
+      "dci": "PARAPHARMACIE - SERUM GLUTATHION VITAMINE C NIACINAMIDE ANTI-TACHES K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "NUMBUZIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-33",
+      "nom": "NUMBUZIN NO.3 SKIN SOFTENING SERUM",
+      "dci": "PARAPHARMACIE - SERUM FERMENTS BIFIDA PORES TEXTURE PEAU K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "SERUM",
+      "cond": "FLACON 50ML",
+      "labo": "NUMBUZIN",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-34",
+      "nom": "SOME BY MI AHA BHA PHA 30 DAYS MIRACLE TONER / CREAM",
+      "dci": "PARAPHARMACIE - TONIQUE CREME ACNE IMPERFECTIONS ARBRE A THE K-BEAUTY",
+      "dosage": "150ML / 60G",
+      "forme": "SOIN ACNE",
+      "cond": "FLACON / POT",
+      "labo": "SOME BY MI",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-35",
+      "nom": "SOME BY MI RETINOL INTENSE REACTIVATING SERUM",
+      "dci": "PARAPHARMACIE - SERUM RETINOL RETINAL BAKUCHIOL ANTI-AGE DOUX K-BEAUTY",
+      "dosage": "30ML",
+      "forme": "SERUM",
+      "cond": "FLACON 30ML",
+      "labo": "SOME BY MI",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-36",
+      "nom": "AXIS-Y DARK SPOT CORRECTING GLOW SERUM",
+      "dci": "PARAPHARMACIE - SERUM NIACINAMIDE 5% SQUALANE ANTI-TACHES ECLAT K-BEAUTY",
+      "dosage": "50ML",
+      "forme": "SERUM",
+      "cond": "TUBE 50ML",
+      "labo": "AXIS-Y",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-37",
+      "nom": "HARUHARU WONDER BLACK RICE HYALURONIC TONER",
+      "dci": "PARAPHARMACIE - LOTION TONIQUE RIZ NOIR ACIDE HYALURONIQUE SANS PARFUM K-BEAUTY",
+      "dosage": "150ML",
+      "forme": "LOTION TONIQUE",
+      "cond": "FLACON 150ML",
+      "labo": "HARUHARU WONDER",
+      "categorie": "PARAPHARMACIE"
+    },
+    {
+      "id": "para-kbeauty2-38",
+      "nom": "HARUHARU WONDER BLACK RICE AIRYFIT DAILY SUNSCREEN SPF50+",
+      "dci": "PARAPHARMACIE - ECRAN SOLAIRE COREEN FINI VELOUTE SANS TRACES BLANCHES SPF50+",
+      "dosage": "50ML",
+      "forme": "CREME SOLAIRE",
+      "cond": "TUBE 50ML",
+      "labo": "HARUHARU WONDER",
       "categorie": "PARAPHARMACIE"
     },
     {
